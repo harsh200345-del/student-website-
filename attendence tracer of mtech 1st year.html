@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RKGIT - M.Tech 1st Year Attendance Portal (Sem 1 & 2)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom Background Pattern Styling */
+        body {
+            background-color: #0c0a1d;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(126, 34, 206, 0.25) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(91, 33, 182, 0.2) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(76, 29, 149, 0.2) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(109, 40, 217, 0.15) 0px, transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 pb-12">
+
+    <!-- Top Institution Banner -->
+    <header class="bg-violet-950/90 backdrop-blur-md border-b border-violet-800/60 text-white shadow-2xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-violet-600 p-2.5 rounded-xl shadow-inner shadow-violet-400/30">
+                    <i class="fa-solid fa-graduation-cap text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">RAJ KUMAR GOEL INSTITUTE OF TECHNOLOGY</h1>
+                    <p class="text-xs text-violet-300 font-medium">Department of Postgraduate Studies | M.Tech 1st Year Portal (Sem 1 & 2)</p>
+                </div>
+            </div>
+            <!-- Navigation Tabs -->
+            <div class="mt-4 sm:mt-0 flex space-x-2 bg-slate-900/90 p-1.5 rounded-xl border border-violet-800/60 shadow-inner">
+                <button onclick="switchTab('teacher')" id="btn-teacher" class="px-5 py-2 text-xs sm:text-sm font-bold rounded-lg bg-violet-600 text-white shadow-md transition-all">
+                    <i class="fa-solid fa-chalkboard-user mr-2"></i>Teacher Portal
+                </button>
+                <button onclick="switchTab('student')" id="btn-student" class="px-5 py-2 text-xs sm:text-sm font-bold rounded-lg text-violet-200 hover:text-white transition-all">
+                    <i class="fa-solid fa-user-graduate mr-2"></i>Student Portal
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 mt-8 space-y-8">
+
+        <!-- ================= TEACHER PORTAL ================= -->
+        <section id="section-teacher" class="space-y-6">
+            <div class="bg-white/95 backdrop-blur-xl p-6 sm:p-8 rounded-2xl shadow-2xl border border-white/20">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 flex items-center">
+                            <i class="fa-solid fa-pen-to-square text-violet-600 mr-2.5"></i>Faculty Attendance Entry (M.Tech Sem 1 & 2)
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Select your branch and semester to load exact branch-specific postgraduate theory, practical & seminar subjects.</p>
+                    </div>
+                    <span class="bg-violet-50 text-violet-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-violet-100">Session 2026-27</span>
+                </div>
+                
+                <form id="attendance-form" onsubmit="saveAttendance(event)" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                    <!-- Date -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Lecture Date</label>
+                        <input type="date" id="t-date" class="w-full border border-slate-300 rounded-xl p-3 bg-slate-50 text-sm focus:ring-2 focus:ring-violet-500 focus:bg-white transition" required>
+                    </div>
+
+                    <!-- Course -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Course</label>
+                        <select id="t-course" class="w-full border border-slate-300 rounded-xl p-3 bg-slate-50 text-sm focus:ring-2 focus:ring-violet-500 transition" required>
+                            <option value="M.Tech">M.Tech</option>
+                        </select>
+                    </div>
+
+                    <!-- Branch -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Branch</label>
+                        <select id="t-branch" onchange="updateSubjectsList()" class="w-full border border-slate-300 rounded-xl p-3 bg-slate-50 text-sm focus:ring-2 focus:ring-violet-500 transition uppercase font-semibold" required>
+                            <option value="CSE">CSE</option>
+                            <option value="IT">IT</option>
+                            <option value="CSE(DS)">CSE(DS)</option>
+                            <option value="CSE(AIML)">CSE(AIML)</option>
+                            <option value="CSE(IOT)">CSE(IOT)</option>
+                            <option value="Civil">Civil</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="ECE">ECE</option>
+                            <option value="CS">CS</option>
+                        </select>
+                    </div>
+
+                    <!-- Semester -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Semester</label>
+                        <select id="t-semester" onchange="updateSubjectsList()" class="w-full border border-slate-300 rounded-xl p-3 bg-slate-50 text-sm focus:ring-2 focus:ring-violet-500 transition font-semibold" required>
+                            <option value="Semester 1">Semester 1</option>
+                            <option value="Semester 2">Semester 2</option>
+                        </select>
+                    </div>
+
+                    <!-- Subject & Type -->
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Subject Name & Type</label>
+                        <select id="t-subject" class="w-full border border-slate-300 rounded-xl p-3 bg-slate-50 text-sm focus:ring-2 focus:ring-violet-500 transition font-medium" required>
+                            <!-- Dynamically populated -->
+                        </select>
+                    </div>
+
+                    <!-- Roll Number -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Student Roll Number</label>
+                        <input type="text" id="t-roll" placeholder="e.g. 2601530200001" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-violet-500 transition" required>
+                    </div>
+
+                    <!-- Student Name -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Student Name</label>
+                        <input type="text" id="t-name" placeholder="e.g. Harsh Mani Pandey" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-violet-500 transition" required>
+                    </div>
+
+                    <!-- Father's Name -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Father's Name</label>
+                        <input type="text" id="t-father" placeholder="e.g. Rakesh Pandey" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-violet-500 transition" required>
+                    </div>
+
+                    <!-- Daily Status -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Daily Status (Today)</label>
+                        <select id="t-daily" class="w-full border border-slate-300 rounded-xl p-3 bg-slate-50 text-sm focus:ring-2 focus:ring-violet-500 transition font-semibold" required>
+                            <option value="Present" class="text-emerald-600">Present</option>
+                            <option value="Absent" class="text-rose-600">Absent</option>
+                        </select>
+                    </div>
+
+                    <!-- Total Class Occur -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Total Class Occur</label>
+                        <input type="number" id="t-occur" min="1" value="30" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-violet-500 transition" required>
+                    </div>
+
+                    <!-- Total Class Taken (Present) -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Total Class Taken (Present)</label>
+                        <input type="number" id="t-present" min="0" value="26" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-violet-500 transition" required>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="md:col-span-3 lg:col-span-4 flex justify-end space-x-3 pt-4 border-t border-slate-100">
+                        <button type="reset" class="px-6 py-3 text-sm font-bold border border-slate-300 rounded-xl text-slate-600 hover:bg-slate-100 transition">Reset Form</button>
+                        <button type="submit" class="px-8 py-3 text-sm font-bold bg-violet-600 text-white rounded-xl hover:bg-violet-700 transition shadow-lg shadow-violet-600/30 flex items-center">
+                            <i class="fa-solid fa-floppy-disk mr-2"></i>Save Attendance Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Teacher Log Table -->
+            <div class="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 overflow-hidden">
+                <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg">All Logged Attendance Records</h3>
+                        <p class="text-xs text-slate-500">Overview of recent entries submitted by faculty for M.Tech 1st Year.</p>
+                    </div>
+                    <button onclick="clearAllData()" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-4 py-2 rounded-lg border border-rose-100 transition"><i class="fa-solid fa-trash mr-1.5"></i>Clear Database</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-slate-600">
+                        <thead class="bg-slate-50 text-xs uppercase font-extrabold text-slate-500 tracking-wider">
+                            <tr>
+                                <th class="p-4">Day & Date</th>
+                                <th class="p-4">Roll No</th>
+                                <th class="p-4">Student Name</th>
+                                <th class="p-4">Course & Branch</th>
+                                <th class="p-4">Semester</th>
+                                <th class="p-4">Subject Name</th>
+                                <th class="p-4 text-center">Daily Status</th>
+                                <th class="p-4 text-center">Attended</th>
+                                <th class="p-4 text-center">Occurred</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-table-body" class="divide-y divide-slate-100">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STUDENT PORTAL ================= -->
+        <section id="section-student" class="hidden space-y-6">
+            <div class="bg-white/95 backdrop-blur-xl p-6 sm:p-8 rounded-2xl shadow-2xl border border-white/20">
+                <h2 class="text-xl font-bold text-slate-800 mb-2 flex items-center">
+                    <i class="fa-solid fa-magnifying-glass text-violet-600 mr-2.5"></i>Student Attendance Lookup (M.Tech 1st Year)
+                </h2>
+                <p class="text-xs text-slate-500 mb-6">Enter your University Roll Number to review subject-wise percentages, daily statuses, course, and branch details.</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 max-w-2xl">
+                    <div class="flex-1">
+                        <input type="text" id="s-search-roll" placeholder="Enter Roll Number (e.g. 2601530200001)" class="w-full border border-slate-300 rounded-xl p-3.5 text-sm font-medium focus:ring-2 focus:ring-violet-500 bg-slate-50 focus:bg-white transition">
+                    </div>
+                    <button onclick="searchStudentAttendance()" class="px-8 py-3.5 text-sm font-bold bg-violet-600 text-white rounded-xl hover:bg-violet-700 transition shadow-lg shadow-violet-600/30 flex items-center justify-center">
+                        <i class="fa-solid fa-search mr-2"></i>View Record
+                    </button>
+                </div>
+            </div>
+
+            <!-- Student Dashboard Results -->
+            <div id="student-result-container" class="hidden space-y-6">
+                <!-- Student Info Card -->
+                <div class="bg-white/95 backdrop-blur-xl border border-white/20 p-6 rounded-2xl shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-1">
+                            <span class="bg-violet-600 text-white text-xs font-black px-2.5 py-1 rounded-md" id="res-branch-badge">CSE</span>
+                            <span class="text-xs font-semibold text-slate-400">RKGIT-M.Tech 1st Year</span>
+                        </div>
+                        <h3 id="res-student-name" class="text-xl font-black text-slate-900"></h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Roll Number: <span id="res-student-roll" class="font-bold text-slate-700"></span></p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs w-full md:w-auto">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <p class="text-slate-400 uppercase font-bold text-[10px]">Father's Name</p>
+                            <p id="res-student-father" class="font-bold text-slate-800 mt-0.5 text-sm"></p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <p class="text-slate-400 uppercase font-bold text-[10px]">Course & Branch</p>
+                            <p id="res-student-course-branch" class="font-bold text-slate-800 mt-0.5 text-sm"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Semester Selector Tabs -->
+                <div class="flex space-x-3 bg-white/60 p-2 rounded-2xl border border-white/40 w-fit backdrop-blur-md shadow-sm">
+                    <button onclick="filterStudentSemester('Semester 1')" id="sem1-tab" class="px-5 py-2.5 text-xs font-extrabold rounded-xl bg-violet-600 text-white shadow transition">Semester 1</button>
+                    <button onclick="filterStudentSemester('Semester 2')" id="sem2-tab" class="px-5 py-2.5 text-xs font-extrabold rounded-xl text-slate-700 hover:bg-white transition">Semester 2</button>
+                </div>
+
+                <!-- Subject-Wise Attendance Summary Table -->
+                <div class="bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-white/20 overflow-hidden">
+                    <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                        <h3 class="font-bold text-slate-800 text-base flex items-center">
+                            <i class="fa-solid fa-table-cells text-violet-600 mr-2"></i>Subject-Wise Attendance Summary Breakdown
+                        </h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-600">
+                            <thead class="bg-slate-50 text-xs uppercase font-extrabold text-slate-500 tracking-wider">
+                                <tr>
+                                    <th class="p-4">Subject Name</th>
+                                    <th class="p-4">Course & Branch</th>
+                                    <th class="p-4">Semester</th>
+                                    <th class="p-4 text-center">Classes Attended (Present)</th>
+                                    <th class="p-4 text-center">Total Classes Occur</th>
+                                    <th class="p-4 text-center">Percentage</th>
+                                    <th class="p-4 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-subject-table-body" class="divide-y divide-slate-100">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Date-Wise Attendance Log History Table -->
+                <div class="bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-white/20 overflow-hidden">
+                    <div class="p-6 border-b border-slate-100">
+                        <h3 class="font-bold text-slate-800 text-base flex items-center">
+                            <i class="fa-solid fa-calendar-days text-violet-600 mr-2"></i>Day and Date-Wise Attendance Log History
+                        </h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-600">
+                            <thead class="bg-slate-50 text-xs uppercase font-extrabold text-slate-500 tracking-wider">
+                                <tr>
+                                    <th class="p-4">Day & Date</th>
+                                    <th class="p-4">Course & Branch</th>
+                                    <th class="p-4">Semester</th>
+                                    <th class="p-4">Subject Name</th>
+                                    <th class="p-4 text-center">Daily Present / Absent Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-date-table-body" class="divide-y divide-slate-100">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="student-empty-state" class="bg-white/95 backdrop-blur-xl p-16 text-center rounded-2xl shadow-xl border border-white/20">
+                <div class="bg-violet-50 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 text-violet-600 text-2xl shadow-inner">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+                <h3 class="font-bold text-slate-800 text-lg mb-1">No Attendance Record Displayed</h3>
+                <p class="text-slate-500 text-xs max-w-sm mx-auto">Please enter your valid Roll Number above and click "View Record" to load your M.Tech 1st year academic dashboard.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Set default date to today
+        document.getElementById('t-date').valueAsDate = new Date();
+
+        // Branch-wise curriculum subjects mapping for M.Tech Semester 1 & Semester 2 (1st Year)
+        const branchSubjects = {
+            "CSE": {
+                "Semester 1": [
+                    "MTCS101 - Advanced Data Structures and Algorithms (Theory)",
+                    "MTCS102 - Advanced Computer Networks (Theory)",
+                    "MTCS011 - Research Methodology and IPR (Theory)",
+                    "MTCS151 - Advanced Algorithms Lab (Practical)"
+                ],
+                "Semester 2": [
+                    "MTCS201 - Machine Learning & Deep Learning (Theory)",
+                    "MTCS202 - Cloud Computing and Virtualization (Theory)",
+                    "MTCS021 - Mini Project with Seminar (Practical)",
+                    "MTCS251 - Advanced Systems Lab (Practical)"
+                ]
+            },
+            "CS": {
+                "Semester 1": [
+                    "MTCS101 - Advanced Data Structures and Algorithms (Theory)",
+                    "MTCS102 - Advanced Computer Networks (Theory)",
+                    "MTCS011 - Research Methodology and IPR (Theory)",
+                    "MTCS151 - Advanced Algorithms Lab (Practical)"
+                ],
+                "Semester 2": [
+                    "MTCS201 - Machine Learning & Deep Learning (Theory)",
+                    "MTCS202 - Cloud Computing and Virtualization (Theory)",
+                    "MTCS021 - Mini Project with Seminar (Practical)",
+                    "MTCS251 - Advanced Systems Lab (Practical)"
+                ]
+            },
+            "IT": {
+                "Semester 1": [
+                    "MTIT101 - Advanced Information Security (Theory)",
+                    "MTIT102 - Data Warehousing & Data Mining (Theory)",
+                    "MTCS011 - Research Methodology and IPR (Theory)",
+                    "MTIT151 - Info Security Lab (Practical)"
+                ],
+                "Semester 2": [
+                    "MTIT201 - Advanced Web Technologies & Services (Theory)",
+                    "MTIT202 - Big Data Analytics (Theory)",
+                    "MTCS021 - Mini Project with Seminar (Practical)",
+                    "MTIT251 - Big Data Lab (Practical)"
+                ]
+            },
+            "CSE(DS)": {
+                "Semester 1": [
+                    "MTDS101 - Foundations of Data Science (Theory)",
+                    "MTDS102 - Advanced Database Systems (Theory)",
+                    "MTCS011 - Research Methodology and IPR (Theory)",
+                    "MTDS151 - Data Science Lab (Practical)"
+                ],
+                "Semester 2": [
+                    "MTDS201 - Predictive Analytics & Modeling (Theory)",
+                    "MTDS202 - Scalable Data Processing (Theory)",
+                    "MTCS021 - Mini Project with Seminar (Practical)",
+                    "MTDS251 - Analytics Lab (Practical)"
+                ]
+            },
+            "CSE(AIML)": {
+                "Semester 1": [
+                    "MTAI101 - Mathematical Foundations for AI/ML (Theory)",
+                    "MTAI102 - Advanced Machine Learning (Theory)",
+                    "MTCS011 - Research Methodology and IPR (Theory)",
+                    "MTAI151 - AI Lab (Practical)"
+                ],
+                "Semester 2": [
+                    "MTAI201 - Deep Learning and Computer Vision (Theory)",
+                    "MTAI202 - Natural Language Processing (Theory)",
+                    "MTCS021 - Mini Project with Seminar (Practical)",
+                    "MTAI251 - Deep Learning Lab (Practical)"
+                ]
+            },
+            "CSE(IOT)": {
+                "Semester 1": [
+                    "MTOT101 - IoT Architecture & Protocols (Theory)",
+                    "MTOT102 - Embedded Systems Design (Theory)",
+                    "MTCS011 - Research Methodology and IPR (Theory)",
+                    "MTOT151 - IoT Lab (Practical)"
+                ],
+                "Semester 2": [
+                    "MTOT201 - Edge and Fog Computing (Theory)",
+                    "MTOT202 - IoT Security and Privacy (Theory)",
+                    "MTCS021 - Mini Project with Seminar (Practical)",
+                    "MTOT251 - Edge Lab (Practical)"
+                ]
+            },
+            "ECE": {
+                "Semester 1": [
+                    "MTEC101 - Advanced Digital Signal Processing (Theory)",
+                    "MTEC102 - VLSI Design Methodologies (Theory)",
+                    "MTCS011 - Research Methodology and IPR (Theory)",
+                    "MTEC151 - VLSI Lab (Practical)"
+                ],
+                "Semester 2": [
+                    "MTEC201 - Wireless and Mobile Communication (Theory)",
+                    "MTEC202 - Embedded IoT Systems (Theory)",
+                    "MTCS021 - Mini Project with Seminar (Practical)",
+                    "MTEC251 - Communication Lab (Practical)"
+                ]
+            },
+            "Mechanical": {
+                "Semester 1": [
+                    "MTME101 - Advanced Finite Element Analysis (Theory)",
+                    "MTME102 - Computer Aided Design & Manufacturing (Theory)",
+                    "MTCS011 - Research Methodology and IPR (Theory)",
+                    "MTME151 - FEA Lab (Practical)"
+                ],
+                "Semester 2": [
+                    "MTME201 - Advanced Robotics & Automation (Theory)",
+                    "MTME202 - Computational Fluid Dynamics (Theory)",
+                    "MTCS021 - Mini Project with Seminar (Practical)",
+                    "MTME251 - CFD Lab (Practical)"
+                ]
+            },
+            "Civil": {
+                "Semester 1": [
+                    "MTCE101 - Advanced Structural Analysis (Theory)",
+                    "MTCE102 - Advanced Concrete Technology (Theory)",
+                    "MTCS011 - Research Methodology and IPR (Theory)",
+                    "MTCE151 - Structural Lab (Practical)"
+                ],
+                "Semester 2": [
+                    "MTCE201 - Finite Element Methods in Civil Engineering (Theory)",
+                    "MTCE202 - Earthquake Resistant Design (Theory)",
+                    "MTCS021 - Mini Project with Seminar (Practical)",
+                    "MTCE251 - CAD Lab (Practical)"
+                ]
+            }
+        };
+
+        function updateSubjectsList() {
+            const branchSelect = document.getElementById('t-branch').value;
+            const semesterSelect = document.getElementById('t-semester').value;
+            const subjectDropdown = document.getElementById('t-subject');
+
+            subjectDropdown.innerHTML = '';
+
+            const subjects = branchSubjects[branchSelect]?.[semesterSelect] || [];
+            
+            if (subjects.length === 0) {
+                const opt = document.createElement('option');
+                opt.value = "";
+                opt.textContent = "No subjects available";
+                subjectDropdown.appendChild(opt);
+                return;
+            }
+
+            subjects.forEach(sub => {
+                const opt = document.createElement('option');
+                opt.value = sub;
+                opt.textContent = sub;
+                subjectDropdown.appendChild(opt);
+            });
+        }
+
+        // LocalStorage Initialization with sample M.Tech 1st year data
+        let attendanceData = JSON.parse(localStorage.getItem('rkgit_mtech_1st_year')) || [
+            {
+                date: "2026-08-19",
+                day: "Wednesday, 2026-08-19",
+                roll: "2601530200001",
+                name: "Harsh Mani Pandey",
+                father: "Rakesh Pandey",
+                course: "M.Tech",
+                branch: "CSE",
+                semester: "Semester 1",
+                subject: "MTCS101 - Advanced Data Structures and Algorithms (Theory)",
+                daily: "Present",
+                present: 27,
+                occurred: 30
+            },
+            {
+                date: "2026-08-19",
+                day: "Wednesday, 2026-08-19",
+                roll: "2601530200001",
+                name: "Harsh Mani Pandey",
+                father: "Rakesh Pandey",
+                course: "M.Tech",
+                branch: "CSE",
+                semester: "Semester 1",
+                subject: "MTCS102 - Advanced Computer Networks (Theory)",
+                daily: "Present",
+                present: 25,
+                occurred: 28
+            }
+        ];
+
+        let currentActiveRoll = "";
+        let currentActiveSemester = "Semester 1";
+
+        function switchTab(role) {
+            const teacherSec = document.getElementById('section-teacher');
+            const studentSec = document.getElementById('section-student');
+            const btnTeacher = document.getElementById('btn-teacher');
+            const btnStudent = document.getElementById('btn-student');
+
+            if (role === 'teacher') {
+                teacherSec.classList.remove('hidden');
+                studentSec.classList.add('hidden');
+                btnTeacher.className = "px-5 py-2 text-xs sm:text-sm font-bold rounded-lg bg-violet-600 text-white shadow-md transition-all";
+                btnStudent.className = "px-5 py-2 text-xs sm:text-sm font-bold rounded-lg text-violet-200 hover:text-white transition-all";
+                renderTeacherTable();
+            } else {
+                teacherSec.classList.add('hidden');
+                studentSec.classList.remove('hidden');
+                btnStudent.className = "px-5 py-2 text-xs sm:text-sm font-bold rounded-lg bg-violet-600 text-white shadow-md transition-all";
+                btnTeacher.className = "px-5 py-2 text-xs sm:text-sm font-bold rounded-lg text-violet-200 hover:text-white transition-all";
+            }
+        }
+
+        function saveAttendance(e) {
+            e.preventDefault();
+            const dateInput = document.getElementById('t-date').value;
+            
+            const dateObj = new Date(dateInput);
+            const dayName = dateObj.toLocaleDateString('en-US', { weekday: 'long' });
+            const formattedDate = `${dayName}, ${dateInput}`;
+
+            const record = {
+                date: dateInput,
+                day: formattedDate,
+                course: document.getElementById('t-course').value,
+                branch: document.getElementById('t-branch').value,
+                semester: document.getElementById('t-semester').value,
+                subject: document.getElementById('t-subject').value,
+                roll: document.getElementById('t-roll').value.trim(),
+                name: document.getElementById('t-name').value.trim(),
+                father: document.getElementById('t-father').value.trim(),
+                daily: document.getElementById('t-daily').value,
+                occurred: parseInt(document.getElementById('t-occur').value),
+                present: parseInt(document.getElementById('t-present').value)
+            };
+
+            if (record.present > record.occurred) {
+                alert("Total Class Taken (Present) cannot exceed Total Class Occur!");
+                return;
+            }
+
+            const existingIndex = attendanceData.findIndex(item => item.roll === record.roll && item.subject === record.subject);
+            
+            if (existingIndex > -1) {
+                attendanceData[existingIndex] = record;
+            } else {
+                attendanceData.push(record);
+            }
+
+            localStorage.setItem('rkgit_mtech_1st_year', JSON.stringify(attendanceData));
+            alert('Attendance record successfully saved!');
+            document.getElementById('attendance-form').reset();
+            document.getElementById('t-date').valueAsDate = new Date();
+            updateSubjectsList();
+            renderTeacherTable();
+        }
+
+        function renderTeacherTable() {
+            const tbody = document.getElementById('teacher-table-body');
+            tbody.innerHTML = '';
+
+            if (attendanceData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400 font-medium">No attendance records found in database.</td></tr>`;
+                return;
+            }
+
+            attendanceData.forEach((item) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50/80 transition";
+                tr.innerHTML = `
+                    <td class="p-4 font-medium text-slate-700">${item.day}</td>
+                    <td class="p-4 font-bold text-slate-900">${item.roll}</td>
+                    <td class="p-4 font-semibold text-slate-800">${item.name}</td>
+                    <td class="p-4"><span class="bg-slate-100 font-bold px-2.5 py-1 rounded-md text-xs text-violet-700">${item.course} - ${item.branch}</span></td>
+                    <td class="p-4"><span class="text-xs font-semibold text-violet-600 bg-violet-50 px-2.5 py-1 rounded-md">${item.semester}</span></td>
+                    <td class="p-4 font-medium text-slate-800">${item.subject}</td>
+                    <td class="p-4 text-center">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold ${item.daily === 'Present' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                            ${item.daily}
+                        </span>
+                    </td>
+                    <td class="p-4 text-center font-bold text-emerald-600">${item.present}</td>
+                    <td class="p-4 text-center font-bold text-slate-700">${item.occurred}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function searchStudentAttendance() {
+            const rollInput = document.getElementById('s-search-roll').value.trim();
+            if (!rollInput) {
+                alert("Please enter a valid Roll Number.");
+                return;
+            }
+            currentActiveRoll = rollInput;
+            loadStudentDashboard(rollInput, currentActiveSemester);
+        }
+
+        function filterStudentSemester(sem) {
+            currentActiveSemester = sem;
+            const btn1 = document.getElementById('sem1-tab');
+            const btn2 = document.getElementById('sem2-tab');
+
+            if (sem === 'Semester 1') {
+                btn1.className = "px-5 py-2.5 text-xs font-extrabold rounded-xl bg-violet-600 text-white shadow transition";
+                btn2.className = "px-5 py-2.5 text-xs font-extrabold rounded-xl text-slate-700 hover:bg-white transition";
+            } else {
+                btn2.className = "px-5 py-2.5 text-xs font-extrabold rounded-xl bg-violet-600 text-white shadow transition";
+                btn1.className = "px-5 py-2.5 text-xs font-extrabold rounded-xl text-slate-700 hover:bg-white transition";
+            }
+
+            if (currentActiveRoll) {
+                loadStudentDashboard(currentActiveRoll, currentActiveSemester);
+            }
+        }
+
+        function loadStudentDashboard(roll, semester) {
+            const resultContainer = document.getElementById('student-result-container');
+            const emptyState = document.getElementById('student-empty-state');
+            const subjectTbody = document.getElementById('student-subject-table-body');
+            const dateTbody = document.getElementById('student-date-table-body');
+
+            const studentRecords = attendanceData.filter(item => item.roll === roll);
+
+            if (studentRecords.length === 0) {
+                alert("No records found for Roll Number: " + roll);
+                resultContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('res-student-name').innerText = studentRecords[0].name;
+            document.getElementById('res-student-roll').innerText = studentRecords[0].roll;
+            document.getElementById('res-student-father').innerText = studentRecords[0].father;
+            document.getElementById('res-student-course-branch').innerText = `${studentRecords[0].course} - ${studentRecords[0].branch}`;
+            document.getElementById('res-branch-badge').innerText = studentRecords[0].branch;
+
+            const semRecords = studentRecords.filter(item => item.semester === semester);
+
+            subjectTbody.innerHTML = '';
+            if (semRecords.length === 0) {
+                subjectTbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 font-medium">No subjects recorded for ${semester} under this roll number.</td></tr>`;
+            } else {
+                semRecords.forEach(record => {
+                    const percentage = record.occurred > 0 ? ((record.present / record.occurred) * 100).toFixed(1) : 0;
+                    const isSafe = percentage >= 75;
+                    const badgeClass = isSafe ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200';
+                    const statusText = isSafe ? 'Safe (>=75%)' : 'Low (<75%)';
+
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-50 transition";
+                    tr.innerHTML = `
+                        <td class="p-4 font-bold text-slate-800">${record.subject}</td>
+                        <td class="p-4 font-medium text-slate-700">${record.course} - ${record.branch}</td>
+                        <td class="p-4 font-semibold text-violet-600">${record.semester}</td>
+                        <td class="p-4 text-center font-extrabold text-emerald-600">${record.present}</td>
+                        <td class="p-4 text-center font-extrabold text-slate-700">${record.occurred}</td>
+                        <td class="p-4 text-center font-black text-slate-900">${percentage}%</td>
+                        <td class="p-4 text-center">
+                            <span class="px-3 py-1 rounded-lg font-bold text-xs ${badgeClass}">${statusText}</span>
+                        </td>
+                    `;
+                    subjectTbody.appendChild(tr);
+                });
+            }
+
+            dateTbody.innerHTML = '';
+            studentRecords.forEach(record => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition";
+                tr.innerHTML = `
+                    <td class="p-4 font-semibold text-slate-700">${record.day}</td>
+                    <td class="p-4 font-medium text-slate-700">${record.course} - ${record.branch}</td>
+                    <td class="p-4 font-medium text-violet-600">${record.semester}</td>
+                    <td class="p-4 font-medium text-slate-800">${record.subject}</td>
+                    <td class="p-4 text-center">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold ${record.daily === 'Present' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                            ${record.daily}
+                        </span>
+                    </td>
+                `;
+                dateTbody.appendChild(tr);
+            });
+
+            emptyState.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+        }
+
+        function clearAllData() {
+            if (confirm("Are you sure you want to clear all attendance data?")) {
+                localStorage.removeItem('rkgit_mtech_1st_year');
+                attendanceData = [];
+                renderTeacherTable();
+                document.getElementById('student-result-container').classList.add('hidden');
+                document.getElementById('student-empty-state').classList.remove('hidden');
+            }
+        }
+
+        window.onload = function() {
+            updateSubjectsList();
+            renderTeacherTable();
+        };
+    </script>
+</body>
+</html>

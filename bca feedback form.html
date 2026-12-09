@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA Student Feedback Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom Tech Cyber Grid Pattern */
+        .bg-cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-cyber-grid">
+
+    <!-- Background Graphic Design Elements (Glow Orbs) -->
+    <div class="absolute -top-40 -left-40 w-[500px] h-[500px] bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-violet-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-blue-600/10 rounded-full blur-[150px] pointer-events-none"></div>
+
+    <!-- Decorative Tech SVG Accents -->
+    <div class="absolute top-10 left-10 opacity-10 pointer-events-none hidden sm:block">
+        <svg width="120" height="120" viewBox="0 0 100 100" fill="none" stroke="currentColor" class="text-indigo-400">
+            <path d="M10 30 L50 10 L90 30 L90 70 L50 90 L10 70 Z" stroke-width="2"/>
+            <circle cx="50" cy="50" r="15" stroke-width="2"/>
+        </svg>
+    </div>
+    <div class="absolute bottom-10 right-10 opacity-10 pointer-events-none hidden sm:block">
+        <svg width="140" height="140" viewBox="0 0 100 100" fill="none" stroke="currentColor" class="text-violet-400">
+            <rect x="20" y="20" width="60" height="60" stroke-width="2" stroke-dasharray="6 6"/>
+            <line x1="20" y1="20" x2="80" y2="80" stroke-width="2"/>
+        </svg>
+    </div>
+
+    <!-- Main Card Container -->
+    <div class="max-w-lg w-full bg-slate-900/90 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden border border-slate-800 relative z-10">
+        
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-indigo-600 to-violet-700 p-8 text-center text-white relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-32 h-32 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="inline-flex items-center justify-center w-14 h-14 bg-white/10 rounded-2xl mb-3 text-2xl font-bold backdrop-blur-md border border-white/20 shadow-inner">
+                💻
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">BCA Feedback Portal</h1>
+            <p class="text-indigo-100 text-xs sm:text-sm mt-1 opacity-90">Help us enhance your computer applications curriculum and labs</p>
+        </div>
+
+        <!-- Form Wrapper -->
+        <div id="formWrapper" class="p-8">
+            <form id="feedbackForm" class="space-y-5">
+                
+                <!-- Student Name Box -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Student Name</label>
+                    <input type="text" id="studentName" required placeholder="Enter your full name" 
+                        class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition duration-200 text-sm">
+                </div>
+
+                <!-- Year Box & Branch Box Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Year Box -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Academic Year</label>
+                        <select id="bcaYear" required 
+                            class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 text-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition duration-200 text-sm">
+                            <option value="" class="bg-slate-900 text-slate-500">Select Year...</option>
+                            <option value="1st Year" class="bg-slate-900">1st Year</option>
+                            <option value="2nd Year" class="bg-slate-900">2nd Year</option>
+                            <option value="3rd Year" class="bg-slate-900">3rd Year</option>
+                        </select>
+                    </div>
+
+                    <!-- All Branch Box -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Branch / Specialization</label>
+                        <select id="bcaBranch" required 
+                            class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 text-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition duration-200 text-sm">
+                            <option value="" class="bg-slate-900 text-slate-500">Select Branch...</option>
+                            <option value="BCA (General)" class="bg-slate-900">BCA (General)</option>
+                            <option value="BCA (Data Science)" class="bg-slate-900">BCA (Data Science)</option>
+                            <option value="BCA (Artificial Intelligence & ML)" class="bg-slate-900">BCA (AI & ML)</option>
+                            <option value="BCA (Cyber Security)" class="bg-slate-900">BCA (Cyber Security)</option>
+                            <option value="BCA (Cloud Computing)" class="bg-slate-900">BCA (Cloud Computing)</option>
+                            <option value="BCA (Software Engineering)" class="bg-slate-900">BCA (Software Engineering)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Suggestion Box -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Suggestion Box</label>
+                    <textarea id="suggestionBox" rows="4" required placeholder="Share your suggestions, lab feedback, or comments..." 
+                        class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition duration-200 text-sm resize-none"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" 
+                    class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 active:scale-[0.98] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-indigo-900/40 transition-all duration-200 text-sm">
+                    Submit Feedback
+                </button>
+            </form>
+        </div>
+
+        <!-- Thank You Message Container (Hidden by Default) -->
+        <div id="thankYouMessage" class="hidden p-12 text-center fade-in space-y-4">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-full text-3xl font-bold mb-1 shadow-inner">
+                ✓
+            </div>
+            <h2 class="text-3xl font-extrabold text-white tracking-tight">Thank You!</h2>
+            <p class="text-slate-400 text-sm max-w-sm mx-auto leading-relaxed">
+                We appreciate you taking the time to share your feedback. Your response has been successfully recorded.
+            </p>
+            <div class="pt-4">
+                <button onclick="resetForm()" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 px-4 py-2.5 rounded-xl transition border border-indigo-500/20">
+                    ← Submit Another Response
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Interaction Logic -->
+    <script>
+        const feedbackForm = document.getElementById('feedbackForm');
+        const formWrapper = document.getElementById('formWrapper');
+        const thankYouMessage = document.getElementById('thankYouMessage');
+
+        feedbackForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Capture form values
+            const feedbackData = {
+                studentName: document.getElementById('studentName').value,
+                year: document.getElementById('bcaYear').value,
+                branch: document.getElementById('bcaBranch').value,
+                suggestion: document.getElementById('suggestionBox').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Log data to console (ready for backend / database connection)
+            console.log('BCA Feedback Submitted:', feedbackData);
+
+            // Transition UI views
+            formWrapper.classList.add('hidden');
+            thankYouMessage.classList.remove('hidden');
+        });
+
+        function resetForm() {
+            feedbackForm.reset();
+            thankYouMessage.classList.add('hidden');
+            formWrapper.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

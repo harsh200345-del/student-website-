@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civil Engineering 4th Year Study & Lab Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 35px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+
+    .header p {
+      font-size: 15px;
+      color: #94a3b8;
+    }
+
+    .section-title {
+      font-size: 20px;
+      color: #0f172a;
+      margin: 35px 0 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 22px;
+      background-color: #2563eb;
+      border-radius: 3px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      margin-bottom: 25px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 850px;
+    }
+
+    thead {
+      background-color: #f8fafc;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    th {
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #475569;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .tr-lab-header td {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 10px 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 4px;
+    }
+
+    .badge-core {
+      background-color: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-elective {
+      background-color: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge-lab {
+      background-color: #f3e8ff;
+      color: #7e22ce;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-notes {
+      background-color: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-notes:hover {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-lecture {
+      background-color: #f0fdf4;
+      color: #16a34a;
+      border: 1px solid #bbf7d0;
+    }
+
+    .btn-lecture:hover {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-lab {
+      background-color: #faf5ff;
+      color: #9333ea;
+      border: 1px solid #e9d5ff;
+    }
+
+    .btn-lab:hover {
+      background-color: #9333ea;
+      color: #ffffff;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Header Section -->
+    <div class="header">
+      <h1>Department of Civil Engineering</h1>
+      <p>Final Year Academic Resource Portal (Semesters VII & VIII)</p>
+    </div>
+
+    <!-- Semester 7 Section -->
+    <h2 class="section-title">Semester VII - Theory & Practical Subjects</h2>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Subject / Lab Name</th>
+            <th>Type</th>
+            <th>Notes / Lab Manual (PDF)</th>
+            <th>Video Lectures / Demos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Theory Subjects -->
+          <tr>
+            <td><strong>CE701</strong></td>
+            <td>Earthquake Engineering & Structural Dynamics</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Earthquake+Engineering+Civil+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Earthquake+Engineering+Civil+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE702</strong></td>
+            <td>Water Resources Engineering & Irrigation</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Water+Resources+and+Irrigation+Engineering+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Irrigation+Engineering+Water+Resources+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE703</strong></td>
+            <td>Transportation Engineering - II (Railways, Tunnels, Docks)</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Railway+Bridge+and+Tunnel+Engineering+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Railway+Bridge+Tunnel+Engineering+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE704</strong></td>
+            <td>Prestressed Concrete Structures</td>
+            <td><span class="badge badge-elective">Elective</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Prestressed+Concrete+Structures+Civil+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Prestressed+Concrete+Structures+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE705</strong></td>
+            <td>Bridge Engineering</td>
+            <td><span class="badge badge-elective">Elective</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Bridge+Engineering+Civil+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Bridge+Engineering+Lectures+Civil" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+
+          <!-- Practical Labs Header -->
+          <tr class="tr-lab-header">
+            <td colspan="5">🧪 Practical Laboratories & Project (Semester VII)</td>
+          </tr>
+
+          <tr>
+            <td><strong>CE706L</strong></td>
+            <td>Computer Aided Structural Analysis Lab (ETABS / SAP2000)</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=ETABS+SAP2000+Structural+Analysis+Lab+Manual+PDF" target="_blank" class="btn btn-lab">🧪 Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=ETABS+Structural+Analysis+Tutorial" target="_blank" class="btn btn-lecture">▶ Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE707L</strong></td>
+            <td>Irrigation & Environmental Detailing Design Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Irrigation+Engineering+Design+and+Drawing+Lab+Manual+PDF" target="_blank" class="btn btn-lab">🧪 Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Irrigation+Engineering+Drawing+Tutorial" target="_blank" class="btn btn-lecture">▶ Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE708P</strong></td>
+            <td>Major Project Stage-I & Industrial Training</td>
+            <td><span class="badge badge-lab">Project / Seminar</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Civil+Engineering+Major+Project+Report+Format+PDF" target="_blank" class="btn btn-notes">📄 Project Guidelines</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Civil+Engineering+Final+Year+Project+Ideas" target="_blank" class="btn btn-lecture">▶ Project Guidance</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Semester 8 Section -->
+    <h2 class="section-title">Semester VIII - Theory & Final Project</h2>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Subject / Lab Name</th>
+            <th>Type</th>
+            <th>Notes / Lab Manual (PDF)</th>
+            <th>Video Lectures / Demos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Theory Subjects -->
+          <tr>
+            <td><strong>CE801</strong></td>
+            <td>Construction Contracts, Valuation & Legal Aspects</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Construction+Contracts+and+Valuation+Civil+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Construction+Contracts+and+Valuation+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE802</strong></td>
+            <td>Ground Improvement Techniques</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Ground+Improvement+Techniques+Civil+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Ground+Improvement+Techniques+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE803</strong></td>
+            <td>Disaster Management & Mitigation</td>
+            <td><span class="badge badge-elective">Elective</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Disaster+Management+Civil+Engineering+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Disaster+Management+Civil+Engineering+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE804</strong></td>
+            <td>Urban Transportation Planning</td>
+            <td><span class="badge badge-elective">Elective</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Urban+Transportation+Planning+Civil+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Urban+Transportation+Planning+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+
+          <!-- Practical / Final Project Header -->
+          <tr class="tr-lab-header">
+            <td colspan="5">🎓 Final Project & Comprehensive Evaluation (Semester VIII)</td>
+          </tr>
+
+          <tr>
+            <td><strong>CE805P</strong></td>
+            <td>Major Project Stage-II / Final Dissertation</td>
+            <td><span class="badge badge-lab">Final Project</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Civil+Engineering+Final+Year+Project+Report+Sample+PDF" target="_blank" class="btn btn-notes">📄 Thesis Format PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=How+to+present+final+year+civil+engineering+project" target="_blank" class="btn btn-lecture">▶ Presentation Tips</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE806V</strong></td>
+            <td>Comprehensive Technical Viva-Voce</td>
+            <td><span class="badge badge-lab">Viva / Evaluation</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Civil+Engineering+Viva+Voce+Questions+and+Answers+PDF" target="_blank" class="btn btn-notes">📄 Viva Prep Notes</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Civil+Engineering+Job+and+Viva+Interview+Questions" target="_blank" class="btn btn-lecture">▶ Watch Viva Guide</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      <p>© 2026 Department of Civil Engineering Academic Portal | All Rights Reserved</p>
+    </div>
+
+  </div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU Civil Engineering 4th Year - Faculty & Study Portal</title>
+    <style>
+        :root {
+            --primary-color: #003366; /* AKTU Academic Blue Theme */
+            --secondary-color: #f4f6f9;
+            --border-color: #d1d5db;
+            --text-color: #1f2937;
+            --accent-color: #2563eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        header span {
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 950px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+            margin-bottom: 25px;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        /* Form Controls */
+        form label {
+            display: block;
+            margin-top: 14px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        form select, form input[type="text"], form input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .upload-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 20px;
+            width: 100%;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .upload-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Data Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-theory {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .badge-practical {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        a.action-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a.action-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Dr. A.P.J. Abdul Kalam Technical University (AKTU)</h1>
+        <span>Civil Engineering 4th Year Portal</span>
+    </header>
+
+    <div class="container">
+        <div class="grid-layout">
+            
+            <!-- Left Column: Teacher Upload Panel -->
+            <div>
+                <div class="card">
+                    <h2>Faculty Upload Portal (4th Year Civil)</h2>
+                    <form id="uploadForm">
+                        <label for="category">Subject Category:</label>
+                        <select id="category" name="category" required>
+                            <option value="Theory">Theory Subject</option>
+                            <option value="Practical">Practical / Project</option>
+                        </select>
+
+                        <label for="subject">Select AKTU Civil Subject:</label>
+                        <select id="subject" name="subject" required>
+                            <optgroup label="Semester 7 Core & Electives (CE)">
+                                <option value="KCE-701: Design of Hydraulic Structures">KCE-701: Design of Hydraulic Structures</option>
+                                <option value="KCE-702: Environmental Engineering-II">KCE-702: Environmental Engineering-II</option>
+                                <option value="KCE-071: Transportation Engineering-II">KCE-071: Transportation Engineering-II</option>
+                                <option value="KOE-071: Cloud Computing">KOE-071: Cloud Computing</option>
+                            </optgroup>
+                            <optgroup label="Semester 8 Core & Electives (CE)">
+                                <option value="KCE-801: Waste Treatment & Management">KCE-801: Waste Treatment & Management</option>
+                                <option value="KCE-802: Estimating, Costing & Valuation">KCE-802: Estimating, Costing & Valuation</option>
+                            </optgroup>
+                            <optgroup label="Practical / Project / Training">
+                                <option value="KCE-751: Environmental Engineering Lab">KCE-751: Environmental Engineering Lab</option>
+                                <option value="KCE-752: CAD Design & Detailing Lab">KCE-752: CAD Design & Detailing Lab</option>
+                                <option value="KCE-851: Civil Major Project / Dissertation">KCE-851: Major Project / Dissertation</option>
+                                <option value="KCE-852: Industrial Training Seminar">KCE-852: Industrial Training Seminar</option>
+                            </optgroup>
+                        </select>
+
+                        <label for="contentType">Material Type:</label>
+                        <select id="contentType" name="contentType" required>
+                            <option value="Lecture Notes (PDF)">Lecture Notes (PDF)</option>
+                            <option value="Lecture Slides (PPT)">Lecture Slides (PPT)</option>
+                            <option value="Video Recording Link">Video Recording Link</option>
+                            <option value="Project Guidelines / Manual">Project Guidelines / Code Manual</option>
+                        </select>
+
+                        <label for="title">Topic / Unit Name:</label>
+                        <input type="text" id="title" name="title" placeholder="e.g., Unit-1 Gravity Dams Design Notes" required>
+
+                        <label for="fileInput">Choose File or Provide Link:</label>
+                        <input type="file" id="fileInput" name="fileInput">
+
+                        <button type="submit" class="upload-btn">Upload & Publish Material</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Uploaded Resources Display Tables -->
+            <div>
+                <!-- Theory Section -->
+                <div class="card">
+                    <h2>📚 AKTU 4th Year Civil - Theory Subject Notes & Lectures</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code & Subject</th>
+                                <th>Type</th>
+                                <th>Description / Title</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="theoryTableBody">
+                            <tr>
+                                <td><strong>KCE-701</strong><br>Hydraulic Structures</td>
+                                <td><span class="badge badge-theory">Theory</span></td>
+                                <td>Unit-1: Spillways & Energy Dissipators Notes (PDF)</td>
+                                <td><a href="#" class="action-link">Download</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>KCE-702</strong><br>Environmental Engg-II</td>
+                                <td><span class="badge badge-theory">Theory</span></td>
+                                <td>Unit-2: Wastewater Treatment Plant Design Video Link</td>
+                                <td><a href="#" class="action-link">Watch</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>KCE-071</strong><br>Transportation Engg-II</td>
+                                <td><span class="badge badge-theory">Theory</span></td>
+                                <td>Module 3: Railway Track Geometrics Slides (PPT)</td>
+                                <td><a href="#" class="action-link">Download</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Practical Section -->
+                <div class="card">
+                    <h2>💻 AKTU 4th Year Civil - Practical & Project Materials</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Lab Code & Name</th>
+                                <th>Type</th>
+                                <th>Experiment / Project Title</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="practicalTableBody">
+                            <tr>
+                                <td><strong>KCE-752</strong><br>CAD Design Lab</td>
+                                <td><span class="badge badge-practical">Practical</span></td>
+                                <td>Experiment 1: AutoCAD Structural Plan & Elevation Drawing Manual</td>
+                                <td><a href="#" class="action-link">View Manual</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>KCE-851</strong><br>Major Project</td>
+                                <td><span class="badge badge-practical">Practical</span></td>
+                                <td>Civil Engineering Capstone Project Report Template & Guidelines</td>
+                                <td><a href="#" class="action-link">Download PDF</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // JavaScript handling interactive table update on form submission
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const category = document.getElementById('category').value;
+            const subject = document.getElementById('subject').value;
+            const contentType = document.getElementById('contentType').value;
+            const title = document.getElementById('title').value;
+
+            const tableBodyId = category === 'Theory' ? 'theoryTableBody' : 'practicalTableBody';
+            const targetTable = document.getElementById(tableBodyId);
+
+            const subjectCode = subject.split(':')[0];
+            const subjectName = subject.split(':')[1];
+
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td><strong>${subjectCode}</strong><br>${subjectName}</td>
+                <td><span class="badge ${category === 'Theory' ? 'badge-theory' : 'badge-practical'}">${category}</span></td>
+                <td>${title} (${contentType})</td>
+                <td><a href="#" class="action-link">Access File</a></td>
+            `;
+
+            targetTable.prepend(newRow);
+            alert('Study material successfully uploaded to the AKTU Civil 4th Year portal!');
+            document.getElementById('uploadForm').reset();
+        });
+    </script>
+        <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="Attendece 4RTH year portal.html" target="_top">Attendece 4RTH year portal </a></div>  
+ 
+</body>
+</html>

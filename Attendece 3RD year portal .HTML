@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RKGIT - B.Tech 3rd Year Attendance & Date Log Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Top Header & Navigation -->
+    <header class="bg-slate-900 text-white shadow-md py-3 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-2 sm:mb-0">
+                <span class="text-2xl">🏛️</span>
+                <div>
+                    <h1 class="font-bold text-sm tracking-wide">RKGIT GHAZIABAD - ATTENDANCE & DATE LOG PORTAL</h1>
+                    <p class="text-[10px] text-slate-400">B.Tech Third Year (Semester 5 & 6)</p>
+                </div>
+            </div>
+            <div class="flex space-x-2 bg-slate-800 p-1 rounded-lg border border-slate-700 no-print">
+                <button onclick="switchPortalMode('student')" id="btnStudentMode" class="px-4 py-1.5 rounded-md text-xs font-bold transition bg-white text-slate-950 shadow">
+                    🎓 Student Attendance View
+                </button>
+                <button onclick="switchPortalMode('teacher')" id="btnTeacherMode" class="px-4 py-1.5 rounded-md text-xs font-bold transition text-slate-300 hover:text-white">
+                    👨‍🏫 Teacher Attendance Entry
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- ================= STUDENT VIEW PORTAL ================= -->
+        <div id="studentPortalView" class="space-y-6">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-300 p-5 no-print max-w-xl mx-auto text-center">
+                <h2 class="text-base font-bold text-slate-900 mb-1">Student Attendance Lookup</h2>
+                <p class="text-xs text-slate-500 mb-4">Enter your Roll Number to check subject-wise attendance and date logs.</p>
+                <div class="flex space-x-2">
+                    <input type="text" id="searchRollNo" placeholder="Enter Roll No (e.g., 2501530100045)" class="flex-grow bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-800 focus:outline-none font-semibold">
+                    <button onclick="searchStudentAttendance()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-2 rounded-lg transition text-sm shadow">
+                        View Record
+                    </button>
+                </div>
+                <p id="searchError" class="text-red-600 text-xs mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Attendance Report Card Display -->
+            <div id="attendanceReportWrapper" class="hidden">
+                <div class="bg-white rounded-xl shadow-lg border border-slate-300 p-6 sm:p-8 max-w-4xl mx-auto">
+                    <!-- Header Info -->
+                    <div class="flex flex-col md:flex-row justify-between items-center border-b-2 border-slate-900 pb-4 mb-4 text-center md:text-left">
+                        <div>
+                            <h2 class="text-sm sm:text-base font-bold text-slate-950">RAJ KUMAR GOEL INSTITUTE OF TECHNOLOGY, GHAZIABAD</h2>
+                            <p class="text-xs text-slate-600 font-semibold">Department of Computer Science & Engineering (B.Tech 3rd Year)</p>
+                        </div>
+                        <div class="mt-2 md:mt-0 text-right">
+                            <span class="bg-slate-900 text-white text-xs font-black px-3 py-1.5 rounded tracking-wider">RKGIT-353</span>
+                        </div>
+                    </div>
+
+                    <!-- Student Metadata Box with Course & Branch -->
+                    <div class="border border-slate-300 bg-slate-50 rounded-lg p-4 mb-6 text-xs grid grid-cols-1 sm:grid-cols-2 gap-y-2">
+                        <div><span class="font-semibold text-slate-500 w-32 inline-block">Roll Number:</span> <span id="repRoll" class="font-bold text-slate-900"></span></div>
+                        <div><span class="font-semibold text-slate-500 w-32 inline-block">Student Name:</span> <span id="repName" class="font-bold text-slate-900"></span></div>
+                        <div><span class="font-semibold text-slate-500 w-32 inline-block">Father's Name:</span> <span id="repFather" class="font-bold text-slate-900"></span></div>
+                        <div><span class="font-semibold text-slate-500 w-32 inline-block">Course & Branch:</span> <span id="repCourseBranch" class="font-bold text-slate-900"></span></div>
+                    </div>
+
+                    <!-- Semester Select Tabs for Report (Sem 5 & 6) -->
+                    <div class="flex space-x-2 mb-4">
+                        <button onclick="renderStudentReportForSem('5')" id="repSem5Btn" class="px-4 py-1.5 rounded text-xs font-bold bg-slate-900 text-white shadow">Semester 5</button>
+                        <button onclick="renderStudentReportForSem('6')" id="repSem6Btn" class="px-4 py-1.5 rounded text-xs font-bold bg-slate-200 text-slate-700">Semester 6</button>
+                    </div>
+
+                    <!-- Attendance Table -->
+                    <div class="overflow-x-auto border border-slate-300 rounded-lg mb-6">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-300">
+                                    <th class="p-3">Subject Code</th>
+                                    <th class="p-3">Subject Name</th>
+                                    <th class="p-3 text-center">Type</th>
+                                    <th class="p-3 text-center">Classes Attended</th>
+                                    <th class="p-3 text-center">Total Classes</th>
+                                    <th class="p-3 text-center">Percentage</th>
+                                    <th class="p-3 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentAttendanceTableBody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Date-Wise Attendance Log History Section -->
+                    <h3 class="text-xs font-bold text-slate-900 uppercase mb-2">📅 Date-Wise Attendance Log History</h3>
+                    <div class="overflow-x-auto border border-slate-300 rounded-lg mb-4">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-700 uppercase font-bold border-b border-slate-300">
+                                    <th class="p-2.5">Day & Date</th>
+                                    <th class="p-2.5">Subject Code</th>
+                                    <th class="p-2.5 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentDateLogsBody">
+                                <!-- Dynamic date log rows -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Summary Box -->
+                    <div class="bg-slate-50 border border-slate-300 rounded-lg p-4 flex justify-between items-center text-xs">
+                        <div>
+                            <p class="font-bold text-slate-800">Overall Semester Attendance Summary:</p>
+                            <p class="text-slate-500">Minimum 75% attendance is mandatory as per university norms.</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm font-black text-slate-900" id="overallSemPercentage">0.00%</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 text-center no-print">
+                        <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs px-6 py-2.5 rounded shadow">
+                            🖨️ Print Attendance Record
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TEACHER ATTENDANCE PORTAL ================= -->
+        <div id="teacherPortalView" class="hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-300 p-6 max-w-5xl mx-auto">
+                <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center">
+                    <span class="bg-slate-200 text-slate-900 p-1.5 rounded mr-2 text-sm">👨‍🏫</span> Faculty Subject-Wise Attendance & Daily Log Portal
+                </h2>
+                
+                <!-- Controls & Selectors -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 pb-6 border-b border-slate-300 text-xs font-medium">
+                    <div>
+                        <label class="block font-bold uppercase text-slate-600 mb-1">Select Student</label>
+                        <select id="tStudentSelect" onchange="loadTeacherSubjectTable()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-slate-800 focus:outline-none font-bold">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold uppercase text-slate-600 mb-1">Select Semester (3rd Year)</label>
+                        <select id="tSemesterSelect" onchange="loadTeacherSubjectTable()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-slate-800 focus:outline-none font-bold">
+                            <option value="5">Semester 5 (Theory & Practical)</option>
+                            <option value="6">Semester 6 (Theory & Practical)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold uppercase text-slate-600 mb-1">Select Day & Date</label>
+                        <input type="date" id="attendanceDateInput" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-slate-800 focus:outline-none font-bold">
+                    </div>
+                </div>
+
+                <!-- Add Student Quick Form with Course & Branch -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-300 mb-6 text-xs">
+                    <h3 class="font-bold text-slate-900 mb-3 uppercase">➕ Register New Student in Attendance Register</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-3">
+                        <input type="text" id="newRollNo" placeholder="Roll No (e.g., 2501530100045)" class="bg-white border border-slate-300 rounded px-3 py-2 font-medium">
+                        <input type="text" id="newStudentName" placeholder="Full Name" class="bg-white border border-slate-300 rounded px-3 py-2 font-medium">
+                        <input type="text" id="newFatherName" placeholder="Father's Name" class="bg-white border border-slate-300 rounded px-3 py-2 font-medium">
+                        <input type="text" id="newCourse" placeholder="Course (e.g., B.Tech)" value="B.Tech" class="bg-white border border-slate-300 rounded px-3 py-2 font-medium">
+                        <input type="text" id="newBranch" placeholder="Branch (e.g., CSE)" value="Computer Science & Engineering" class="bg-white border border-slate-300 rounded px-3 py-2 font-medium">
+                    </div>
+                    <div class="text-right">
+                        <button onclick="addNewStudent()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 px-6 rounded transition shadow text-xs">
+                            Register Student
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Subject-Wise Vertical Entry Table with Daily Status, Class Taken, Absent & Total Occur -->
+                <div id="teacherTableContainer" class="overflow-x-auto text-xs mb-6">
+                    <!-- Injected dynamically -->
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="saveCurrentStudentAttendance()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-6 py-2.5 rounded shadow">
+                        💾 Save Attendance Record
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-300 py-4 text-center text-xs text-slate-500 no-print">
+        <p>&copy; 2026 Raj Kumar Goel Institute of Technology (RKGIT), Ghaziabad - Attendance Portal</p>
+    </footer>
+
+    <!-- Application Script -->
+    <script>
+        // B.Tech 3rd Year Subject definitions for Sem 5 & 6 (CSE)
+        const curriculumSubjects = {
+            "5": [
+                { code: "KCS501", name: "Database Management Systems", type: "Theory" },
+                { code: "KCS502", name: "Design and Analysis of Algorithms", type: "Theory" },
+                { code: "KCS503", name: "Compiler Design", type: "Theory" },
+                { code: "KOE051", name: "Departmental Elective-I (Web Tech)", type: "Theory" },
+                { code: "KCS551", name: "Database Management Systems Lab", type: "Practical" },
+                { code: "KCS552", name: "Design and Analysis of Algorithms Lab", type: "Practical" }
+            ],
+            "6": [
+                { code: "KCS601", name: "Artificial Intelligence", type: "Theory" },
+                { code: "KCS602", name: "Web Technology", type: "Theory" },
+                { code: "KCS603", name: "Computer Networks", type: "Theory" },
+                { code: "KOE061", name: "Open Elective-I", type: "Theory" },
+                { code: "KCS651", name: "Artificial Intelligence Lab", type: "Practical" },
+                { code: "KCS652", name: "Computer Networks Lab", type: "Practical" }
+            ]
+        };
+
+        // Initialize default date picker value to today
+        document.addEventListener("DOMContentLoaded", () => {
+            const todayStr = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById("attendanceDateInput");
+            if(dateInput) dateInput.value = todayStr;
+        });
+
+        // Local Storage Database with default sample student for 3rd year
+        let attendanceDB = JSON.parse(localStorage.getItem('rkgit_attendance_yr3_db')) || {
+            students: [
+                {
+                    rollNo: "2501530100045",
+                    name: "HARSH MANI PANDEY",
+                    fatherName: "RAKESH PANDEY",
+                    course: "B.Tech",
+                    branch: "Computer Science & Engineering",
+                    attendance: {
+                        "5": {
+                            "KCS501": { attended: 28, total: 32 },
+                            "KCS502": { attended: 26, total: 30 },
+                            "KCS503": { attended: 29, total: 32 },
+                            "KOE051": { attended: 25, total: 28 },
+                            "KCS551": { attended: 14, total: 15 },
+                            "KCS552": { attended: 13, total: 15 }
+                        },
+                        "6": {
+                            "KCS601": { attended: 24, total: 30 },
+                            "KCS602": { attended: 22, total: 28 },
+                            "KCS603": { attended: 27, total: 30 },
+                            "KOE061": { attended: 25, total: 28 },
+                            "KCS651": { attended: 14, total: 15 },
+                            "KCS652": { attended: 15, total: 15 }
+                        }
+                    },
+                    dateLogs: [
+                        { date: "2026-08-18", sem: "5", code: "KCS501", status: "Present" },
+                        { date: "2026-08-18", sem: "5", code: "KCS502", status: "Present" },
+                        { date: "2026-08-19", sem: "5", code: "KCS503", status: "Present" }
+                    ]
+                }
+            ]
+        };
+
+        function saveData() {
+            localStorage.setItem('rkgit_attendance_yr3_db', JSON.stringify(attendanceDB));
+        }
+
+        function switchPortalMode(mode) {
+            const studentView = document.getElementById("studentPortalView");
+            const teacherView = document.getElementById("teacherPortalView");
+            const btnStud = document.getElementById("btnStudentMode");
+            const btnTeach = document.getElementById("btnTeacherMode");
+
+            if(mode === 'student') {
+                studentView.classList.remove("hidden");
+                teacherView.classList.add("hidden");
+                btnStud.className = "px-4 py-1.5 rounded-md text-xs font-bold transition bg-white text-slate-950 shadow";
+                btnTeach.className = "px-4 py-1.5 rounded-md text-xs font-bold transition text-slate-300 hover:text-white";
+            } else {
+                studentView.classList.add("hidden");
+                teacherView.classList.remove("hidden");
+                btnTeach.className = "px-4 py-1.5 rounded-md text-xs font-bold transition bg-white text-slate-950 shadow";
+                btnStud.className = "px-4 py-1.5 rounded-md text-xs font-bold transition text-slate-300 hover:text-white";
+                populateTeacherStudentDropdown();
+                loadTeacherSubjectTable();
+            }
+        }
+
+        let activeStudentRoll = "";
+        let activeReportSem = "5";
+
+        function searchStudentAttendance() {
+            const rollNo = document.getElementById("searchRollNo").value.trim();
+            const errEl = document.getElementById("searchError");
+            const wrapper = document.getElementById("attendanceReportWrapper");
+
+            if(!rollNo) {
+                errEl.textContent = "Please enter a valid Roll Number.";
+                errEl.classList.remove("hidden");
+                wrapper.classList.add("hidden");
+                return;
+            }
+
+            const student = attendanceDB.students.find(s => s.rollNo === rollNo);
+            if(!student) {
+                errEl.textContent = "No attendance record found for Roll Number: " + rollNo + ".";
+                errEl.classList.remove("hidden");
+                wrapper.classList.add("hidden");
+                return;
+            }
+
+            errEl.classList.add("hidden");
+            activeStudentRoll = rollNo;
+            wrapper.classList.remove("hidden");
+
+            document.getElementById("repRoll").textContent = student.rollNo;
+            document.getElementById("repName").textContent = student.name;
+            document.getElementById("repFather").textContent = student.fatherName;
+            document.getElementById("repCourseBranch").textContent = `${student.course || 'B.Tech'} - ${student.branch || 'Computer Science & Engineering'}`;
+
+            renderStudentReportForSem('5');
+        }
+
+        function renderStudentReportForSem(sem) {
+            activeReportSem = sem;
+            const btn5 = document.getElementById("repSem5Btn");
+            const btn6 = document.getElementById("repSem6Btn");
+
+            if(sem === '5') {
+                btn5.className = "px-4 py-1.5 rounded text-xs font-bold bg-slate-900 text-white shadow";
+                btn6.className = "px-4 py-1.5 rounded text-xs font-bold bg-slate-200 text-slate-700";
+            } else {
+                btn6.className = "px-4 py-1.5 rounded text-xs font-bold bg-slate-900 text-white shadow";
+                btn5.className = "px-4 py-1.5 rounded text-xs font-bold bg-slate-200 text-slate-700";
+            }
+
+            const student = attendanceDB.students.find(s => s.rollNo === activeStudentRoll);
+            if(!student) return;
+
+            const subjects = curriculumSubjects[sem];
+            const semAtt = student.attendance?.[sem] || {};
+            const tbody = document.getElementById("studentAttendanceTableBody");
+            tbody.innerHTML = "";
+
+            let totalClassesAll = 0;
+            let totalAttendedAll = 0;
+
+            subjects.forEach(sub => {
+                const record = semAtt[sub.code] || { attended: 0, total: 0 };
+                const att = parseInt(record.attended) || 0;
+                const tot = parseInt(record.total) || 0;
+
+                totalAttendedAll += att;
+                totalClassesAll += tot;
+
+                const pct = tot > 0 ? ((att / tot) * 100).toFixed(1) : "0.0";
+                const isSafe = parseFloat(pct) >= 75.0;
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50 border-b border-slate-200">
+                        <td class="p-3 font-bold text-slate-950">${sub.code}</td>
+                        <td class="p-3 font-medium text-slate-800">${sub.name}</td>
+                        <td class="p-3 text-center text-slate-600">${sub.type}</td>
+                        <td class="p-3 text-center font-bold text-slate-900">${att}</td>
+                        <td class="p-3 text-center font-bold text-slate-900">${tot}</td>
+                        <td class="p-3 text-center font-black ${isSafe ? 'text-emerald-700' : 'text-red-600'}">${pct}%</td>
+                        <td class="p-3 text-center">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isSafe ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                                ${isSafe ? 'Safe (>=75%)' : 'Shortage (<75%)'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // Render Date-Wise Log History
+            const logsBody = document.getElementById("studentDateLogsBody");
+            logsBody.innerHTML = "";
+            const filteredLogs = (student.dateLogs || []).filter(l => l.sem === sem);
+
+            if(filteredLogs.length === 0) {
+                logsBody.innerHTML = `<tr><td colspan="3" class="p-3 text-center text-slate-500">No specific daily date logs recorded for Semester ${sem} yet.</td></tr>`;
+            } else {
+                filteredLogs.forEach(log => {
+                    const logDateObj = new Date(log.date);
+                    const dayName = isNaN(logDateObj) ? "Day" : logDateObj.toLocaleDateString('en-US', { weekday: 'long' });
+                    const isPresentLog = log.status.includes("Present");
+                    logsBody.innerHTML += `
+                        <tr class="border-b border-slate-200 hover:bg-slate-50">
+                            <td class="p-2.5 font-bold text-slate-900">${dayName}, ${log.date}</td>
+                            <td class="p-2.5 font-semibold text-slate-800">${log.code}</td>
+                            <td class="p-2.5 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${isPresentLog ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">${log.status}</span></td>
+                        </tr>
+                    `;
+                });
+            }
+
+            const overallPct = totalClassesAll > 0 ? ((totalAttendedAll / totalClassesAll) * 100).toFixed(2) : "0.00";
+            document.getElementById("overallSemPercentage").textContent = `${totalAttendedAll} / ${totalClassesAll} Classes (${overallPct}%)`;
+        }
+
+        function populateTeacherStudentDropdown() {
+            const select = document.getElementById("tStudentSelect");
+            select.innerHTML = "";
+            if(attendanceDB.students.length === 0) {
+                select.innerHTML = `<option value="">No students registered</option>`;
+                return;
+            }
+            attendanceDB.students.forEach(st => {
+                select.innerHTML += `<option value="${st.rollNo}">${st.rollNo} - ${st.name} (${st.course || 'B.Tech'} - ${st.branch || 'CSE'})</option>`;
+            });
+        }
+
+        function loadTeacherSubjectTable() {
+            const rollNo = document.getElementById("tStudentSelect").value;
+            const sem = document.getElementById("tSemesterSelect").value;
+            const selectedDate = document.getElementById("attendanceDateInput").value;
+            const container = document.getElementById("teacherTableContainer");
+
+            if(!rollNo) {
+                container.innerHTML = `<p class="text-center text-slate-500 p-4">Please select a student.</p>`;
+                return;
+            }
+
+            const student = attendanceDB.students.find(s => s.rollNo === rollNo);
+            if(!student) return;
+
+            const subjects = curriculumSubjects[sem];
+            const semAtt = student.attendance?.[sem] || {};
+
+            let html = `
+                <table class="w-full text-left border-collapse border border-slate-300">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-300 text-xs">
+                            <th class="p-3 border-r">Subject Name & Code</th>
+                            <th class="p-3 text-center border-r bg-emerald-50 text-emerald-900">Daily Status<br><span class="text-[9px] font-normal">Present / Absent</span></th>
+                            <th class="p-3 text-center border-r">Total Class Taken (Attended)</th>
+                            <th class="p-3 text-center border-r">Absent Classes</th>
+                            <th class="p-3 text-center">Total Class Occur</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            subjects.forEach(sub => {
+                const rec = semAtt[sub.code] || { attended: 24, total: 30 };
+                const attended = parseInt(rec.attended) || 0;
+                const total = parseInt(rec.total) || 0;
+                const absent = Math.max(0, total - attended);
+
+                const existingLog = (student.dateLogs || []).find(l => l.date === selectedDate && l.sem === sem && l.code === sub.code);
+                const defaultDailyStatus = existingLog ? (existingLog.status.includes("Present") ? "Present" : "Absent") : "Present";
+
+                html += `
+                    <tr class="border-b border-slate-200 hover:bg-slate-50 text-xs">
+                        <td class="p-3 border-r font-bold text-slate-950">
+                            ${sub.name} <span class="text-[10px] font-semibold text-slate-600 block">(${sub.code} - ${sub.type})</span>
+                        </td>
+                        <td class="p-3 text-center border-r bg-emerald-50/50">
+                            <select id="daily_${sub.code}" class="border border-emerald-300 rounded px-2 py-1 font-bold text-xs bg-white text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                <option value="Present" ${defaultDailyStatus === 'Present' ? 'selected' : ''}>✅ Present</option>
+                                <option value="Absent" ${defaultDailyStatus === 'Absent' ? 'selected' : ''}>❌ Absent</option>
+                            </select>
+                        </td>
+                        <td class="p-3 text-center border-r">
+                            <input type="number" min="0" value="${attended}" id="att_${sub.code}" oninput="updateAbsentCount('${sub.code}')" class="w-20 text-center border rounded p-1.5 font-bold bg-white">
+                        </td>
+                        <td class="p-3 text-center border-r">
+                            <input type="number" min="0" value="${absent}" id="abs_${sub.code}" oninput="updateTotalCount('${sub.code}')" class="w-20 text-center border rounded p-1.5 font-bold bg-slate-50 text-red-600">
+                        </td>
+                        <td class="p-3 text-center">
+                            <input type="number" min="0" value="${total}" id="tot_${sub.code}" class="w-20 text-center border rounded p-1.5 font-bold bg-slate-100 text-slate-900">
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+        }
+
+        function updateAbsentCount(code) {
+            const att = parseInt(document.getElementById(`att_${code}`).value) || 0;
+            const tot = parseInt(document.getElementById(`tot_${code}`).value) || att;
+            const abs = Math.max(0, tot - att);
+            document.getElementById(`abs_${code}`).value = abs;
+        }
+
+        function updateTotalCount(code) {
+            const att = parseInt(document.getElementById(`att_${code}`).value) || 0;
+            const abs = parseInt(document.getElementById(`abs_${code}`).value) || 0;
+            document.getElementById(`tot_${code}`).value = att + abs;
+        }
+
+        function addNewStudent() {
+            const rollNo = document.getElementById("newRollNo").value.trim();
+            const name = document.getElementById("newStudentName").value.trim();
+            const fatherName = document.getElementById("newFatherName").value.trim();
+            const course = document.getElementById("newCourse").value.trim();
+            const branch = document.getElementById("newBranch").value.trim();
+
+            if(!rollNo || !name) {
+                alert("Please provide both Roll Number and Student Name.");
+                return;
+            }
+
+            if(attendanceDB.students.some(s => s.rollNo === rollNo)) {
+                alert("Student with this Roll Number already exists.");
+                return;
+            }
+
+            let defaultAtt = { "5": {}, "6": {} };
+            ["5", "6"].forEach(s => {
+                curriculumSubjects[s].forEach(sub => {
+                    defaultAtt[s][sub.code] = { attended: 25, total: 30 };
+                });
+            });
+
+            attendanceDB.students.push({
+                rollNo,
+                name: name.toUpperCase(),
+                fatherName: fatherName ? fatherName.toUpperCase() : "GUARDIAN",
+                course: course ? course.toUpperCase() : "B.TECH",
+                branch: branch ? branch.toUpperCase() : "COMPUTER SCIENCE & ENGINEERING",
+                attendance: defaultAtt,
+                dateLogs: []
+            });
+
+            saveData();
+            document.getElementById("newRollNo").value = "";
+            document.getElementById("newStudentName").value = "";
+            document.getElementById("newFatherName").value = "";
+            document.getElementById("newCourse").value = "B.Tech";
+            document.getElementById("newBranch").value = "Computer Science & Engineering";
+
+            populateTeacherStudentDropdown();
+            document.getElementById("tStudentSelect").value = rollNo;
+            loadTeacherSubjectTable();
+            alert("Student registered successfully with Course & Branch!");
+        }
+
+        function saveCurrentStudentAttendance() {
+            const rollNo = document.getElementById("tStudentSelect").value;
+            const sem = document.getElementById("tSemesterSelect").value;
+            const student = attendanceDB.students.find(s => s.rollNo === rollNo);
+            if(!student) return;
+
+            if(!student.attendance[sem]) student.attendance[sem] = {};
+            const selectedDate = document.getElementById("attendanceDateInput").value || new Date().toISOString().split('T')[0];
+
+            if(!student.dateLogs) student.dateLogs = [];
+
+            curriculumSubjects[sem].forEach(sub => {
+                const attVal = document.getElementById(`att_${sub.code}`).value;
+                const totVal = document.getElementById(`tot_${sub.code}`).value;
+                const dailyStatus = document.getElementById(`daily_${sub.code}`).value;
+
+                student.attendance[sem][sub.code] = {
+                    attended: parseInt(attVal) || 0,
+                    total: parseInt(totVal) || 0
+                };
+
+                student.dateLogs = student.dateLogs.filter(l => !(l.date === selectedDate && l.sem === sem && l.code === sub.code));
+                
+                student.dateLogs.push({
+                    date: selectedDate,
+                    sem: sem,
+                    code: sub.code,
+                    status: dailyStatus
+                });
+            });
+
+            saveData();
+            alert(`Attendance & Daily Date Log (${selectedDate}) successfully saved for Roll No: ${rollNo}!`);
+        }
+
+        window.onload = function() {
+            document.getElementById("searchRollNo").value = "2501530100045";
+            searchStudentAttendance();
+        };
+    </script>
+    <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="FOURTH YEAR BTECH COURSES.html" target="_top">FOURTH YEAR BTECH COURSES</a></div>
+</body>
+</html>

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBA 1st Year Subject & Resource Dashboard</title>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #0284c7;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #e2e8f0;
+            
+            /* Badge Colors */
+            --tag-theory-bg: #e0f2fe;
+            --tag-theory-text: #0369a1;
+            --tag-practical-bg: #fef3c7;
+            --tag-practical-text: #b45309;
+            --tag-hybrid-bg: #f3e8ff;
+            --tag-hybrid-text: #6b21a8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Controls / Search Bar */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        .semester-title {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .table-wrapper {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-theory {
+            background-color: var(--tag-theory-bg);
+            color: var(--tag-theory-text);
+        }
+
+        .badge-practical {
+            background-color: var(--tag-practical-bg);
+            color: var(--tag-practical-text);
+        }
+
+        .badge-hybrid {
+            background-color: var(--tag-hybrid-bg);
+            color: var(--tag-hybrid-text);
+        }
+
+        .spec-tag {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-lecture {
+            background-color: #f0f9ff;
+            color: var(--accent-color);
+            border: 1px solid #bae6fd;
+        }
+
+        .btn-lecture:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .btn-notes {
+            background-color: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .btn-notes:hover {
+            background-color: #166534;
+            color: #ffffff;
+        }
+
+        /* Checkbox for Status */
+        .status-check {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--accent-color);
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 550px;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: modalSlide 0.25s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            background: var(--primary-color);
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-body p {
+            margin-bottom: 1rem;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .resource-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-box h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn-external {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .btn-primary-ext {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary-ext:hover {
+            background: #0369a1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>BBA First Year Syllabus & Resource Dashboard</h1>
+        <p class="subtitle">Interactive subject guide with specialization tracks, practical lab tags, and instant resource access.</p>
+    </header>
+
+    <!-- Search & Filter Controls -->
+    <div class="controls-bar">
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="🔍 Search by subject name or code...">
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="applyFilter('all', this)">All</button>
+            <button class="filter-btn" onclick="applyFilter('Theory', this)">Theory</button>
+            <button class="filter-btn" onclick="applyFilter('Practical', this)">Practical</button>
+            <button class="filter-btn" onclick="applyFilter('Hybrid', this)">Hybrid</button>
+        </div>
+    </div>
+
+    <!-- SEMESTER 1 -->
+    <h2 class="semester-title">Semester 1 (Core Business Foundations)</h2>
+    <div class="table-wrapper">
+        <table id="sem1Table">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Done</th>
+                    <th style="width: 8%;">Code</th>
+                    <th style="width: 25%;">Subject Name</th>
+                    <th style="width: 20%;">Specialization Track</th>
+                    <th style="width: 12%;">Type</th>
+                    <th style="width: 15%;">Lectures</th>
+                    <th style="width: 15%;">Notes & Materials</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA101</td>
+                    <td><strong>Principles of Management</strong></td>
+                    <td><span class="spec-tag">General Management</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Principles of Management', 'lecture', 'https://www.youtube.com/results?search_query=Principles+of+Management+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Principles of Management', 'notes', 'https://www.google.com/search?q=Principles+of+Management+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA102</td>
+                    <td><strong>Microeconomics for Business</strong></td>
+                    <td><span class="spec-tag">Economics & Finance</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Microeconomics for Business', 'lecture', 'https://www.youtube.com/results?search_query=Microeconomics+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Microeconomics for Business', 'notes', 'https://www.google.com/search?q=Microeconomics+for+Business+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Hybrid">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA103</td>
+                    <td><strong>Financial Accounting</strong></td>
+                    <td><span class="spec-tag">Finance & Accounting</span></td>
+                    <td><span class="badge badge-hybrid">Hybrid</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Financial Accounting', 'lecture', 'https://www.youtube.com/results?search_query=Financial+Accounting+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Financial Accounting', 'notes', 'https://www.google.com/search?q=Financial+Accounting+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA104</td>
+                    <td><strong>Fundamentals of Marketing</strong></td>
+                    <td><span class="spec-tag">Marketing Track</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Fundamentals of Marketing', 'lecture', 'https://www.youtube.com/results?search_query=Fundamentals+of+Marketing+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Fundamentals of Marketing', 'notes', 'https://www.google.com/search?q=Fundamentals+of+Marketing+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Practical">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA105</td>
+                    <td><strong>Computer Applications in Business</strong></td>
+                    <td><span class="spec-tag">Information Technology</span></td>
+                    <td><span class="badge badge-practical">Practical</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Computer Applications in Business', 'lecture', 'https://www.youtube.com/results?search_query=Computer+Applications+in+Business+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Computer Applications in Business', 'notes', 'https://www.google.com/search?q=Computer+Applications+in+Business+BBA+lab+manual+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Practical">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA106</td>
+                    <td><strong>Business Communication & Soft Skills</strong></td>
+                    <td><span class="spec-tag">General Management</span></td>
+                    <td><span class="badge badge-practical">Practical</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Business Communication', 'lecture', 'https://www.youtube.com/results?search_query=Business+Communication+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Business Communication', 'notes', 'https://www.google.com/search?q=Business+Communication+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SEMESTER 2 -->
+    <h2 class="semester-title">Semester 2 (Functional Foundations)</h2>
+    <div class="table-wrapper">
+        <table id="sem2Table">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Done</th>
+                    <th style="width: 8%;">Code</th>
+                    <th style="width: 25%;">Subject Name</th>
+                    <th style="width: 20%;">Specialization Track</th>
+                    <th style="width: 12%;">Type</th>
+                    <th style="width: 15%;">Lectures</th>
+                    <th style="width: 15%;">Notes & Materials</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA201</td>
+                    <td><strong>Organizational Behavior</strong></td>
+                    <td><span class="spec-tag">Human Resources</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Organizational Behavior', 'lecture', 'https://www.youtube.com/results?search_query=Organizational+Behavior+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Organizational Behavior', 'notes', 'https://www.google.com/search?q=Organizational+Behavior+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA202</td>
+                    <td><strong>Macroeconomics & Business Environment</strong></td>
+                    <td><span class="spec-tag">Economics & Policy</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Macroeconomics', 'lecture', 'https://www.youtube.com/results?search_query=Macroeconomics+Business+Environment+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Macroeconomics', 'notes', 'https://www.google.com/search?q=Macroeconomics+and+Business+Environment+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Hybrid">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA203</td>
+                    <td><strong>Cost & Management Accounting</strong></td>
+                    <td><span class="spec-tag">Finance</span></td>
+                    <td><span class="badge badge-hybrid">Hybrid</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Cost & Management Accounting', 'lecture', 'https://www.youtube.com/results?search_query=Cost+Accounting+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Cost & Management Accounting', 'notes', 'https://www.google.com/search?q=Cost+and+Management+Accounting+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Practical">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA204</td>
+                    <td><strong>Business Mathematics & Statistics</strong></td>
+                    <td><span class="spec-tag">Analytics / Quant Track</span></td>
+                    <td><span class="badge badge-practical">Practical</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Business Mathematics & Statistics', 'lecture', 'https://www.youtube.com/results?search_query=Business+Mathematics+and+Statistics+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Business Mathematics & Statistics', 'notes', 'https://www.google.com/search?q=Business+Mathematics+and+Statistics+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Practical">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA205</td>
+                    <td><strong>E-Commerce & Digital Marketing Basics</strong></td>
+                    <td><span class="spec-tag">Digital Marketing / IT</span></td>
+                    <td><span class="badge badge-practical">Practical</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('E-Commerce & Digital Marketing', 'lecture', 'https://www.youtube.com/results?search_query=E-Commerce+and+Digital+Marketing+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('E-Commerce & Digital Marketing', 'notes', 'https://www.google.com/search?q=E-Commerce+and+Digital+Marketing+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA206</td>
+                    <td><strong>Corporate & Business Law</strong></td>
+                    <td><span class="spec-tag">Legal & Compliance</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Corporate & Business Law', 'lecture', 'https://www.youtube.com/results?search_query=Business+Law+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Corporate & Business Law', 'notes', 'https://www.google.com/search?q=Corporate+and+Business+Law+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Dialog Container -->
+<div id="resourceModal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="modalTitle">Subject Resource</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="modalDescription">Loading resource details...</p>
+            <div class="resource-box">
+                <h4>Quick Syllabus Topics</h4>
+                <ul id="modalTopicList" style="padding-left: 1.2rem; color: #334155; font-size: 0.9rem;">
+                    <li>Unit 1: Fundamentals & Concepts</li>
+                    <li>Unit 2: Frameworks & Theories</li>
+                    <li>Unit 3: Case Studies & Practical Applications</li>
+                    <li>Unit 4: Exam Revision & Past Questions</li>
+                </ul>
+            </div>
+            <div class="modal-actions">
+                <button id="modalDirectBtn" class="btn-external btn-primary-ext" onclick="executeDirectLink()">Launch Resource Target ↗</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let activeTargetUrl = '';
+
+    function openResourceModal(subjectName, type, targetUrl) {
+        activeTargetUrl = targetUrl;
+        const modal = document.getElementById('resourceModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalDirectBtn = document.getElementById('modalDirectBtn');
+
+        if (type === 'lecture') {
+            modalTitle.innerText = '▶ ' + subjectName + ' (Video Lectures)';
+            modalDescription.innerText = 'Access curated video playlists, university lecture series, and topic explanations for ' + subjectName + '.';
+            modalDirectBtn.innerText = 'Open YouTube Playlists ↗';
+        } else {
+            modalTitle.innerText = '📄 ' + subjectName + ' (Study Notes & PDFs)';
+            modalDescription.innerText = 'Access downloadable PDF notes, solved question banks, and revision summaries for ' + subjectName + '.';
+            modalDirectBtn.innerText = 'Open Google Drive / PDF Search ↗';
+        }
+
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('resourceModal').style.display = 'none';
+    }
+
+    function executeDirectLink() {
+        if (activeTargetUrl) {
+            window.open(activeTargetUrl, '_blank', 'noopener,noreferrer');
+        }
+    }
+
+    // Close modal on outside click
+    window.onclick = function(event) {
+        const modal = document.getElementById('resourceModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+
+    }
+
+    // Filter Table by Search Query
+    function filterTable() {
+        const input = document.getElementById('searchInput').value.toLowerCase();
+        const rows = document.querySelectorAll('tbody tr');
+
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            if (text.includes(input)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+
+    // Filter Table by Type Badge
+    function applyFilter(type, btnElement) {
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            const rowType = row.getAttribute('data-type');
+            if (type === 'all' || rowType === type) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU BBA 1st Year - Teacher Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-emerald-800 text-white shadow-md py-4 px-6 mb-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-wide">AKTU BBA Teacher Portal</h1>
+                <p class="text-xs text-emerald-200">Dr. A.P.J. Abdul Kalam Technical University — 1st Year Faculty Dashboard</p>
+            </div>
+            <span class="bg-emerald-700 text-emerald-100 text-xs px-3 py-1 rounded-full font-medium border border-emerald-600">BBA Batch Repository</span>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6 pb-12">
+        
+        <!-- Left Column: Upload Form -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 md:col-span-1">
+            <h2 class="text-lg font-semibold text-emerald-800 mb-4 pb-2 border-b border-slate-100">Upload Notes & Lectures</h2>
+            
+            <form id="uploadForm" class="space-y-4">
+                <!-- Column: Teacher Name -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Teacher Name</label>
+                    <input type="text" id="teacherName" required placeholder="e.g., Dr. Sharma" 
+                        class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                </div>
+
+                <!-- Column: Subject of BBA First Year (All Subjects) -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">BBA 1st Year Subject</label>
+                    <select id="subject" required 
+                        class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-emerald-600 outline-none bg-white">
+                        <option value="">Select BBA Subject...</option>
+                        <optgroup label="Semester I">
+                            <option value="Principles & Practice of Management">Principles & Practice of Management</option>
+                            <option value="Business Communication">Business Communication</option>
+                            <option value="Financial Accounting">Financial Accounting</option>
+                            <option value="Business Organization">Business Organization</option>
+                            <option value="Microeconomics">Microeconomics / Business Economics</option>
+                            <option value="Business Mathematics & Statistics">Business Mathematics & Statistics</option>
+                        </optgroup>
+                        <optgroup label="Semester II">
+                            <option value="Organizational Behaviour">Organizational Behaviour</option>
+                            <option value="Macroeconomics">Macroeconomics</option>
+                            <option value="Business Environment">Business Environment</option>
+                            <option value="Principles of Marketing">Principles of Marketing</option>
+                            <option value="Cost & Management Accounting">Cost & Management Accounting</option>
+                            <option value="Essentials of IT / Computer App">Essentials of IT / Computer App</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Column: Unit -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Select Unit</label>
+                    <select id="unit" required 
+                        class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-emerald-600 outline-none bg-white">
+                        <option value="">Select Unit...</option>
+                        <option value="Unit I">Unit I</option>
+                        <option value="Unit II">Unit II</option>
+                        <option value="Unit III">Unit III</option>
+                        <option value="Unit IV">Unit IV</option>
+                        <option value="Unit V">Unit V</option>
+                    </select>
+                </div>
+
+                <!-- Column: Upload Notes (PDF/Link) -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Upload Notes (PDF URL)</label>
+                    <input type="url" id="notesUrl" required placeholder="https://example.com/bba-notes.pdf" 
+                        class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                </div>
+
+                <!-- Column: Optional Lecture Upload (Video URL) -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Upload Lecture Video <span class="text-xs text-slate-400 font-normal">(Optional)</span></label>
+                    <input type="url" id="lectureUrl" placeholder="https://youtube.com/watch?v=..." 
+                        class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                </div>
+
+                <!-- Topic Title / Remarks -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Topic Title / Description</label>
+                    <input type="text" id="topicTitle" required placeholder="e.g., Nature and Significance of Management" 
+                        class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" 
+                    class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-medium py-2.5 rounded-lg transition duration-200 text-sm shadow-sm">
+                    Publish Material
+                </button>
+            </form>
+        </section>
+
+        <!-- Right Column: Repository View & Filters -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 md:col-span-2 flex flex-col">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-2 border-b border-slate-100 gap-3">
+                <h2 class="text-lg font-semibold text-emerald-800">Uploaded Material Repository</h2>
+                <!-- Filter by Subject -->
+                <select id="filterSubject" class="text-sm border border-slate-300 rounded-lg p-2 outline-none focus:ring-2 focus:ring-emerald-600 bg-white max-w-xs">
+                    <option value="">All Subjects</option>
+                    <option value="Principles & Practice of Management">Principles & Practice of Management</option>
+                    <option value="Business Communication">Business Communication</option>
+                    <option value="Financial Accounting">Financial Accounting</option>
+                    <option value="Business Organization">Business Organization</option>
+                    <option value="Microeconomics">Microeconomics / Business Economics</option>
+                    <option value="Business Mathematics & Statistics">Business Mathematics & Statistics</option>
+                    <option value="Organizational Behaviour">Organizational Behaviour</option>
+                    <option value="Macroeconomics">Macroeconomics</option>
+                    <option value="Business Environment">Business Environment</option>
+                    <option value="Principles of Marketing">Principles of Marketing</option>
+                    <option value="Cost & Management Accounting">Cost & Management Accounting</option>
+                    <option value="Essentials of IT / Computer App">Essentials of IT / Computer App</option>
+                </select>
+            </div>
+
+            <!-- Uploaded Cards Container -->
+            <div id="repositoryContainer" class="space-y-4 overflow-y-auto max-h-[600px] pr-2">
+                <!-- Dynamically injected items go here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Handling -->
+    <script>
+        const uploadForm = document.getElementById('uploadForm');
+        const repositoryContainer = document.getElementById('repositoryContainer');
+        const filterSubject = document.getElementById('filterSubject');
+
+        // Load saved uploads from browser localStorage
+        let uploads = JSON.parse(localStorage.getItem('aktu_bba_uploads')) || [];
+
+        function renderUploads() {
+            repositoryContainer.innerHTML = '';
+            const selectedFilter = filterSubject.value;
+
+            const filteredUploads = selectedFilter 
+                ? uploads.filter(item => item.subject === selectedFilter) 
+                : uploads;
+
+            if (filteredUploads.length === 0) {
+                repositoryContainer.innerHTML = `
+                    <div class="text-center py-16 text-slate-400">
+                        <p class="text-base font-medium">No materials uploaded yet.</p>
+                        <p class="text-xs mt-1">Use the form on the left to publish notes or lecture videos.</p>
+                    </div>`;
+                return;
+            }
+
+            filteredUploads.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 relative hover:shadow-md transition duration-200';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-1">${item.subject}</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-1 ml-1">${item.unit}</span>
+                            <h3 class="font-bold text-slate-800 text-base mt-1">${item.topicTitle}</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Faculty: <span class="font-medium text-slate-700">${item.teacherName}</span></p>
+                        </div>
+                        <button onclick="deleteUpload(${index})" class="text-slate-400 hover:text-red-600 text-xs font-medium px-2 py-1 rounded transition shrink-0">Delete</button>
+                    </div>
+                    
+                    <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2 text-xs">
+                        <span class="text-slate-400">Uploaded: ${item.date}</span>
+                        <div class="flex items-center gap-3">
+                            <a href="${item.notesUrl}" target="_blank" class="text-emerald-700 font-semibold hover:underline flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">
+                                📄 View Notes
+                            </a>
+                            ${item.lectureUrl ? `
+                            <a href="${item.lectureUrl}" target="_blank" class="text-indigo-700 font-semibold hover:underline flex items-center gap-1 bg-indigo-50 px-2.5 py-1 rounded border border-indigo-200">
+                                ▶ Watch Lecture
+                            </a>` : ''}
+                        </div>
+                    </div>
+                `;
+                repositoryContainer.appendChild(card);
+            });
+        }
+
+        uploadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newEntry = {
+                teacherName: document.getElementById('teacherName').value,
+                subject: document.getElementById('subject').value,
+                unit: document.getElementById('unit').value,
+                notesUrl: document.getElementById('notesUrl').value,
+                lectureUrl: document.getElementById('lectureUrl').value,
+                topicTitle: document.getElementById('topicTitle').value,
+                date: new Date().toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })
+            };
+
+            uploads.unshift(newEntry);
+            localStorage.setItem('aktu_bba_uploads', JSON.stringify(uploads));
+            uploadForm.reset();
+            renderUploads();
+        });
+
+        function deleteUpload(index) {
+            if (confirm('Are you sure you want to delete this upload?')) {
+                uploads.splice(index, 1);
+                localStorage.setItem('aktu_bba_uploads', JSON.stringify(uploads));
+                renderUploads();
+            }
+        }
+
+        filterSubject.addEventListener('change', renderUploads);
+
+        // Initial load
+        renderUploads();
+    </script>
+    <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="bba 2nd year subject.html" target="_top">bba 2nd year subject </a></div>
+</body>
+</html>

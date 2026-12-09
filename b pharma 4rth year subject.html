@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Pharm 4th Year Syllabus & Resources</title>
+    <style>
+        :root {
+            --primary-color: #0f766e;
+            --secondary-color: #0d9488;
+            --bg-color: #f0fdfa;
+            --text-color: #134e4a;
+            --card-bg: #ffffff;
+            --practical-bg: #dcfce7;
+            --practical-text: #166534;
+            --theory-bg: #e0f2fe;
+            --theory-text: #075985;
+            --both-bg: #fef3c7;
+            --both-text: #92400e;
+            --elective-bg: #f3e8ff;
+            --elective-text: #6b21a8;
+            --project-bg: #ffe4e6;
+            --project-text: #9f1239;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: #4b5563;
+            font-size: 1rem;
+        }
+
+        /* Search Filter */
+        .search-container {
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 16px;
+            border: 2px solid #99f6e4;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--secondary-color);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 32px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 850px;
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #ccfbf1;
+        }
+
+        th {
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        tbody tr:hover {
+            background-color: #f0fdf4;
+        }
+
+        /* Subject Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-practical {
+            background-color: var(--practical-bg);
+            color: var(--practical-text);
+        }
+
+        .badge-theory {
+            background-color: var(--theory-bg);
+            color: var(--theory-text);
+        }
+
+        .badge-both {
+            background-color: var(--both-bg);
+            color: var(--both-text);
+        }
+
+        .badge-elective {
+            background-color: var(--elective-bg);
+            color: var(--elective-text);
+        }
+
+        .badge-project {
+            background-color: var(--project-bg);
+            color: var(--project-text);
+        }
+
+        .spec-tag {
+            font-weight: 600;
+            color: #334155;
+            font-size: 0.85rem;
+        }
+
+        /* Action Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-notes {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+
+        .btn-notes:hover {
+            background-color: #dbeafe;
+        }
+
+        .btn-lecture {
+            background-color: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-lecture:hover {
+            background-color: #fee2e2;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 10px;
+            margin: 24px 0 16px 0;
+        }
+
+        .note-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #166534;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>B.Pharm 4th Year Subject Directory</h1>
+        <p class="subtitle">PCI Curriculum: Specialization Departments, Theory & Practical Labs, Electives, Video Lectures, and PDF Notes</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="subjectSearch" class="search-input" placeholder="🔍 Search subject, code, elective, or specialization track..." onkeyup="filterSubjects()">
+    </div>
+
+    <!-- SEMESTER 7 -->
+    <h2 class="section-title">Semester VII</h2>
+    <div class="table-responsive">
+        <table id="sem7Table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Subject Name</th>
+                    <th>Department / Specialization</th>
+                    <th>Type</th>
+                    <th>Lectures</th>
+                    <th>Study Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>BP701T / BP705P</strong></td>
+                    <td>Instrumental Methods of Analysis</td>
+                    <td><span class="spec-tag">Pharmaceutical Analysis & Quality Assurance</span></td>
+                    <td><span class="badge badge-both">Theory + Practical</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=instrumental+methods+of+analysis+b+pharm+7th+sem+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=instrumental+methods+of+analysis+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP702T</strong></td>
+                    <td>Industrial Pharmacy II</td>
+                    <td><span class="spec-tag">Industrial Pharmaceutics & Technology</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=industrial+pharmacy+2+b+pharm+7th+sem+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=industrial+pharmacy+2+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP703T</strong></td>
+                    <td>Pharmacy Practice</td>
+                    <td><span class="spec-tag">Hospital & Clinical Pharmacy</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=pharmacy+practice+b+pharm+7th+sem+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=pharmacy+practice+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP704T</strong></td>
+                    <td>Novel Drug Delivery System (NDDS)</td>
+                    <td><span class="spec-tag">Pharmaceutics & Advanced Drug Delivery</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=novel+drug+delivery+system+ndds+b+pharm+7th+sem+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=novel+drug+delivery+system+ndds+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP706PS</strong></td>
+                    <td>Practice School</td>
+                    <td><span class="spec-tag">Industrial & Hospital Training</span></td>
+                    <td><span class="badge badge-practical">Practical / Training</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=b+pharm+practice+school+report+guidelines" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Guidance</a></td>
+                    <td><a href="https://www.google.com/search?q=b+pharm+practice+school+report+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 Report Format</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SEMESTER 8 -->
+    <h2 class="section-title">Semester VIII</h2>
+    
+    <div class="note-box">
+        📌 <strong>Semester VIII Structure:</strong> Includes 2 Core Theory papers, 2 Elective Options (chosen from list below), and 1 Major Project Work.
+    </div>
+
+    <div class="table-responsive">
+        <table id="sem8Table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Subject Name</th>
+                    <th>Department / Specialization</th>
+                    <th>Type</th>
+                    <th>Lectures</th>
+                    <th>Study Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Core Subjects -->
+                <tr>
+                    <td><strong>BP801T</strong></td>
+                    <td>Biostatistics and Research Methodology</td>
+                    <td><span class="spec-tag">Research & Biostatistics</span></td>
+                    <td><span class="badge badge-theory">Core Theory</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=biostatistics+and+research+methodology+b+pharm+8th+sem" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=biostatistics+and+research+methodology+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP802T</strong></td>
+                    <td>Social and Preventive Pharmacy</td>
+                    <td><span class="spec-tag">Public Health & Community Pharmacy</span></td>
+                    <td><span class="badge badge-theory">Core Theory</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=social+and+preventive+pharmacy+b+pharm+8th+sem" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=social+and+preventive+pharmacy+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <!-- Electives -->
+                <tr>
+                    <td><strong>BP803ET</strong></td>
+                    <td>Pharma Marketing Management</td>
+                    <td><span class="spec-tag">Pharmaceutical Management</span></td>
+                    <td><span class="badge badge-elective">Elective Track</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=pharma+marketing+management+b+pharm+8th+sem" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=pharmaceutical+marketing+management+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP804ET</strong></td>
+                    <td>Pharmaceutical Regulatory Science</td>
+                    <td><span class="spec-tag">Regulatory Affairs</span></td>
+                    <td><span class="badge badge-elective">Elective Track</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=pharmaceutical+regulatory+science+b+pharm+8th+sem" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=pharmaceutical+regulatory+science+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP805ET</strong></td>
+                    <td>Pharmacovigilance</td>
+                    <td><span class="spec-tag">Clinical Safety & Drug Safety</span></td>
+                    <td><span class="badge badge-elective">Elective Track</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=pharmacovigilance+b+pharm+8th+sem+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=pharmacovigilance+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP806ET</strong></td>
+                    <td>Quality Control & Standardization of Herbals</td>
+                    <td><span class="spec-tag">Pharmacognosy & Herbal QA</span></td>
+                    <td><span class="badge badge-elective">Elective Track</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=quality+control+and+standardization+of+herbals+b+pharm" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=quality+control+and+standardization+of+herbals+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP807ET</strong></td>
+                    <td>Computer Aided Drug Design (CADD)</td>
+                    <td><span class="spec-tag">Medicinal Chemistry & CADD</span></td>
+                    <td><span class="badge badge-elective">Elective Track</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=computer+aided+drug+design+b+pharm+8th+sem" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=computer+aided+drug+design+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP808ET</strong></td>
+                    <td>Cell and Molecular Biology</td>
+                    <td><span class="spec-tag">Biotechnology & Molecular Biology</span></td>
+                    <td><span class="badge badge-elective">Elective Track</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=cell+and+molecular+biology+b+pharm+8th+sem" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=cell+and+molecular+biology+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP809ET</strong></td>
+                    <td>Cosmetic Science</td>
+                    <td><span class="spec-tag">Cosmetic Formulations & Technology</span></td>
+                    <td><span class="badge badge-elective">Elective Track</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=cosmetic+science+b+pharm+8th+sem" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=cosmetic+science+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP810ET</strong></td>
+                    <td>Experimental Pharmacology</td>
+                    <td><span class="spec-tag">Pharmacology & Animal Testing</span></td>
+                    <td><span class="badge badge-elective">Elective Track</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=experimental+pharmacology+b+pharm+8th+sem" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=experimental+pharmacology+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP811ET</strong></td>
+                    <td>Advanced Instrumentation Techniques</td>
+                    <td><span class="spec-tag">Pharmaceutical Analysis</span></td>
+                    <td><span class="badge badge-elective">Elective Track</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=advanced+instrumentation+techniques+b+pharm" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=advanced+instrumentation+techniques+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP812ET</strong></td>
+                    <td>Dietary Supplements and Nutraceuticals</td>
+                    <td><span class="spec-tag">Pharmacognosy & Nutraceuticals</span></td>
+                    <td><span class="badge badge-elective">Elective Track</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=dietary+supplements+and+nutraceuticals+b+pharm" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=dietary+supplements+and+nutraceuticals+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BP813ET</strong></td>
+                    <td>Pharmaceutical Product Development</td>
+                    <td><span class="spec-tag">Pharmaceutics & Formulation R&D</span></td>
+                    <td><span class="badge badge-elective">Elective Track</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=pharmaceutical+product+development+b+pharm" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=pharmaceutical+product+development+b+pharm+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <!-- Project Work -->
+                <tr>
+                    <td><strong>BP814PW</strong></td>
+                    <td>Project Work</td>
+                    <td><span class="spec-tag">Research & Dissertation</span></td>
+                    <td><span class="badge badge-project">Major Project</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=b+pharm+project+work+ideas+presentation" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Project Ideas</a></td>
+                    <td><a href="https://www.google.com/search?q=b+pharm+project+report+format+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 Report Guide</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function filterSubjects() {
+        const input = document.getElementById('subjectSearch').value.toLowerCase();
+        const rows = document.querySelectorAll('tbody tr');
+
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = text.includes(input) ? '' : 'none';
+        });
+    }
+</script>
+
+</body>
+</html>"""
+
+file_path = "b_pharm_4th_year_subjects.html"
+with open(file_path, "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print(f"File created successfully: {file_path}")
+\
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU B.Pharm Fourth Year - Notes Upload Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        h1, h2, h3 {
+            text-align: center;
+            color: #004080;
+        }
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 35px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        th {
+            background-color: #004080;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .upload-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        .upload-btn:hover {
+            background-color: #218838;
+        }
+        input[type="file"] {
+            font-size: 11px;
+            max-width: 180px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>AKTU B.Pharm Fourth Year Notes Upload Portal</h1>
+    <h2>Dr. A.P.J. Abdul Kalam Technical University (PCI Curriculum - Sem VII & VIII)</h2>
+
+    <!-- Semester VII Section -->
+    <h3>Semester VII (Theory & Practical)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Subject Code & Name</th>
+                <th>Type</th>
+                <th>Units / Curriculum Scope</th>
+                <th>Teacher Upload / Notes Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>BP701T:</strong> Instrumental Methods of Analysis</td>
+                <td>Theory</td>
+                <td>Units I - V: UV-Visible spectroscopy, Fluorimetry, IR spectroscopy, Flame photometry, NMR, Mass spectroscopy, Chromatography (GC, HPLC)</td>
+                <td>
+                    <input type="file" /><br>
+                    <button class="upload-btn" onclick="alert('Notes Uploaded Successfully!')">Upload</button>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>BP702T:</strong> Industrial Pharmacy II</td>
+                <td>Theory</td>
+                <td>Units I - V: Pilot plant scale-up techniques, Technology transfer, Regulatory affairs, Quality management systems, WTO and patenting</td>
+                <td>
+                    <input type="file" /><br>
+                    <button class="upload-btn" onclick="alert('Notes Uploaded Successfully!')">Upload</button>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>BP703T:</strong> Pharmacy Practice</td>
+                <td>Theory</td>
+                <td>Units I - V: Hospital pharmacy, Community pharmacy, Clinical pharmacy, Adverse Drug Reactions (ADRs), Medication adherence, Drug store management</td>
+                <td>
+                    <input type="file" /><br>
+                    <button class="upload-btn" onclick="alert('Notes Uploaded Successfully!')">Upload</button>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>BP704T:</strong> Novel Drug Delivery Systems (NDDS)</td>
+                <td>Theory</td>
+                <td>Units I - V: Controlled drug delivery systems, Polymers, Microencapsulation, Mucosal drug delivery, Implantable drug delivery systems, Targeted drug delivery</td>
+                <td>
+                    <input type="file" /><br>
+                    <button class="upload-btn" onclick="alert('Notes Uploaded Successfully!')">Upload</button>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>BP705P:</strong> Instrumental Methods of Analysis – Lab</td>
+                <td>Practical</td>
+                <td>Experiments 1–10: Quantitative estimation of drugs using UV-Spectrophotometer, Fluorimeter, Flame photometer, HPLC, and Chromatography separation</td>
+                <td>
+                    <input type="file" /><br>
+                    <button class="upload-btn" onclick="alert('Lab Manual Uploaded Successfully!')">Upload</button>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>BP706PS:</strong> Practice School</td>
+                <td>Practice School</td>
+                <td>Industrial/Hospital training, clinical case studies, technical report writing, and seminar presentation</td>
+                <td>
+                    <input type="file" /><br>
+                    <button class="upload-btn" onclick="alert('Report Uploaded Successfully!')">Upload</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Semester VIII Section -->
+    <h3>Semester VIII (Theory & Electives / Project)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Subject Code & Name</th>
+                <th>Type</th>
+                <th>Units / Curriculum Scope</th>
+                <th>Teacher Upload / Notes Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>BP801T:</strong> Biostatistics and Research Methodology</td>
+                <td>Theory</td>
+                <td>Units I - V: Introduction to biostatistics, Measures of central tendency, Regression, Parametric & Non-parametric tests, Design of experiments</td>
+                <td>
+                    <input type="file" /><br>
+                    <button class="upload-btn" onclick="alert('Notes Uploaded Successfully!')">Upload</button>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>BP802T:</strong> Social and Preventive Pharmacy</td>
+                <td>Theory</td>
+                <td>Units I - V: Concept of health and disease, National health programs, Preventive medicine, Community health education and social services</td>
+                <td>
+                    <input type="file" /><br>
+                    <button class="upload-btn" onclick="alert('Notes Uploaded Successfully!')">Upload</button>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>BP804ET:</strong> Pharmaceutical Regulatory Science (Elective)</td>
+                <td>Theory (Elective)</td>
+                <td>Units I - V: Regulatory framework, Drug development lifecycle, FDA/CDSCO regulations, Orange book, Generic drugs, Investigational New Drug application</td>
+                <td>
+                    <input type="file" /><br>
+                    <button class="upload-btn" onclick="alert('Notes Uploaded Successfully!')">Upload</button>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>BP805ET:</strong> Pharmacovigilance (Elective)</td>
+                <td>Theory (Elective)</td>
+                <td>Units I - V: Introduction to pharmacovigilance, Adverse drug reactions, Safety management, ICH guidelines for clinical safety</td>
+                <td>
+                    <input type="file" /><br>
+                    <button class="upload-btn" onclick="alert('Notes Uploaded Successfully!')">Upload</button>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>BP807ET:</strong> Computer-Aided Drug Design (CADD) (Elective)</td>
+                <td>Theory (Elective)</td>
+                <td>Units I - V: Introduction to drug discovery, Molecular modeling, QSAR, Docking techniques, Virtual screening methods</td>
+                <td>
+                    <input type="file" /><br>
+                    <button class="upload-btn" onclick="alert('Notes Uploaded Successfully!')">Upload</button>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>BP813PW:</strong> Project Work</td>
+                <td>Project</td>
+                <td>Research-oriented execution, formulation study, thesis submission, and viva-voce evaluation</td>
+                <td>
+                    <input type="file" /><br>
+                    <button class="upload-btn" onclick="alert('Project Report Uploaded Successfully!')">Upload</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<script></script>
+     <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="attendence tracker of b pharma.html" target="_top">attendence tracker of b pharma</a></div>
+</body>
+</html>

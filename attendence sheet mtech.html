@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.Tech Attendance Management System</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4338ca;
+      --primary-hover: #3730a3;
+      --primary-soft: #eef2ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: #c7d2fe;
+    }
+
+    /* Main Navigation Tabs */
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: rgba(15, 23, 42, 0.3);
+      padding: 0.35rem;
+      border-radius: 12px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: #e0e7ff;
+      padding: 0.55rem 1rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1280px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 0.25rem;
+    }
+
+    .kpi-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+      align-items: end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.12);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .btn-success:hover { background: #047857; }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+    .btn-danger:hover { background: #b91c1c; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+    .btn-outline:hover { background: var(--surface-alt); }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    /* Sub-tabs inside Teacher Portal */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .sub-tab-btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: #334155;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .teacher-subview {
+      display: none;
+    }
+    .teacher-subview.active {
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 0.75rem 0.9rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    /* Badges & Progress Bar */
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-info { background: var(--primary-soft); color: var(--primary); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-neutral { background: #f1f5f9; color: #475569; }
+
+    .progress-track {
+      width: 100%;
+      min-width: 90px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.3rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Present/Absent Toggle Pills */
+    .status-toggle-group {
+      display: inline-flex;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    .status-pill {
+      padding: 0.38rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      color: #475569;
+    }
+
+    .status-pill.present.selected {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .status-pill.absent.selected {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Login Box */
+    .login-container {
+      max-width: 480px;
+      margin: 1.5rem auto;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+
+    .chip-btn {
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #c7d2fe;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: #e0e7ff;
+    }
+
+    /* Toast Notification */
+    #toast-box {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 360px;
+    }
+
+    .toast {
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+    .toast.info { background: #1e1b4b; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .empty-box h4 {
+      color: var(--text);
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Portal Navigation -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">MT</div>
+        <div>
+          <h1>M.Tech Attendance Management System</h1>
+          <p>All Years (1st &amp; 2nd) • All Branches (CSE, ECE, ME, CE, EE, AI &amp; DS) • Semesters 1–4</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Portal Navigation">
+        <button type="button" class="nav-tab active" data-target="view-master" id="tab-master">Master Sheet</button>
+        <button type="button" class="nav-tab" data-target="view-student" id="tab-student">Student Portal</button>
+        <button type="button" class="nav-tab" data-target="view-teacher" id="tab-teacher">Teacher Portal</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 1. OVERVIEW / MASTER ATTENDANCE SHEET                                 -->
+    <!-- ===================================================================== -->
+    <section id="view-master" class="view-section active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Enrolled M.Tech Students</div>
+          <div class="kpi-value" id="kpi-total-students">0</div>
+          <div class="kpi-note">Added via Teacher Portal</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Branches &amp; Semesters</div>
+          <div class="kpi-value">6 Branches • 4 Sems</div>
+          <div class="kpi-note">CSE, ECE, ME, CE, EE, AI &amp; DS</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Curriculum Subjects</div>
+          <div class="kpi-value">96 Subjects</div>
+          <div class="kpi-note">4 Subjects / Semester / Branch</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Eligibility Threshold</div>
+          <div class="kpi-value">75.0%</div>
+          <div class="kpi-note">Minimum required for End-Sem Exam</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Master M.Tech Attendance Sheet</h2>
+            <p class="card-subtitle">Filter attendance records across all years, branches, semesters, and subjects.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-export-master-csv">Export Master CSV</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-goto-teacher-from-master">+ Enroll / Mark Attendance</button>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 1.25rem;">
+          <div class="form-group">
+            <label for="filter-year">Academic Year</label>
+            <select id="filter-year">
+              <option value="ALL">All Years (Year 1 &amp; Year 2)</option>
+              <option value="1">Year 1 (Sem 1 &amp; 2)</option>
+              <option value="2">Year 2 (Sem 3 &amp; 4)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filter-branch">M.Tech Branch</label>
+            <select id="filter-branch">
+              <option value="ALL">All Branches</option>
+              <option value="CSE">Computer Science &amp; Engg (CSE)</option>
+              <option value="ECE">Electronics &amp; Comm. Engg (ECE)</option>
+              <option value="ME">Mechanical Engineering (ME)</option>
+              <option value="CE">Civil Engineering (CE)</option>
+              <option value="EE">Electrical Engineering (EE)</option>
+              <option value="AI & DS">AI &amp; Data Science (AI &amp; DS)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filter-sem">Semester</label>
+            <select id="filter-sem">
+              <option value="ALL">All Semesters (Sem 1–4)</option>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filter-status">Eligibility Status</label>
+            <select id="filter-status">
+              <option value="ALL">All Statuses</option>
+              <option value="ELIGIBLE">Eligible (&ge; 75%)</option>
+              <option value="WARNING">Warning (65% – 74.9%)</option>
+              <option value="SHORTAGE">Shortage (&lt; 65%)</option>
+              <option value="NOT_STARTED">Not Started (0 Classes)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filter-search">Search Student / Subject</label>
+            <input type="text" id="filter-search" placeholder="Roll No, Name, Subject..." />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student &amp; Roll No</th>
+                <th>Year &amp; Branch</th>
+                <th>Semester</th>
+                <th>Subject</th>
+                <th>Attended / Total</th>
+                <th>Percentage</th>
+                <th>Eligibility Status</th>
+              </tr>
+            </thead>
+            <tbody id="master-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Curriculum Explorer Card -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Complete M.Tech Curriculum Directory (All Branches &amp; Semesters)</h2>
+            <p class="card-subtitle">Inspect all 96 postgraduate subjects organized by Branch and Semester.</p>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <select id="curr-branch" style="width:auto;">
+              <option value="CSE">Branch: CSE</option>
+              <option value="ECE">Branch: ECE</option>
+              <option value="ME">Branch: ME</option>
+              <option value="CE">Branch: CE</option>
+              <option value="EE">Branch: EE</option>
+              <option value="AI & DS">Branch: AI &amp; DS</option>
+            </select>
+            <select id="curr-sem" style="width:auto;">
+              <option value="ALL">All Semesters (1–4)</option>
+              <option value="1">Semester 1 (Year 1)</option>
+              <option value="2">Semester 2 (Year 1)</option>
+              <option value="3">Semester 3 (Year 2)</option>
+              <option value="4">Semester 4 (Year 2)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Semester</th>
+                <th>Branch</th>
+                <th>Subject Code</th>
+                <th>Subject Title</th>
+              </tr>
+            </thead>
+            <tbody id="curriculum-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. STUDENT PORTAL (LOGIN + PERSONAL ATTENDANCE DASHBOARD)             -->
+    <!-- ===================================================================== -->
+    <section id="view-student" class="view-section">
+      <!-- Student Login Screen -->
+      <div id="student-login-view" class="login-container">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Student Portal Login</h2>
+              <p class="card-subtitle">Log in with your M.Tech Roll Number and Password to view your attendance.</p>
+            </div>
+          </div>
+
+          <div id="student-no-data-notice" style="background: var(--warning-soft); border: 1px solid #fde68a; color: #92400e; padding: 0.9rem; border-radius: 10px; font-size: 0.85rem; margin-bottom: 1rem;">
+            <strong>No students enrolled yet.</strong> Please enroll students in the <strong>Teacher Portal</strong> first, then log in here using their Roll Number and Password.
+          </div>
+
+          <form id="student-login-form">
+            <div class="form-group" style="margin-bottom: 0.9rem;">
+              <label for="stu-login-roll">Student Roll Number</label>
+              <input type="text" id="stu-login-roll" placeholder="e.g. MT26CSE001" required />
+            </div>
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label for="stu-login-pass">Password</label>
+              <input type="password" id="stu-login-pass" placeholder="Default: student123" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Login to Student Portal</button>
+          </form>
+
+          <div id="student-quick-login-box" style="display:none; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Enrolled Students (Click to Quick-Fill):</div>
+            <div class="quick-chips" id="student-quick-chips"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Authenticated Dashboard -->
+      <div id="student-dashboard-view" style="display:none;">
+        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+          <div>
+            <span class="badge badge-info" id="stu-dash-badge">Year 1 • CSE</span>
+            <h2 style="font-size:1.3rem; font-weight:800; margin-top:0.35rem;" id="stu-dash-name">Student Name</h2>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Roll Number: <strong id="stu-dash-roll">ROLL</strong></p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-stu-export">Download My Report (CSV)</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btn-stu-logout">Logout</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Classes Held</div>
+            <div class="kpi-value" id="stu-kpi-total">0</div>
+            <div class="kpi-note">Across selected semester(s)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Classes Attended</div>
+            <div class="kpi-value" id="stu-kpi-attended">0</div>
+            <div class="kpi-note">Total sessions marked Present</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Overall Attendance %</div>
+            <div class="kpi-value" id="stu-kpi-pct">0.0%</div>
+            <div class="kpi-note">75% required for exam eligibility</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Overall Exam Status</div>
+            <div class="kpi-value" id="stu-kpi-status" style="font-size:1.15rem; margin-top:0.45rem;">-</div>
+            <div class="kpi-note">Based on cumulative attendance</div>
+          </div>
+        </div>
+
+        <!-- Semester Filter Tabs for Student -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Subject-Wise Attendance Breakdown</h3>
+              <p class="card-subtitle">All subjects for your M.Tech branch across Semesters 1 to 4.</p>
+            </div>
+            <div class="sub-tabs" style="margin-bottom:0; border:none; padding:0;" id="stu-sem-tabs">
+              <button type="button" class="sub-tab-btn active" data-sem="ALL">All Semesters</button>
+              <button type="button" class="sub-tab-btn" data-sem="1">Sem 1</button>
+              <button type="button" class="sub-tab-btn" data-sem="2">Sem 2</button>
+              <button type="button" class="sub-tab-btn" data-sem="3">Sem 3</button>
+              <button type="button" class="sub-tab-btn" data-sem="4">Sem 4</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Semester</th>
+                  <th>Subject Code</th>
+                  <th>Subject Name</th>
+                  <th>Attended / Total</th>
+                  <th>Attendance %</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="stu-subject-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Date-wise Attendance Log -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Date-Wise Class Attendance Log</h3>
+              <p class="card-subtitle">Chronological record of daily attendance uploaded by faculty.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Semester</th>
+                  <th>Subject</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="stu-log-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. TEACHER PORTAL (LOGIN + 4 MANAGEMENT WORKFLOWS)                    -->
+    <!-- ===================================================================== -->
+    <section id="view-teacher" class="view-section">
+      <!-- Teacher Login Card -->
+      <div id="teacher-login-view" class="login-container">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Teacher / Faculty Portal Login</h2>
+              <p class="card-subtitle">Sign in to enroll M.Tech students and upload subject attendance.</p>
+            </div>
+          </div>
+
+          <form id="teacher-login-form">
+            <div class="form-group" style="margin-bottom: 0.9rem;">
+              <label for="teacher-id-input">Faculty ID</label>
+              <input type="text" id="teacher-id-input" value="FAC001" required />
+            </div>
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label for="teacher-pass-input">Password</label>
+              <input type="password" id="teacher-pass-input" value="teacher123" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Login to Teacher Portal</button>
+          </form>
+
+          <div style="margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">One-Click Faculty Access:</div>
+            <div class="quick-chips">
+              <button type="button" class="chip-btn" id="btn-quick-fac1">Login as FAC001 (teacher123)</button>
+              <button type="button" class="chip-btn" id="btn-quick-fac2">Login as FAC002 (teacher123)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher Authenticated Dashboard -->
+      <div id="teacher-dashboard-view" style="display:none;">
+        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+          <div>
+            <span class="badge badge-info" id="teacher-badge-id">Faculty: FAC001</span>
+            <h2 style="font-size:1.25rem; font-weight:800; margin-top:0.3rem;">Faculty Attendance &amp; Roster Control Panel</h2>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Enroll students, mark daily class attendance, update counts, or manage records.</p>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-teacher-logout">Logout Faculty</button>
+        </div>
+
+        <!-- 4 Sub-tabs -->
+        <div class="sub-tabs" id="teacher-subtabs">
+          <button type="button" class="sub-tab-btn active" data-subview="t-sub-enroll">1. Enroll Students (Single / CSV)</button>
+          <button type="button" class="sub-tab-btn" data-subview="t-sub-daily">2. Mark Daily Attendance</button>
+          <button type="button" class="sub-tab-btn" data-subview="t-sub-direct">3. Direct Update / CSV Attendance</button>
+          <button type="button" class="sub-tab-btn" data-subview="t-sub-manage">4. Manage / Delete Data</button>
+        </div>
+
+        <!-- SUB-TAB A: Enroll Students -->
+        <div id="t-sub-enroll" class="teacher-subview active">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Enroll Individual M.Tech Student</h3>
+                <p class="card-subtitle">Add a student to any M.Tech Year and Branch. They can immediately log in via the Student Portal.</p>
+              </div>
+            </div>
+            <form id="enroll-single-form" class="form-grid">
+              <div class="form-group">
+                <label for="enr-roll">Roll Number *</label>
+                <input type="text" id="enr-roll" placeholder="e.g. MT26CSE001" required />
+              </div>
+              <div class="form-group">
+                <label for="enr-name">Full Student Name *</label>
+                <input type="text" id="enr-name" placeholder="Enter student full name" required />
+              </div>
+              <div class="form-group">
+                <label for="enr-year">Academic Year *</label>
+                <select id="enr-year">
+                  <option value="1">Year 1 (Sem 1 &amp; 2)</option>
+                  <option value="2">Year 2 (Sem 3 &amp; 4)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="enr-branch">Branch *</label>
+                <select id="enr-branch">
+                  <option value="CSE">CSE</option>
+                  <option value="ECE">ECE</option>
+                  <option value="ME">ME</option>
+                  <option value="CE">CE</option>
+                  <option value="EE">EE</option>
+                  <option value="AI & DS">AI &amp; DS</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="enr-pass">Student Portal Password</label>
+                <input type="text" id="enr-pass" value="student123" required />
+              </div>
+              <div class="form-group">
+                <button type="submit" class="btn btn-primary">Add Student</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Bulk Student Enrollment via CSV</h3>
+                <p class="card-subtitle">Upload a CSV file formatted as: <code>roll_no,name,year,branch,password</code></p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-download-sample-stu-csv">Download Sample Student CSV</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bulk-stu-csv-file">Select Student CSV File</label>
+                <input type="file" id="bulk-stu-csv-file" accept=".csv,text/csv" />
+              </div>
+              <div class="form-group">
+                <button type="button" class="btn btn-success" id="btn-upload-stu-csv">Upload &amp; Enroll Students</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB B: Mark Daily Attendance -->
+        <div id="t-sub-daily" class="teacher-subview">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Mark Daily Class Attendance</h3>
+                <p class="card-subtitle">Select Year, Branch, Semester, Subject, and Date to record attendance.</p>
+              </div>
+            </div>
+
+            <div class="form-grid" style="margin-bottom: 1.25rem;">
+              <div class="form-group">
+                <label for="daily-year">Year</label>
+                <select id="daily-year">
+                  <option value="1">Year 1</option>
+                  <option value="2">Year 2</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="daily-branch">Branch</label>
+                <select id="daily-branch">
+                  <option value="CSE">CSE</option>
+                  <option value="ECE">ECE</option>
+                  <option value="ME">ME</option>
+                  <option value="CE">CE</option>
+                  <option value="EE">EE</option>
+                  <option value="AI & DS">AI &amp; DS</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="daily-sem">Semester</label>
+                <select id="daily-sem">
+                  <option value="1">Semester 1</option>
+                  <option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="daily-subject">Subject</label>
+                <select id="daily-subject"></select>
+              </div>
+              <div class="form-group">
+                <label for="daily-date">Class Date</label>
+                <input type="date" id="daily-date" />
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-mark-all-present">Mark All Present</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-mark-all-absent">Mark All Absent</button>
+              </div>
+              <button type="button" class="btn btn-success" id="btn-save-daily-attendance">Save &amp; Publish Attendance</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Current Attendance</th>
+                    <th>Mark Status for Selected Date</th>
+                  </tr>
+                </thead>
+                <tbody id="daily-roster-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB C: Direct Subject Attendance Update / CSV Attendance Import -->
+        <div id="t-sub-direct" class="teacher-subview">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Direct Subject Attendance Update</h3>
+                <p class="card-subtitle">Set exact Attended Classes and Total Classes for any enrolled student and subject.</p>
+              </div>
+            </div>
+            <form id="direct-update-form" class="form-grid">
+              <div class="form-group">
+                <label for="dir-student">Select Student</label>
+                <select id="dir-student"></select>
+              </div>
+              <div class="form-group">
+                <label for="dir-sem">Semester</label>
+                <select id="dir-sem">
+                  <option value="1">Semester 1</option>
+                  <option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="dir-subject">Subject</label>
+                <select id="dir-subject"></select>
+              </div>
+              <div class="form-group">
+                <label for="dir-attended">Attended Classes</label>
+                <input type="number" id="dir-attended" min="0" value="0" required />
+              </div>
+              <div class="form-group">
+                <label for="dir-total">Total Classes</label>
+                <input type="number" id="dir-total" min="0" value="0" required />
+              </div>
+              <div class="form-group">
+                <button type="submit" class="btn btn-primary">Save Subject Count</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Import Attendance Sheet via CSV</h3>
+                <p class="card-subtitle">CSV format: <code>roll_no,semester,subject_code,attended,total</code></p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-download-sample-att-csv">Download Sample Attendance CSV</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="att-csv-file">Select Attendance CSV File</label>
+                <input type="file" id="att-csv-file" accept=".csv,text/csv" />
+              </div>
+              <div class="form-group">
+                <button type="button" class="btn btn-success" id="btn-upload-att-csv">Import Attendance CSV</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB D: Manage / Delete Data -->
+        <div id="t-sub-manage" class="teacher-subview">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Enrolled Students Directory &amp; Data Management</h3>
+                <p class="card-subtitle">Delete individual students, remove attendance logs, or reset all local storage.</p>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-reset-all-data">Reset All Data (Wipe Storage)</button>
+            </div>
+
+            <div class="table-wrap" style="margin-bottom: 1.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Year</th>
+                    <th>Branch</th>
+                    <th>Password</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="manage-students-tbody"></tbody>
+              </table>
+            </div>
+
+            <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.65rem;">Uploaded Daily Attendance Sessions</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Roll No</th>
+                    <th>Branch &amp; Sem</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="manage-logs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-box" aria-live="polite"></div>
+
+  <footer>
+    M.Tech Academic Attendance Portal • Client-Side Persistent Storage • All Years, Branches &amp; Semesters Supported
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+       * 1. COMPLETE M.TECH CURRICULUM (6 BRANCHES x 4 SEMESTERS x 4 SUBJECTS = 96)
+       * ===================================================================== */
+      const CURRICULUM = {
+        "CSE": {
+          1: [
+            { code: "CS501", name: "Advanced Data Structures & Algorithms" },
+            { code: "CS502", name: "Distributed Operating Systems" },
+            { code: "CS503", name: "Mathematical Foundations of Computer Science" },
+            { code: "CS504", name: "Advanced Database Management Systems" }
+          ],
+          2: [
+            { code: "CS505", name: "Machine Learning & Pattern Recognition" },
+            { code: "CS506", name: "Cloud Computing & Virtualization" },
+            { code: "CS507", name: "Network Security & Cryptography" },
+            { code: "CS508", name: "High Performance Computer Architecture" }
+          ],
+          3: [
+            { code: "CS601", name: "Deep Learning & Neural Architectures" },
+            { code: "CS602", name: "Big Data Analytics & Stream Processing" },
+            { code: "CS603", name: "Research Methodology & IPR" },
+            { code: "CS604", name: "M.Tech Dissertation Phase - I" }
+          ],
+          4: [
+            { code: "CS605", name: "Quantum & Edge Computing Seminar" },
+            { code: "CS606", name: "Formal Software Verification" },
+            { code: "CS607", name: "Industrial Colloquium" },
+            { code: "CS608", name: "M.Tech Dissertation Phase - II & Viva" }
+          ]
+        },
+        "ECE": {
+          1: [
+            { code: "EC501", name: "Advanced Digital Signal Processing" },
+            { code: "EC502", name: "CMOS VLSI Design & Architecture" },
+            { code: "EC503", name: "Modern Digital Communication Systems" },
+            { code: "EC504", name: "RF & Microwave Engineering" }
+          ],
+          2: [
+            { code: "EC505", name: "Embedded Real-Time Operating Systems" },
+            { code: "EC506", name: "Wireless Sensor & 5G Networks" },
+            { code: "EC507", name: "FPGA System Design & Verification" },
+            { code: "EC508", name: "Optical Fiber Communication" }
+          ],
+          3: [
+            { code: "EC601", name: "Low Power VLSI Testing" },
+            { code: "EC602", name: "Radar & Satellite Signal Processing" },
+            { code: "EC603", name: "Research Methodology & IPR" },
+            { code: "EC604", name: "M.Tech Dissertation Phase - I" }
+          ],
+          4: [
+            { code: "EC605", name: "Nanoelectronics & MEMS Devices" },
+            { code: "EC606", name: "Cognitive Radio Networks" },
+            { code: "EC607", name: "Postgraduate Technical Seminar" },
+            { code: "EC608", name: "M.Tech Dissertation Phase - II & Viva" }
+          ]
+        },
+        "ME": {
+          1: [
+            { code: "ME501", name: "Advanced Finite Element Methods" },
+            { code: "ME502", name: "Advanced Thermodynamics & Heat Transfer" },
+            { code: "ME503", name: "Computer Integrated Manufacturing (CIM)" },
+            { code: "ME504", name: "Continuum Mechanics & Elasticity" }
+          ],
+          2: [
+            { code: "ME505", name: "Computational Fluid Dynamics (CFD)" },
+            { code: "ME506", name: "Robotics & Industrial Automation" },
+            { code: "ME507", name: "Additive Manufacturing & 3D Printing" },
+            { code: "ME508", name: "Mechanical Vibrations & Acoustics" }
+          ],
+          3: [
+            { code: "ME601", name: "Fracture Mechanics & Fatigue Analysis" },
+            { code: "ME602", name: "Renewable Thermal Energy Systems" },
+            { code: "ME603", name: "Research Methodology & IPR" },
+            { code: "ME604", name: "M.Tech Dissertation Phase - I" }
+          ],
+          4: [
+            { code: "ME605", name: "Smart Materials & Tribology" },
+            { code: "ME606", name: "Industry 4.0 & Digital Twins" },
+            { code: "ME607", name: "Graduate Engineering Seminar" },
+            { code: "ME608", name: "M.Tech Dissertation Phase - II & Viva" }
+          ]
+        },
+        "CE": {
+          1: [
+            { code: "CE501", name: "Advanced Structural Analysis" },
+            { code: "CE502", name: "Advanced Soil Mechanics & Foundation Engg." },
+            { code: "CE503", name: "Theory of Plates & Shells" },
+            { code: "CE504", name: "Environmental Impact Assessment" }
+          ],
+          2: [
+            { code: "CE505", name: "Earthquake Resistant Design of Structures" },
+            { code: "CE506", name: "Prestressed Concrete & Bridge Engineering" },
+            { code: "CE507", name: "Urban Transportation Planning" },
+            { code: "CE508", name: "Remote Sensing & GIS Applications" }
+          ],
+          3: [
+            { code: "CE601", name: "Structural Health Monitoring" },
+            { code: "CE602", name: "Geo-Environmental Engineering" },
+            { code: "CE603", name: "Research Methodology & IPR" },
+            { code: "CE604", name: "M.Tech Dissertation Phase - I" }
+          ],
+          4: [
+            { code: "CE605", name: "Sustainable Construction Materials" },
+            { code: "CE606", name: "Smart Cities & Infrastructure" },
+            { code: "CE607", name: "Postgraduate Seminar" },
+            { code: "CE608", name: "M.Tech Dissertation Phase - II & Viva" }
+          ]
+        },
+        "EE": {
+          1: [
+            { code: "EE501", name: "Advanced Power System Analysis" },
+            { code: "EE502", name: "Modern Control Theory" },
+            { code: "EE503", name: "Power Electronic Converters & Drives" },
+            { code: "EE504", name: "High Voltage Engineering" }
+          ],
+          2: [
+            { code: "EE505", name: "Smart Grid & Microgrid Technologies" },
+            { code: "EE506", name: "Power System Protection & Relaying" },
+            { code: "EE507", name: "Electric Vehicles & Battery Management" },
+            { code: "EE508", name: "HVDC & FACTS Controllers" }
+          ],
+          3: [
+            { code: "EE601", name: "Power Quality & Harmonics Mitigation" },
+            { code: "EE602", name: "Renewable Energy Grid Integration" },
+            { code: "EE603", name: "Research Methodology & IPR" },
+            { code: "EE604", name: "M.Tech Dissertation Phase - I" }
+          ],
+          4: [
+            { code: "EE605", name: "AI Applications in Power Systems" },
+            { code: "EE606", name: "Energy Storage & Auditing" },
+            { code: "EE607", name: "Graduate Seminar" },
+            { code: "EE608", name: "M.Tech Dissertation Phase - II & Viva" }
+          ]
+        },
+        "AI & DS": {
+          1: [
+            { code: "AD501", name: "Statistical Foundations for Data Science" },
+            { code: "AD502", name: "Deep Learning Architectures" },
+            { code: "AD503", name: "Scalable Data Engineering & Warehousing" },
+            { code: "AD504", name: "Optimization Techniques for AI" }
+          ],
+          2: [
+            { code: "AD505", name: "Computer Vision & Image Analytics" },
+            { code: "AD506", name: "Generative AI & Large Language Models" },
+            { code: "AD507", name: "Reinforcement Learning" },
+            { code: "AD508", name: "MLOps & Model Deployment" }
+          ],
+          3: [
+            { code: "AD601", name: "Explainable & Responsible AI" },
+            { code: "AD602", name: "Graph Neural Networks & Knowledge Graphs" },
+            { code: "AD603", name: "Research Methodology & IPR" },
+            { code: "AD604", name: "M.Tech Dissertation Phase - I" }
+          ],
+          4: [
+            { code: "AD605", name: "Multimodal AI Systems" },
+            { code: "AD606", name: "AI Governance & Privacy" },
+            { code: "AD607", name: "Research Colloquium" },
+            { code: "AD608", name: "M.Tech Dissertation Phase - II & Viva" }
+          ]
+        }
+      };
+
+      /* =====================================================================
+       * 2. DEFENSIVE LOCALSTORAGE STATE (ZERO HARDCODED STUDENTS)
+       * ===================================================================== */
+      const STUDENTS_KEY = "mtech_v3_students";
+      const ATTENDANCE_KEY = "mtech_v3_attendance";
+
+      let students = [];
+      let attendanceStore = {
+        overrides: {}, // key: `${rollNo}__${subjectCode}` -> { attended, total }
+        logs: []       // array of { id, date, rollNo, branch, sem, subjectCode, status }
+      };
+
+      let loggedInStudentRoll = null;
+      let studentSelectedSem = "ALL";
+      let loggedInFacultyId = null;
+      let dailyDraftStatus = {}; // rollNo -> "PRESENT" | "ABSENT"
+
+      function loadState() {
+        try {
+          const rawStudents = localStorage.getItem(STUDENTS_KEY);
+          if (rawStudents) {
+            const parsed = JSON.parse(rawStudents);
+            if (Array.isArray(parsed)) students = parsed;
+          }
+        } catch (err) {
+          students = [];
+        }
+
+        try {
+          const rawAtt = localStorage.getItem(ATTENDANCE_KEY);
+          if (rawAtt) {
+            const parsedAtt = JSON.parse(rawAtt);
+            if (parsedAtt && typeof parsedAtt === "object") {
+              attendanceStore.overrides = parsedAtt.overrides && typeof parsedAtt.overrides === "object" ? parsedAtt.overrides : {};
+              attendanceStore.logs = Array.isArray(parsedAtt.logs) ? parsedAtt.logs : [];
+            }
+          }
+        } catch (err) {
+          attendanceStore = { overrides: {}, logs: [] };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STUDENTS_KEY, JSON.stringify(students));
+          localStorage.setItem(ATTENDANCE_KEY, JSON.stringify(attendanceStore));
+        } catch (err) {
+          showToast("Warning: Browser storage quota reached or blocked.", "error");
+        }
+      }
+
+      /* =====================================================================
+       * 3. HELPER FUNCTIONS
+       * ===================================================================== */
+      function showToast(msg, type) {
+        const box = document.getElementById("toast-box");
+        const el = document.createElement("div");
+        el.className = "toast " + (type || "info");
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3500);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function normalizeBranch(raw) {
+        const val = String(raw || "").trim().toUpperCase();
+        if (val === "AIDS" || val === "AI&DS" || val === "AI & DS") return "AI & DS";
+        if (CURRICULUM[val]) return val;
+        return null;
+      }
+
+      function getSubjectStats(rollNo, subjectCode) {
+        const key = rollNo + "__" + subjectCode;
+        const ov = attendanceStore.overrides[key];
+        const matchingLogs = attendanceStore.logs.filter(
+          (l) => l.rollNo === rollNo && l.subjectCode === subjectCode
+        );
+
+        let attended = ov ? Number(ov.attended) || 0 : 0;
+        let total = ov ? Number(ov.total) || 0 : 0;
+
+        matchingLogs.forEach((l) => {
+          total += 1;
+          if (l.status === "PRESENT") attended += 1;
+        });
+
+        const pct = total > 0 ? Math.round((attended / total) * 1000) / 10 : 0;
+        return { attended, total, pct };
+      }
+
+      function getEligibilityInfo(attended, total, pct) {
+        if (total === 0) {
+          return { code: "NOT_STARTED", label: "Not Started", badgeClass: "badge-neutral", barColor: "#94a3b8" };
+        }
+        if (pct >= 75) {
+          return { code: "ELIGIBLE", label: "Eligible (≥75%)", badgeClass: "badge-success", barColor: "#059669" };
+        }
+        if (pct >= 65) {
+          return { code: "WARNING", label: "Warning (65–74%)", badgeClass: "badge-warning", barColor: "#d97706" };
+        }
+        return { code: "SHORTAGE", label: "Shortage (<65%)", badgeClass: "badge-danger", barColor: "#dc2626" };
+      }
+
+      function downloadCSV(filename, content) {
+        const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      /* =====================================================================
+       * 4. TOP NAVIGATION TABS
+       * ===================================================================== */
+      function switchMainTab(targetId) {
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-target") === targetId);
+        });
+        document.querySelectorAll(".view-section").forEach((sec) => {
+          sec.classList.toggle("active", sec.id === targetId);
+        });
+
+        if (targetId === "view-master") {
+          renderMasterSheet();
+          renderCurriculumDirectory();
+        } else if (targetId === "view-student") {
+          renderStudentPortal();
+        } else if (targetId === "view-teacher") {
+          renderTeacherPortal();
+        }
+      }
+
+      /* =====================================================================
+       * 5. MASTER SHEET & CURRICULUM DIRECTORY RENDERING
+       * ===================================================================== */
+      function renderMasterSheet() {
+        document.getElementById("kpi-total-students").textContent = String(students.length);
+
+        const yearFilter = document.getElementById("filter-year").value;
+        const branchFilter = document.getElementById("filter-branch").value;
+        const semFilter = document.getElementById("filter-sem").value;
+        const statusFilter = document.getElementById("filter-status").value;
+        const search = document.getElementById("filter-search").value.trim().toLowerCase();
+
+        const tbody = document.getElementById("master-table-body");
+        const rows = [];
+
+        students.forEach((stu) => {
+          if (yearFilter !== "ALL" && String(stu.year) !== yearFilter) return;
+          if (branchFilter !== "ALL" && stu.branch !== branchFilter) return;
+
+          const branchSems = CURRICULUM[stu.branch] || {};
+          Object.keys(branchSems).forEach((semKey) => {
+            if (semFilter !== "ALL" && semKey !== semFilter) return;
+
+            branchSems[semKey].forEach((subj) => {
+              const stats = getSubjectStats(stu.rollNo, subj.code);
+              const elig = getEligibilityInfo(stats.attended, stats.total, stats.pct);
+
+              if (statusFilter !== "ALL" && elig.code !== statusFilter) return;
+
+              if (search) {
+                const hay = (stu.rollNo + " " + stu.name + " " + stu.branch + " " + subj.code + " " + subj.name).toLowerCase();
+                if (!hay.includes(search)) return;
+              }
+
+              rows.push(
+                "<tr>" +
+                  "<td><strong>" + escapeHtml(stu.name) + "</strong><br><span style='font-size:0.78rem;color:#4338ca;font-weight:700;'>" + escapeHtml(stu.rollNo) + "</span></td>" +
+                  "<td><span class='badge badge-info'>Year " + stu.year + " • " + escapeHtml(stu.branch) + "</span></td>" +
+                  "<td>Semester " + semKey + "</td>" +
+                  "<td><span style='font-family:monospace;font-weight:700;color:#475569;'>" + escapeHtml(subj.code) + "</span> " + escapeHtml(subj.name) + "</td>" +
+                  "<td><strong>" + stats.attended + "</strong> / " + stats.total + "</td>" +
+                  "<td style='min-width:120px;'><strong>" + stats.pct.toFixed(1) + "%</strong>" +
+                    "<div class='progress-track'><div class='progress-fill' style='width:" + Math.min(100, stats.pct) + "%;background:" + elig.barColor + ";'></div></div>" +
+                  "</td>" +
+                  "<td><span class='badge " + elig.badgeClass + "'>" + elig.label + "</span></td>" +
+                "</tr>"
+              );
+            });
+          });
+        });
+
+        if (rows.length === 0) {
+          const msg = students.length === 0
+            ? "No M.Tech students enrolled yet. Open the Teacher Portal to enroll students and mark attendance."
+            : "No attendance records match the current filter criteria.";
+          tbody.innerHTML =
+            "<tr><td colspan='7'><div class='empty-box'><h4>No Records to Display</h4><p>" + msg + "</p></div></td></tr>";
+        } else {
+          tbody.innerHTML = rows.join("");
+        }
+      }
+
+      function renderCurriculumDirectory() {
+        const branch = document.getElementById("curr-branch").value;
+        const sem = document.getElementById("curr-sem").value;
+        const tbody = document.getElementById("curriculum-table-body");
+        const branchObj = CURRICULUM[branch] || {};
+        const rows = [];
+
+        Object.keys(branchObj).forEach((semKey) => {
+          if (sem !== "ALL" && sem !== semKey) return;
+          const yr = Number(semKey) <= 2 ? "Year 1" : "Year 2";
+          branchObj[semKey].forEach((subj) => {
+            rows.push(
+              "<tr>" +
+                "<td>" + yr + "</td>" +
+                "<td>Semester " + semKey + "</td>" +
+                "<td><span class='badge badge-info'>" + escapeHtml(branch) + "</span></td>" +
+                "<td style='font-family:monospace;font-weight:700;'>" + escapeHtml(subj.code) + "</td>" +
+                "<td>" + escapeHtml(subj.name) + "</td>" +
+              "</tr>"
+            );
+          });
+        });
+
+        tbody.innerHTML = rows.join("");
+      }
+
+      /* =====================================================================
+       * 6. STUDENT PORTAL LOGIC
+       * ===================================================================== */
+      function renderStudentPortal() {
+        const loginView = document.getElementById("student-login-view");
+        const dashView = document.getElementById("student-dashboard-view");
+
+        if (loggedInStudentRoll) {
+          const stu = students.find((s) => s.rollNo === loggedInStudentRoll);
+          if (!stu) {
+            loggedInStudentRoll = null;
+          } else {
+            loginView.style.display = "none";
+            dashView.style.display = "block";
+            renderStudentDashboard(stu);
+            return;
+          }
+        }
+
+        loginView.style.display = "block";
+        dashView.style.display = "none";
+
+        const notice = document.getElementById("student-no-data-notice");
+        const quickBox = document.getElementById("student-quick-login-box");
+        const chips = document.getElementById("student-quick-chips");
+
+        if (students.length === 0) {
+          notice.style.display = "block";
+          quickBox.style.display = "none";
+        } else {
+          notice.style.display = "none";
+          quickBox.style.display = "block";
+          chips.innerHTML = students
+            .map(
+              (s) =>
+                "<button type='button' class='chip-btn' data-roll='" +
+                escapeHtml(s.rollNo) +
+                "' data-pass='" +
+                escapeHtml(s.password || "student123") +
+                "'>" +
+                escapeHtml(s.rollNo) +
+                " (" +
+                escapeHtml(s.name) +
+                ")</button>"
+            )
+            .join("");
+
+          chips.querySelectorAll(".chip-btn").forEach((btn) => {
+            btn.addEventListener("click", function () {
+              document.getElementById("stu-login-roll").value = this.getAttribute("data-roll");
+              document.getElementById("stu-login-pass").value = this.getAttribute("data-pass");
+            });
+          });
+        }
+      }
+
+      function renderStudentDashboard(stu) {
+        document.getElementById("stu-dash-badge").textContent = "Year " + stu.year + " • " + stu.branch;
+        document.getElementById("stu-dash-name").textContent = stu.name;
+        document.getElementById("stu-dash-roll").textContent = stu.rollNo;
+
+        const branchSems = CURRICULUM[stu.branch] || {};
+        let sumAttended = 0;
+        let sumTotal = 0;
+        const rows = [];
+
+        Object.keys(branchSems).forEach((semKey) => {
+          if (studentSelectedSem !== "ALL" && studentSelectedSem !== semKey) return;
+
+          branchSems[semKey].forEach((subj) => {
+            const stats = getSubjectStats(stu.rollNo, subj.code);
+            sumAttended += stats.attended;
+            sumTotal += stats.total;
+            const elig = getEligibilityInfo(stats.attended, stats.total, stats.pct);
+
+            rows.push(
+              "<tr>" +
+                "<td>Semester " + semKey + "</td>" +
+                "<td style='font-family:monospace;font-weight:700;'>" + escapeHtml(subj.code) + "</td>" +
+                "<td>" + escapeHtml(subj.name) + "</td>" +
+                "<td><strong>" + stats.attended + "</strong> / " + stats.total + "</td>" +
+                "<td style='min-width:130px;'><strong>" + stats.pct.toFixed(1) + "%</strong>" +
+                  "<div class='progress-track'><div class='progress-fill' style='width:" + Math.min(100, stats.pct) + "%;background:" + elig.barColor + ";'></div></div>" +
+                "</td>" +
+                "<td><span class='badge " + elig.badgeClass + "'>" + elig.label + "</span></td>" +
+              "</tr>"
+            );
+          });
+        });
+
+        const overallPct = sumTotal > 0 ? Math.round((sumAttended / sumTotal) * 1000) / 10 : 0;
+        const overallElig = getEligibilityInfo(sumAttended, sumTotal, overallPct);
+
+        document.getElementById("stu-kpi-total").textContent = String(sumTotal);
+        document.getElementById("stu-kpi-attended").textContent = String(sumAttended);
+        document.getElementById("stu-kpi-pct").textContent = overallPct.toFixed(1) + "%";
+        document.getElementById("stu-kpi-status").innerHTML =
+          "<span class='badge " + overallElig.badgeClass + "'>" + overallElig.label + "</span>";
+
+        document.getElementById("stu-subject-tbody").innerHTML = rows.join("");
+
+        // Date-wise logs for this student
+        const logTbody = document.getElementById("stu-log-tbody");
+        const myLogs = attendanceStore.logs
+          .filter((l) => l.rollNo === stu.rollNo && (studentSelectedSem === "ALL" || String(l.sem) === studentSelectedSem))
+          .slice()
+          .reverse();
+
+        if (myLogs.length === 0) {
+          logTbody.innerHTML =
+            "<tr><td colspan='4'><div class='empty-box'><p>No date-wise class attendance logs recorded yet.</p></div></td></tr>";
+        } else {
+          logTbody.innerHTML = myLogs
+            .map((l) => {
+              const badge = l.status === "PRESENT"
+                ? "<span class='badge badge-success'>PRESENT</span>"
+                : "<span class='badge badge-danger'>ABSENT</span>";
+              return (
+                "<tr>" +
+                  "<td><strong>" + escapeHtml(l.date) + "</strong></td>" +
+                  "<td>Semester " + escapeHtml(l.sem) + "</td>" +
+                  "<td><strong>" + escapeHtml(l.subjectCode) + "</strong> — " + escapeHtml(findSubjectName(stu.branch, l.subjectCode)) + "</td>" +
+                  "<td>" + badge + "</td>" +
+                "</tr>"
+              );
+            })
+            .join("");
+        }
+      }
+
+      function findSubjectName(branch, code) {
+        const b = CURRICULUM[branch] || {};
+        for (const semKey of Object.keys(b)) {
+          const found = b[semKey].find((s) => s.code === code);
+          if (found) return found.name;
+        }
+        return code;
+      }
+
+      /* =====================================================================
+       * 7. TEACHER PORTAL LOGIC
+       * ===================================================================== */
+      function renderTeacherPortal() {
+        const loginView = document.getElementById("teacher-login-view");
+        const dashView = document.getElementById("teacher-dashboard-view");
+
+        if (!loggedInFacultyId) {
+          loginView.style.display = "block";
+          dashView.style.display = "none";
+          return;
+        }
+
+        loginView.style.display = "none";
+        dashView.style.display = "block";
+        document.getElementById("teacher-badge-id").textContent = "Faculty: " + loggedInFacultyId;
+
+        populateDailySubjects();
+        renderDailyRoster();
+        populateDirectStudentSelect();
+        populateDirectSubjects();
+        renderManageTables();
+      }
+
+      function switchTeacherSubtab(subviewId) {
+        document.querySelectorAll("#teacher-subtabs .sub-tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-subview") === subviewId);
+        });
+        document.querySelectorAll(".teacher-subview").forEach((sv) => {
+          sv.classList.toggle("active", sv.id === subviewId);
+        });
+
+        if (subviewId === "t-sub-daily") {
+          populateDailySubjects();
+          renderDailyRoster();
+        } else if (subviewId === "t-sub-direct") {
+          populateDirectStudentSelect();
+          populateDirectSubjects();
+        } else if (subviewId === "t-sub-manage") {
+          renderManageTables();
+        }
+      }
+
+      function populateDailySubjects() {
+        const branch = document.getElementById("daily-branch").value;
+        const sem = document.getElementById("daily-sem").value;
+        const sel = document.getElementById("daily-subject");
+        const list = (CURRICULUM[branch] && CURRICULUM[branch][sem]) || [];
+
+        sel.innerHTML = list
+          .map((s) => "<option value='" + escapeHtml(s.code) + "'>" + escapeHtml(s.code + " — " + s.name) + "</option>")
+          .join("");
+      }
+
+      function renderDailyRoster() {
+        const year = Number(document.getElementById("daily-year").value);
+        const branch = document.getElementById("daily-branch").value;
+        const subjectCode = document.getElementById("daily-subject").value;
+        const tbody = document.getElementById("daily-roster-tbody");
+
+        const matching = students.filter((s) => Number(s.year) === year && s.branch === branch);
+
+        if (matching.length === 0) {
+          tbody.innerHTML =
+            "<tr><td colspan='4'><div class='empty-box'><h4>No Enrolled Students in Year " +
+            year +
+            " • " +
+            escapeHtml(branch) +
+            "</h4><p>Go to Tab 1 (<strong>Enroll Students</strong>) to add students to this Year and Branch first.</p></div></td></tr>";
+          return;
+        }
+
+        tbody.innerHTML = matching
+          .map((stu) => {
+            if (!dailyDraftStatus[stu.rollNo]) {
+              dailyDraftStatus[stu.rollNo] = "PRESENT";
+            }
+            const curStatus = dailyDraftStatus[stu.rollNo];
+            const stats = getSubjectStats(stu.rollNo, subjectCode);
+
+            return (
+              "<tr>" +
+                "<td style='font-family:monospace;font-weight:700;color:#4338ca;'>" + escapeHtml(stu.rollNo) + "</td>" +
+                "<td><strong>" + escapeHtml(stu.name) + "</strong></td>" +
+                "<td>" + stats.attended + " / " + stats.total + " (<strong>" + stats.pct.toFixed(1) + "%</strong>)</td>" +
+                "<td>" +
+                  "<div class='status-toggle-group'>" +
+                    "<button type='button' class='status-pill present " + (curStatus === "PRESENT" ? "selected" : "") + "' data-roll='" + escapeHtml(stu.rollNo) + "' data-val='PRESENT'>Present</button>" +
+                    "<button type='button' class='status-pill absent " + (curStatus === "ABSENT" ? "selected" : "") + "' data-roll='" + escapeHtml(stu.rollNo) + "' data-val='ABSENT'>Absent</button>" +
+                  "</div>" +
+                "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        tbody.querySelectorAll(".status-pill").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const roll = this.getAttribute("data-roll");
+            const val = this.getAttribute("data-val");
+            dailyDraftStatus[roll] = val;
+            renderDailyRoster();
+          });
+        });
+      }
+
+      function populateDirectStudentSelect() {
+        const sel = document.getElementById("dir-student");
+        if (students.length === 0) {
+          sel.innerHTML = "<option value=''>-- No Students Enrolled --</option>";
+          return;
+        }
+        sel.innerHTML = students
+          .map((s) => "<option value='" + escapeHtml(s.rollNo) + "'>" + escapeHtml(s.rollNo + " — " + s.name + " (Yr " + s.year + " " + s.branch + ")") + "</option>")
+          .join("");
+      }
+
+      function populateDirectSubjects() {
+        const roll = document.getElementById("dir-student").value;
+        const sem = document.getElementById("dir-sem").value;
+        const sel = document.getElementById("dir-subject");
+        const stu = students.find((s) => s.rollNo === roll);
+        const branch = stu ? stu.branch : "CSE";
+        const list = (CURRICULUM[branch] && CURRICULUM[branch][sem]) || [];
+
+        sel.innerHTML = list
+          .map((s) => "<option value='" + escapeHtml(s.code) + "'>" + escapeHtml(s.code + " — " + s.name) + "</option>")
+          .join("");
+      }
+
+      function renderManageTables() {
+        const stuTbody = document.getElementById("manage-students-tbody");
+        if (students.length === 0) {
+          stuTbody.innerHTML =
+            "<tr><td colspan='6'><div class='empty-box'><p>No students enrolled yet.</p></div></td></tr>";
+        } else {
+          stuTbody.innerHTML = students
+            .map(
+              (s) =>
+                "<tr>" +
+                  "<td style='font-family:monospace;font-weight:700;'>" + escapeHtml(s.rollNo) + "</td>" +
+                  "<td><strong>" + escapeHtml(s.name) + "</strong></td>" +
+                  "<td>Year " + s.year + "</td>" +
+                  "<td>" + escapeHtml(s.branch) + "</td>" +
+                  "<td style='font-family:monospace;'>" + escapeHtml(s.password || "student123") + "</td>" +
+                  "<td><button type='button' class='btn btn-danger btn-sm btn-del-stu' data-roll='" + escapeHtml(s.rollNo) + "'>Delete Student</button></td>" +
+                "</tr>"
+            )
+            .join("");
+
+          stuTbody.querySelectorAll(".btn-del-stu").forEach((btn) => {
+            btn.addEventListener("click", function () {
+              const roll = this.getAttribute("data-roll");
+              students = students.filter((s) => s.rollNo !== roll);
+              attendanceStore.logs = attendanceStore.logs.filter((l) => l.rollNo !== roll);
+              Object.keys(attendanceStore.overrides).forEach((k) => {
+                if (k.startsWith(roll + "__")) delete attendanceStore.overrides[k];
+              });
+              if (loggedInStudentRoll === roll) loggedInStudentRoll = null;
+              saveState();
+              renderManageTables();
+              renderMasterSheet();
+              showToast("Deleted student " + roll + " and associated records.", "info");
+            });
+          });
+        }
+
+        const logTbody = document.getElementById("manage-logs-tbody");
+        if (attendanceStore.logs.length === 0) {
+          logTbody.innerHTML =
+            "<tr><td colspan='6'><div class='empty-box'><p>No daily attendance sessions recorded yet.</p></div></td></tr>";
+        } else {
+          logTbody.innerHTML = attendanceStore.logs
+            .slice()
+            .reverse()
+            .map(
+              (l) =>
+                "<tr>" +
+                  "<td>" + escapeHtml(l.date) + "</td>" +
+                  "<td style='font-family:monospace;font-weight:700;'>" + escapeHtml(l.rollNo) + "</td>" +
+                  "<td>" + escapeHtml(l.branch) + " • Sem " + escapeHtml(l.sem) + "</td>" +
+                  "<td>" + escapeHtml(l.subjectCode) + "</td>" +
+                  "<td><span class='badge " + (l.status === "PRESENT" ? "badge-success" : "badge-danger") + "'>" + escapeHtml(l.status) + "</span></td>" +
+                  "<td><button type='button' class='btn btn-outline btn-sm btn-del-log' data-id='" + escapeHtml(l.id) + "'>Remove</button></td>" +
+                "</tr>"
+            )
+            .join("");
+
+          logTbody.querySelectorAll(".btn-del-log").forEach((btn) => {
+            btn.addEventListener("click", function () {
+              const id = this.getAttribute("data-id");
+              attendanceStore.logs = attendanceStore.logs.filter((l) => l.id !== id);
+              saveState();
+              renderManageTables();
+              renderMasterSheet();
+              showToast("Attendance entry removed.", "info");
+            });
+          });
+        }
+      }
+
+      /* =====================================================================
+       * 8. EVENT LISTENERS BINDING
+       * ===================================================================== */
+      function initApp() {
+        loadState();
+
+        // Set today's date in daily attendance picker
+        const dateInput = document.getElementById("daily-date");
+        if (dateInput && !dateInput.value) {
+          dateInput.value = new Date().toISOString().slice(0, 10);
+        }
+
+        // Top Main Nav Tabs
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.addEventListener("click", function () {
+            switchMainTab(this.getAttribute("data-target"));
+          });
+        });
+
+        document.getElementById("btn-goto-teacher-from-master").addEventListener("click", function () {
+          switchMainTab("view-teacher");
+        });
+
+        // Master Sheet Filters
+        ["filter-year", "filter-branch", "filter-sem", "filter-status"].forEach((id) => {
+          document.getElementById(id).addEventListener("change", renderMasterSheet);
+        });
+        document.getElementById("filter-search").addEventListener("input", renderMasterSheet);
+
+        // Curriculum Directory Filters
+        document.getElementById("curr-branch").addEventListener("change", renderCurriculumDirectory);
+        document.getElementById("curr-sem").addEventListener("change", renderCurriculumDirectory);
+
+        // Export Master CSV
+        document.getElementById("btn-export-master-csv").addEventListener("click", function () {
+          const lines = ["roll_no,student_name,year,branch,semester,subject_code,subject_name,attended,total,percentage,status"];
+          students.forEach((stu) => {
+            const branchSems = CURRICULUM[stu.branch] || {};
+            Object.keys(branchSems).forEach((semKey) => {
+              branchSems[semKey].forEach((subj) => {
+                const stats = getSubjectStats(stu.rollNo, subj.code);
+                const elig = getEligibilityInfo(stats.attended, stats.total, stats.pct);
+                lines.push(
+                  [
+                    stu.rollNo,
+                    '"' + stu.name.replace(/"/g, '""') + '"',
+                    stu.year,
+                    stu.branch,
+                    semKey,
+                    subj.code,
+                    '"' + subj.name.replace(/"/g, '""') + '"',
+                    stats.attended,
+                    stats.total,
+                    stats.pct.toFixed(1) + "%",
+                    elig.label
+                  ].join(",")
+                );
+              });
+            });
+          });
+          downloadCSV("mtech_master_attendance.csv", lines.join("\n"));
+          showToast("Master Attendance CSV downloaded.", "success");
+        });
+
+        // Student Portal Login
+        document.getElementById("student-login-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const rollInput = document.getElementById("stu-login-roll").value.trim().toUpperCase();
+          const passInput = document.getElementById("stu-login-pass").value.trim();
+
+          if (students.length === 0) {
+            showToast("No students enrolled yet. Please enroll students in the Teacher Portal first.", "error");
+            return;
+          }
+
+          const found = students.find((s) => s.rollNo.toUpperCase() === rollInput);
+          if (!found) {
+            showToast("Roll Number not found. Check enrolled students in Teacher Portal.", "error");
+            return;
+          }
+
+          const validPass = found.password || "student123";
+          if (passInput !== validPass && passInput !== "student123") {
+            showToast("Incorrect password for " + found.rollNo + ".", "error");
+            return;
+          }
+
+          loggedInStudentRoll = found.rollNo;
+          studentSelectedSem = "ALL";
+          document.querySelectorAll("#stu-sem-tabs .sub-tab-btn").forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-sem") === "ALL");
+          });
+          showToast("Welcome, " + found.name + "!", "success");
+          renderStudentPortal();
+        });
+
+        // Student Semester Tabs
+        document.querySelectorAll("#stu-sem-tabs .sub-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            studentSelectedSem = this.getAttribute("data-sem");
+            document.querySelectorAll("#stu-sem-tabs .sub-tab-btn").forEach((b) => b.classList.remove("active"));
+            this.classList.add("active");
+            const stu = students.find((s) => s.rollNo === loggedInStudentRoll);
+            if (stu) renderStudentDashboard(stu);
+          });
+        });
+
+        // Student Logout & Export
+        document.getElementById("btn-stu-logout").addEventListener("click", function () {
+          loggedInStudentRoll = null;
+          renderStudentPortal();
+          showToast("Logged out of Student Portal.", "info");
+        });
+
+        document.getElementById("btn-stu-export").addEventListener("click", function () {
+          const stu = students.find((s) => s.rollNo === loggedInStudentRoll);
+          if (!stu) return;
+          const lines = ["roll_no,name,year,branch,semester,subject_code,subject_name,attended,total,percentage,status"];
+          const branchSems = CURRICULUM[stu.branch] || {};
+          Object.keys(branchSems).forEach((semKey) => {
+            branchSems[semKey].forEach((subj) => {
+              const stats = getSubjectStats(stu.rollNo, subj.code);
+              const elig = getEligibilityInfo(stats.attended, stats.total, stats.pct);
+              lines.push(
+                [
+                  stu.rollNo,
+                  '"' + stu.name.replace(/"/g, '""') + '"',
+                  stu.year,
+                  stu.branch,
+                  semKey,
+                  subj.code,
+                  '"' + subj.name.replace(/"/g, '""') + '"',
+                  stats.attended,
+                  stats.total,
+                  stats.pct.toFixed(1) + "%",
+                  elig.label
+                ].join(",")
+              );
+            });
+          });
+          downloadCSV(stu.rollNo + "_attendance_report.csv", lines.join("\n"));
+          showToast("Downloaded your attendance report.", "success");
+        });
+
+        // Teacher Portal Login
+        document.getElementById("teacher-login-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const fid = document.getElementById("teacher-id-input").value.trim().toUpperCase();
+          const fpass = document.getElementById("teacher-pass-input").value.trim();
+
+          if (!fid || !fpass) {
+            showToast("Please enter Faculty ID and Password.", "error");
+            return;
+          }
+          if ((fid === "FAC001" || fid === "FAC002") && fpass !== "teacher123") {
+            showToast("Invalid password for " + fid + ". Use teacher123.", "error");
+            return;
+          }
+
+          loggedInFacultyId = fid;
+          showToast("Logged into Teacher Portal as " + fid + ".", "success");
+          renderTeacherPortal();
+        });
+
+        document.getElementById("btn-quick-fac1").addEventListener("click", function () {
+          document.getElementById("teacher-id-input").value = "FAC001";
+          document.getElementById("teacher-pass-input").value = "teacher123";
+          loggedInFacultyId = "FAC001";
+          showToast("Logged into Teacher Portal as FAC001.", "success");
+          renderTeacherPortal();
+        });
+
+        document.getElementById("btn-quick-fac2").addEventListener("click", function () {
+          document.getElementById("teacher-id-input").value = "FAC002";
+          document.getElementById("teacher-pass-input").value = "teacher123";
+          loggedInFacultyId = "FAC002";
+          showToast("Logged into Teacher Portal as FAC002.", "success");
+          renderTeacherPortal();
+        });
+
+        document.getElementById("btn-teacher-logout").addEventListener("click", function () {
+          loggedInFacultyId = null;
+          renderTeacherPortal();
+          showToast("Logged out of Teacher Portal.", "info");
+        });
+
+        // Teacher Sub-tabs
+        document.querySelectorAll("#teacher-subtabs .sub-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            switchTeacherSubtab(this.getAttribute("data-subview"));
+          });
+        });
+
+        // Sub-tab A: Enroll Individual Student
+        document.getElementById("enroll-single-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const rollNo = document.getElementById("enr-roll").value.trim().toUpperCase();
+          const name = document.getElementById("enr-name").value.trim();
+          const year = Number(document.getElementById("enr-year").value);
+          const branch = document.getElementById("enr-branch").value;
+          const password = document.getElementById("enr-pass").value.trim() || "student123";
+
+          if (!rollNo || !name) {
+            showToast("Roll Number and Student Name are required.", "error");
+            return;
+          }
+
+          if (students.some((s) => s.rollNo.toUpperCase() === rollNo)) {
+            showToast("Roll Number " + rollNo + " is already enrolled.", "error");
+            return;
+          }
+
+          students.push({ rollNo, name, year, branch, password });
+          saveState();
+
+          document.getElementById("enr-roll").value = "";
+          document.getElementById("enr-name").value = "";
+          renderMasterSheet();
+          renderManageTables();
+          showToast("Enrolled " + name + " (" + rollNo + ") in Year " + year + " " + branch + ".", "success");
+        });
+
+        // Sub-tab A: Sample Student CSV & Upload
+        document.getElementById("btn-download-sample-stu-csv").addEventListener("click", function () {
+          const sample = "roll_no,name,year,branch,password\nMT26CSE001,Student One,1,CSE,student123\nMT26ECE001,Student Two,1,ECE,student123";
+          downloadCSV("sample_mtech_students.csv", sample);
+        });
+
+        document.getElementById("btn-upload-stu-csv").addEventListener("click", function () {
+          const fileInput = document.getElementById("bulk-stu-csv-file");
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) {
+            showToast("Please select a CSV file first.", "error");
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const text = String(ev.target.result || "");
+            const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+            let added = 0;
+
+            lines.forEach((line, idx) => {
+              const parts = line.split(",").map((p) => p.trim().replace(/^"|"$/g, ""));
+              if (idx === 0 && parts[0].toLowerCase().includes("roll")) return;
+              if (parts.length < 4) return;
+
+              const rollNo = parts[0].toUpperCase();
+              const name = parts[1];
+              const year = Number(parts[2]) === 2 ? 2 : 1;
+              const branch = normalizeBranch(parts[3]);
+              const password = parts[4] || "student123";
+
+              if (!rollNo || !name || !branch) return;
+              if (students.some((s) => s.rollNo === rollNo)) return;
+
+              students.push({ rollNo, name, year, branch, password });
+              added += 1;
+            });
+
+            saveState();
+            fileInput.value = "";
+            renderMasterSheet();
+            renderManageTables();
+            showToast("Enrolled " + added + " student(s) from CSV.", added > 0 ? "success" : "info");
+          };
+          reader.readAsText(file);
+        });
+
+        // Sub-tab B: Daily Attendance Selectors & Save
+        document.getElementById("daily-year").addEventListener("change", renderDailyRoster);
+        document.getElementById("daily-branch").addEventListener("change", function () {
+          populateDailySubjects();
+          renderDailyRoster();
+        });
+        document.getElementById("daily-sem").addEventListener("change", function () {
+          populateDailySubjects();
+          renderDailyRoster();
+        });
+        document.getElementById("daily-subject").addEventListener("change", renderDailyRoster);
+
+        document.getElementById("btn-mark-all-present").addEventListener("click", function () {
+          const year = Number(document.getElementById("daily-year").value);
+          const branch = document.getElementById("daily-branch").value;
+          students.forEach((s) => {
+            if (Number(s.year) === year && s.branch === branch) {
+              dailyDraftStatus[s.rollNo] = "PRESENT";
+            }
+          });
+          renderDailyRoster();
+        });
+
+        document.getElementById("btn-mark-all-absent").addEventListener("click", function () {
+          const year = Number(document.getElementById("daily-year").value);
+          const branch = document.getElementById("daily-branch").value;
+          students.forEach((s) => {
+            if (Number(s.year) === year && s.branch === branch) {
+              dailyDraftStatus[s.rollNo] = "ABSENT";
+            }
+          });
+          renderDailyRoster();
+        });
+
+        document.getElementById("btn-save-daily-attendance").addEventListener("click", function () {
+          const year = Number(document.getElementById("daily-year").value);
+          const branch = document.getElementById("daily-branch").value;
+          const sem = document.getElementById("daily-sem").value;
+          const subjectCode = document.getElementById("daily-subject").value;
+          const date = document.getElementById("daily-date").value || new Date().toISOString().slice(0, 10);
+
+          const matching = students.filter((s) => Number(s.year) === year && s.branch === branch);
+          if (matching.length === 0) {
+            showToast("No students enrolled in Year " + year + " " + branch + ".", "error");
+            return;
+          }
+
+          matching.forEach((stu) => {
+            const status = dailyDraftStatus[stu.rollNo] || "PRESENT";
+            // Replace existing entry if same student + subject + date already recorded
+            attendanceStore.logs = attendanceStore.logs.filter(
+              (l) => !(l.rollNo === stu.rollNo && l.subjectCode === subjectCode && l.date === date)
+            );
+            attendanceStore.logs.push({
+              id: "LOG_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+              date,
+              rollNo: stu.rollNo,
+              branch,
+              sem,
+              subjectCode,
+              status
+            });
+          });
+
+          saveState();
+          renderDailyRoster();
+          renderMasterSheet();
+          showToast("Published attendance for " + matching.length + " student(s) on " + date + ".", "success");
+        });
+
+        // Sub-tab C: Direct Update & CSV Attendance Import
+        document.getElementById("dir-student").addEventListener("change", populateDirectSubjects);
+        document.getElementById("dir-sem").addEventListener("change", populateDirectSubjects);
+
+        document.getElementById("direct-update-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const rollNo = document.getElementById("dir-student").value;
+          const subjectCode = document.getElementById("dir-subject").value;
+          const attended = Math.max(0, Number(document.getElementById("dir-attended").value) || 0);
+          const total = Math.max(0, Number(document.getElementById("dir-total").value) || 0);
+
+          if (!rollNo || !subjectCode) {
+            showToast("Please enroll and select a student first.", "error");
+            return;
+          }
+          if (attended > total) {
+            showToast("Attended classes cannot exceed Total classes.", "error");
+            return;
+          }
+
+          // Clear date-wise logs for this subject so exact override count matches 100%
+          attendanceStore.logs = attendanceStore.logs.filter(
+            (l) => !(l.rollNo === rollNo && l.subjectCode === subjectCode)
+          );
+          attendanceStore.overrides[rollNo + "__" + subjectCode] = { attended, total };
+          saveState();
+          renderMasterSheet();
+          showToast("Updated " + rollNo + " (" + subjectCode + ") to " + attended + "/" + total + ".", "success");
+        });
+
+        document.getElementById("btn-download-sample-att-csv").addEventListener("click", function () {
+          const sample = "roll_no,semester,subject_code,attended,total\nMT26CSE001,1,CS501,18,20\nMT26CSE001,1,CS502,15,20";
+          downloadCSV("sample_attendance_upload.csv", sample);
+        });
+
+        document.getElementById("btn-upload-att-csv").addEventListener("click", function () {
+          const fileInput = document.getElementById("att-csv-file");
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) {
+            showToast("Please select an attendance CSV file first.", "error");
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const text = String(ev.target.result || "");
+            const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+            let updated = 0;
+
+            lines.forEach((line, idx) => {
+              const parts = line.split(",").map((p) => p.trim().replace(/^"|"$/g, ""));
+              if (idx === 0 && parts[0].toLowerCase().includes("roll")) return;
+              if (parts.length < 5) return;
+
+              const rollNo = parts[0].toUpperCase();
+              const subjectCode = parts[2].toUpperCase();
+              const attended = Math.max(0, Number(parts[3]) || 0);
+              const total = Math.max(0, Number(parts[4]) || 0);
+
+              if (!students.some((s) => s.rollNo === rollNo)) return;
+              if (attended > total) return;
+
+              attendanceStore.logs = attendanceStore.logs.filter(
+                (l) => !(l.rollNo === rollNo && l.subjectCode === subjectCode)
+              );
+              attendanceStore.overrides[rollNo + "__" + subjectCode] = { attended, total };
+              updated += 1;
+            });
+
+            saveState();
+            fileInput.value = "";
+            renderMasterSheet();
+            showToast("Imported " + updated + " attendance record(s) from CSV.", updated > 0 ? "success" : "info");
+          };
+          reader.readAsText(file);
+        });
+
+        // Sub-tab D: Wipe All Data
+        document.getElementById("btn-reset-all-data").addEventListener("click", function () {
+          students = [];
+          attendanceStore = { overrides: {}, logs: [] };
+          loggedInStudentRoll = null;
+          dailyDraftStatus = {};
+          try {
+            localStorage.removeItem(STUDENTS_KEY);
+            localStorage.removeItem(ATTENDANCE_KEY);
+          } catch (e) {}
+          renderManageTables();
+          renderMasterSheet();
+          showToast("All student and attendance data wiped clean.", "info");
+        });
+
+        // Initial Render
+        renderMasterSheet();
+        renderCurriculumDirectory();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+           <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="mtech feedbackform.html" target="_top">mtech feedbackform</a></div>
+</body>
+</html>

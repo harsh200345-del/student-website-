@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Result & Academic Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            .print-shadow { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+        }
+        .uni-border { border: 1px solid #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-950 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Switcher (No-Print) -->
+    <header class="bg-slate-900 text-white shadow-md no-print py-3 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center">
+            <div class="flex items-center space-x-2 mb-2 sm:mb-0">
+                <span class="text-xl">🏛️</span>
+                <span class="font-bold text-sm tracking-wide">RKGIT RESULT PORTAL  System</span>
+            </div>
+            <div class="flex space-x-2 bg-slate-800 p-1 rounded-lg border border-slate-700">
+                <button onclick="switchPortalMode('student')" id="btnStudentMode" class="px-4 py-1.5 rounded-md text-xs font-bold transition bg-white text-slate-950 shadow">
+                    🎓 Student One-View Result
+                </button>
+                <button onclick="switchPortalMode('teacher')" id="btnTeacherMode" class="px-4 py-1.5 rounded-md text-xs font-bold transition text-slate-300 hover:text-white">
+                    👨‍🏫 Faculty Marks & Management
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- ================= STUDENT ONE-VIEW RESULT PORTAL ================= -->
+        <div id="studentPortalView" class="space-y-6">
+            <!-- Search Bar Box -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-300 p-5 no-print max-w-xl mx-auto text-center">
+                <h2 class="text-lg font-bold text-slate-900 mb-1">Enter Roll Number to View Result</h2>
+                <p class="text-xs text-slate-500 mb-4">Access complete semester-wise academic records instantly.</p>
+                <div class="flex space-x-2">
+                    <input type="text" id="searchRollNo" placeholder="Enter Roll No (e.g., )" class="flex-grow bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-slate-800 focus:outline-none font-semibold">
+                    <button onclick="searchStudentResult()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-2 rounded-lg transition text-sm shadow">
+                        Search
+                    </button>
+                </div>
+                <p id="searchError" class="text-red-600 text-xs mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Official Report Card Document -->
+            <div id="reportCardWrapper" class="hidden">
+                <div class="bg-white rounded-xl shadow-lg uni-border p-6 sm:p-8 max-w-5xl mx-auto relative print-shadow">
+
+                    <!-- Official University & RKGIT Header -->
+                    <div class="flex flex-col md:flex-row justify-between items-center border-b-2 border-slate-900 pb-4 mb-4 text-center md:text-left">
+                        <div class="flex-grow md:px-2">
+                            <h1 class="text-sm sm:text-base font-bold text-slate-950">RKGIT</h1>
+                            <h2 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-tight">RKGIT, Uttar Pradesh, GHAZIABAD/h2>
+                            <p class="text-[10px] text-slate-500 mt-0.5">(Affiliated AKTU )</p>
+                        </div>
+                        <div class="mt-3 md:mt-0 text-center md:text-right">
+                            <span class="bg-slate-900 text-white text-xs font-black px-3 py-1.5 rounded tracking-wider shadow">RKGIT</span>
+                            <p class="text-[10px] font-bold text-slate-700 mt-1">Raj Kumar Goel Institute of Technology, Ghaziabad</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center font-bold text-xs text-blue-700 underline mb-4 cursor-pointer">One-View Portal</div>
+                    <div class="text-center font-black text-slate-900 text-sm tracking-wide mb-4 bg-slate-100 py-1 border border-slate-300 uppercase">Student Result</div>
+
+                    <!-- Metadata Grid Box -->
+                    <div class="border border-slate-400 bg-slate-50/50 mb-6 text-xs divide-y divide-slate-300">
+                        <div class="grid grid-cols-1 md:grid-cols-2 p-2 gap-y-1">
+                            <div class="flex"><span class="w-40 font-semibold text-slate-600">Institute Code & Name</span><span class="font-bold text-slate-900">: <span id="metaInst">(353) RAJ KUMAR GOEL INSTITUTE OF TECHNOLOGY, GHAZIABAD</span></span></div>
+                            <div class="flex"><span class="w-40 font-semibold text-slate-600">Branch Code & Name</span><span class="font-bold text-slate-900">: <span id="metaBranch">-</span></span></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 p-2 gap-y-1">
+                            <div class="flex"><span class="w-40 font-semibold text-slate-600">Course Code & Name</span><span class="font-bold text-slate-900">: <span id="metaCourse">-</span></span></div>
+                            <div class="flex"><span class="w-40 font-semibold text-slate-600">Enrollment No</span><span class="font-bold text-slate-900">: <span id="metaEnroll">-</span></span></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 p-2 gap-y-1">
+                            <div class="flex"><span class="w-40 font-semibold text-slate-600">RollNo</span><span class="font-bold text-slate-900">: <span id="metaRoll">-</span></span></div>
+                            <div class="flex"><span class="w-40 font-semibold text-slate-600">Hindi Name</span><span class="font-bold text-slate-900">: <span id="metaHindiName">-</span></span></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 p-2 gap-y-1">
+                            <div class="flex"><span class="w-40 font-semibold text-slate-600">Name</span><span class="font-bold text-slate-900">: <span id="metaName">-</span></span></div>
+                            <div class="flex"><span class="w-40 font-semibold text-slate-600">Gender</span><span class="font-bold text-slate-900">: <span id="metaGender">-</span></span></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 p-2 gap-y-1">
+                            <div class="flex"><span class="w-40 font-semibold text-slate-600">Father's Name</span><span class="font-bold text-slate-900">: <span id="metaFather">-</span></span></div>
+                            <div class="flex"><span class="w-40 font-semibold text-slate-600">Status</span><span class="font-bold text-emerald-700">: Regular</span></div>
+                        </div>
+                    </div>
+
+                    <div class="text-xs font-bold text-slate-800 mb-4">One View Result</div>
+
+                    <!-- Dynamic Semesters Container -->
+                    <div id="semestersResultContainer" class="space-y-6">
+                        <!-- Injected Semester Blocks -->
+                    </div>
+
+                    <!-- MOOCs Certifications Section -->
+                    <div class="border border-slate-300 bg-slate-50/40 rounded-lg p-3 mt-6 mb-6">
+                        <h4 class="text-xs font-bold text-slate-900 uppercase mb-1">MOOCs Certifications</h4>
+                        <p class="text-xs text-slate-600">No active audit or pending MOOC deficiencies recorded for current academic terms.</p>
+                    </div>
+
+                    <!-- Footer Note -->
+                    <div class="border-t border-slate-300 pt-4 text-center text-[10px] text-slate-600 font-semibold space-y-1">
+                        <p>Note: University doesn't own responsibility for errors or omissions, if any, in this statement.</p>
+                        <p class="text-slate-500">Designed & Developed by University Examination Cell</p>
+                    </div>
+
+                    <!-- Print Button -->
+                    <div class="mt-6 text-center no-print">
+                        <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs px-6 py-2.5 rounded shadow">
+                            🖨️ Print / Save as PDF
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TEACHER / FACULTY MANAGEMENT PORTAL ================= -->
+        <div id="teacherPortalView" class="hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-300 p-6">
+                <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center">
+                    <span class="bg-slate-200 text-slate-900 p-1.5 rounded mr-2 text-sm">👨‍🏫</span> Faculty Portal: Register Students & Enter Marks
+                </h2>
+                
+                <!-- Selectors -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 pb-6 border-b border-slate-300 text-xs font-medium">
+                    <div>
+                        <label class="block font-bold uppercase text-slate-600 mb-1">Select Degree Program</label>
+                        <select id="tDegreeSelect" onchange="teacherUpdateYears()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-slate-800 focus:outline-none">
+                            <option value="btech">B.Tech (Bachelor of Technology)</option>
+                            <option value="mtech">M.Tech (Master of Technology)</option>
+                            <option value="mba">MBA (Master of Business Admin)</option>
+                            <option value="bba">BBA (Bachelor of Business Admin)</option>
+                            <option value="bca">BCA (Bachelor of Computer Applications)</option>
+                            <option value="bpharm">B.Pharm (Bachelor of Pharmacy)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold uppercase text-slate-600 mb-1">Academic Year</label>
+                        <select id="tYearSelect" onchange="teacherUpdateSemesters()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-slate-800 focus:outline-none"></select>
+                    </div>
+                    <div>
+                        <label class="block font-bold uppercase text-slate-600 mb-1">Semester</label>
+                        <select id="tSemesterSelect" onchange="loadTeacherTable()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-slate-800 focus:outline-none"></select>
+                    </div>
+                </div>
+
+                <!-- Add Student Form -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-300 mb-6 text-xs">
+                    <h3 class="font-bold text-slate-900 mb-3 uppercase">➕ Register New Student for Selected Semester</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <input type="text" id="newRollNo" placeholder="Roll No (e.g., 2501530100045)" class="bg-white border border-slate-300 rounded px-3 py-2">
+                        <input type="text" id="newStudentName" placeholder="Full Name" class="bg-white border border-slate-300 rounded px-3 py-2">
+                        <input type="text" id="newFatherName" placeholder="Father's Name" class="bg-white border border-slate-300 rounded px-3 py-2">
+                        <button onclick="addNewStudentRecord()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 px-4 rounded transition">
+                            Add Student & Load Subjects
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Marks Entry Table -->
+                <div id="teacherTableContainer" class="overflow-x-auto text-xs">
+                    <!-- Dynamically injected table -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-300 py-4 text-center text-xs text-slate-500 no-print">
+        <p>&copy; 2026 State Technical University & RKGIT - Examination Portal System.</p>
+    </footer>
+
+    <!-- Script Application Logic -->
+    <script>
+        const degreeDataConfig = {
+            btech: { 
+                codeName: "(014) B.TECH", 
+                branch: "(031) COMPUTER SCIENCE AND ENGINEERING",
+                years: 4, 
+                semsPerYear: 2 
+            },
+            mtech: { 
+                codeName: "(022) M.TECH", 
+                branch: "(010) COMPUTER SCIENCE",
+                years: 2, 
+                semsPerYear: 2 
+            },
+            mba: { 
+                codeName: "(035) MBA", 
+                branch: "(001) MASTER OF BUSINESS ADMINISTRATION",
+                years: 2, 
+                semsPerYear: 2 
+            },
+            bba: { 
+                codeName: "(045) BBA", 
+                branch: "(001) BACHELOR OF BUSINESS ADMINISTRATION",
+                years: 3, 
+                semsPerYear: 2 
+            },
+            bca: { 
+                codeName: "(050) BCA", 
+                branch: "(001) BACHELOR OF COMPUTER APPLICATIONS",
+                years: 3, 
+                semsPerYear: 2 
+            },
+            bpharm: { 
+                codeName: "(060) B.PHARM", 
+                branch: "(001) BACHELOR OF PHARMACY",
+                years: 4, 
+                semsPerYear: 2 
+            }
+        };
+
+        function getSubjectListForSem(degree, sem) {
+            const predefined = {
+                btech: {
+                    "1": [
+                        { code: "BAS101", name: "Engineering Physics", type: "Theory", credits: 4 },
+                        { code: "BAS103", name: "Engineering Mathematics-I", type: "Theory", credits: 4 },
+                        { code: "BEC101", name: "Fundamentals of Electronics Engineering", type: "Theory", credits: 3 },
+                        { code: "BME101", name: "Fundamentals of Mechanical Engineering", type: "Theory", credits: 3 },
+                        { code: "BAS151", name: "Engineering Physics Lab", type: "Practical", credits: 2 },
+                        { code: "BEC151", name: "Basic Electronics Engineering Lab", type: "Practical", credits: 2 }
+                    ],
+                    "2": [
+                        { code: "BAS202", name: "Engineering Chemistry", type: "Theory", credits: 4 },
+                        { code: "BAS203", name: "Engineering Mathematics-II", type: "Theory", credits: 4 },
+                        { code: "BEE201", name: "Fundamentals of Electrical Engineering", type: "Theory", credits: 3 },
+                        { code: "BCS201", name: "Programming for Problem Solving", type: "Theory", credits: 4 },
+                        { code: "BAS292", name: "Engineering Chemistry Lab", type: "Practical", credits: 2 },
+                        { code: "BEE251", name: "Basic Electrical Engineering Lab", type: "Practical", credits: 2 }
+                    ],
+                    "3": [
+                        { code: "KCS301", name: "Data Structures & Algorithms", type: "Theory", credits: 4 },
+                        { code: "KCS302", name: "Computer Organization & Architecture", type: "Theory", credits: 4 },
+                        { code: "KAS301", name: "Discrete Structures & Logic", type: "Theory", credits: 4 },
+                        { code: "KOE031", name: "Engineering Economics", type: "Theory", credits: 3 },
+                        { code: "KCS351", name: "Data Structures Lab", type: "Practical", credits: 2 }
+                    ]
+                }
+            };
+
+            if(predefined[degree] && predefined[degree][sem]) {
+                return predefined[degree][sem];
+            }
+
+            const prefix = degree.toUpperCase();
+            return [
+                { code: `${prefix}${sem}01`, name: `Advanced Professional Core - I`, type: "Theory", credits: 4 },
+                { code: `${prefix}${sem}02`, name: `Core Subject and Systems - II`, type: "Theory", credits: 4 },
+                { code: `${prefix}${sem}03`, name: `Departmental Elective Course`, type: "Theory", credits: 3 },
+                { code: `${prefix}${sem}04`, name: `Applied Interdisciplinary Studies`, type: "Theory", credits: 3 },
+                { code: `${prefix}${sem}51`, name: `Laboratory Practical Session`, type: "Practical", credits: 2 }
+            ];
+        }
+
+        // Local Storage Database with RKGIT Ghaziabad and pre-loaded student record
+        let uniDB = JSON.parse(localStorage.getItem('uni_portal_db')) || {
+            students: [
+                {
+                    rollNo: "2501530100045",
+                    enrollNo: "R250153010045",
+                    name: "HARSH MANI PANDEY",
+                    hindiName: "हर्ष मणि पांडेय",
+                    fatherName: "RAKESH PANDEY",
+                    gender: "M",
+                    degree: "btech",
+                    year: "2",
+                    semester: "3",
+                    marks: {
+                        "BAS101": { internal: 26, external: 52 },
+                        "BAS103": { internal: 24, external: 48 },
+                        "BEC101": { internal: 25, external: 55 },
+                        "BME101": { internal: 27, external: 50 },
+                        "BAS151": { internal: 28, external: 42 },
+                        "BEC151": { internal: 26, external: 45 },
+                        "BAS202": { internal: 23, external: 46 },
+                        "BAS203": { internal: 25, external: 50 },
+                        "BEE201": { internal: 22, external: 44 },
+                        "BCS201": { internal: 28, external: 60 },
+                        "BAS292": { internal: 27, external: 45 },
+                        "BEE251": { internal: 26, external: 44 },
+                        "KCS301": { internal: 25, external: 58 },
+                        "KCS302": { internal: 24, external: 52 },
+                        "KAS301": { internal: 26, external: 56 },
+                        "KOE031": { internal: 27, external: 50 },
+                        "KCS351": { internal: 28, external: 44 }
+                    }
+                }
+            ]
+        };
+
+        function saveUniDB() {
+            localStorage.setItem('uni_portal_db', JSON.stringify(uniDB));
+        }
+
+        async function syncReportCardsFromServer() {
+            try {
+                const res = await fetch('/api/report-cards');
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    uniDB.students = [];
+                    saveUniDB();
+                    return;
+                }
+                uniDB.students = Array.isArray(data.students) ? data.students : (data.student ? [data.student] : []);
+                saveUniDB();
+                if (uniDB.students.length > 0 && !document.getElementById("searchRollNo").value.trim()) {
+                    document.getElementById("searchRollNo").value = uniDB.students[0].rollNo;
+                }
+                searchStudentResult();
+            } catch (e) {}
+        }
+
+        async function saveStudentRecordToServer(studentObj) {
+            try {
+                const res = await fetch('/api/report-cards', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(studentObj)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    alert(data.message || "Access Denied: Only teachers or admins can update results.");
+                    return false;
+                }
+                return true;
+            } catch (e) {
+                alert("Unable to reach server.");
+                return false;
+            }
+        }
+
+        function switchPortalMode(mode) {
+            const studentView = document.getElementById("studentPortalView");
+            const teacherView = document.getElementById("teacherPortalView");
+            const btnStud = document.getElementById("btnStudentMode");
+            const btnTeach = document.getElementById("btnTeacherMode");
+
+            if(mode === 'student') {
+                studentView.classList.remove("hidden");
+                teacherView.classList.add("hidden");
+                btnStud.className = "px-4 py-1.5 rounded-md text-xs font-bold transition bg-white text-slate-950 shadow";
+                btnTeach.className = "px-4 py-1.5 rounded-md text-xs font-bold transition text-slate-300 hover:text-white";
+            } else {
+                const u = window.__PORTAL_USER__ || {};
+                if (u.role !== 'teacher' && u.role !== 'admin') {
+                    alert("Access Denied: Please log in via the Teacher Portal to manage marks.");
+                    return;
+                }
+                studentView.classList.add("hidden");
+                teacherView.classList.remove("hidden");
+                btnTeach.className = "px-4 py-1.5 rounded-md text-xs font-bold transition bg-white text-slate-950 shadow";
+                btnStud.className = "px-4 py-1.5 rounded-md text-xs font-bold transition text-slate-300 hover:text-white";
+                teacherUpdateYears();
+            }
+        }
+
+        async function searchStudentResult() {
+            const rollNo = document.getElementById("searchRollNo").value.trim();
+            const errEl = document.getElementById("searchError");
+            const wrapper = document.getElementById("reportCardWrapper");
+
+            if(!rollNo) {
+                errEl.textContent = "Please enter a valid Roll Number.";
+                errEl.classList.remove("hidden");
+                wrapper.classList.add("hidden");
+                return;
+            }
+
+            let student = null;
+            try {
+                const res = await fetch('/api/report-cards?rollNo=' + encodeURIComponent(rollNo));
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    errEl.textContent = data.message || "Authentication required or access denied.";
+                    errEl.classList.remove("hidden");
+                    wrapper.classList.add("hidden");
+                    return;
+                }
+                student = data.student;
+            } catch (e) {
+                student = uniDB.students.find(s => s.rollNo === rollNo);
+            }
+            if(!student) {
+                errEl.textContent = "No record found for Roll Number: " + rollNo + ". Check with faculty or add record in Faculty Portal.";
+                errEl.classList.remove("hidden");
+                wrapper.classList.add("hidden");
+                return;
+            }
+
+            errEl.classList.add("hidden");
+            wrapper.classList.remove("hidden");
+
+            // Fill Metadata
+            document.getElementById("metaInst").textContent = "(353) RAJ KUMAR GOEL INSTITUTE OF TECHNOLOGY, GHAZIABAD";
+            document.getElementById("metaBranch").textContent = degreeDataConfig[student.degree].branch;
+            document.getElementById("metaCourse").textContent = degreeDataConfig[student.degree].codeName;
+            document.getElementById("metaEnroll").textContent = student.enrollNo || ("R" + student.rollNo);
+            document.getElementById("metaRoll").textContent = student.rollNo;
+            document.getElementById("metaHindiName").textContent = student.hindiName || "-";
+            document.getElementById("metaName").textContent = student.name;
+            document.getElementById("metaGender").textContent = student.gender || "M";
+            document.getElementById("metaFather").textContent = student.fatherName;
+
+            // Build Semesters Blocks
+            const container = document.getElementById("semestersResultContainer");
+            container.innerHTML = "";
+
+            const maxSem = parseInt(student.semester) || 1;
+            
+            for(let s=1; s<=maxSem; s++) {
+                const subjects = getSubjectListForSem(student.degree, s.toString());
+                
+                let semTotalMarks = 0;
+                let maxSemMarks = subjects.length * 100;
+
+                let tableRowsHTML = "";
+                subjects.forEach(sub => {
+                    const m = student.marks?.[sub.code] || { internal: 24, external: 52 };
+                    const total = parseInt(m.internal) + parseInt(m.external);
+                    semTotalMarks += total;
+                    const gradeObj = calculateGrade(total);
+
+                    tableRowsHTML += `
+                        <tr class="hover:bg-slate-50 border-b border-slate-200">
+                            <td class="p-2 font-bold text-slate-950">${sub.code}</td>
+                            <td class="p-2 font-medium text-slate-800">${sub.name}</td>
+                            <td class="p-2 text-center text-slate-600">${sub.type}</td>
+                            <td class="p-2 text-center text-slate-700">${m.internal}</td>
+                            <td class="p-2 text-center text-slate-700">${m.external}</td>
+                            <td class="p-2 text-center font-bold text-slate-900">-</td>
+                            <td class="p-2 text-center font-bold text-slate-900">${gradeObj.grade}</td>
+                        </tr>
+                    `;
+                });
+
+                let sgpaVal = (7.0 + (semTotalMarks / (maxSemMarks || 1)) * 2.5).toFixed(2);
+                if(sgpaVal > 10.0) sgpaVal = "9.50";
+
+                const semBlock = document.createElement("div");
+                semBlock.className = "border border-slate-300 rounded-lg overflow-hidden mb-6 shadow-sm";
+                semBlock.innerHTML = `
+                    <div class="bg-slate-100 px-4 py-2 border-b border-slate-300 flex flex-wrap justify-between items-center text-xs font-bold text-slate-900">
+                        <span>Session : 2025-26 (REGULAR)</span>
+                        <span>Semester : ${s}</span>
+                        <span>Result : PASS</span>
+                        <span>Marks : ${semTotalMarks}/${maxSemMarks}</span>
+                        <span>SGPA : ${sgpaVal}</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-700 uppercase font-bold border-b border-slate-300">
+                                    <th class="p-2">Code</th>
+                                    <th class="p-2">Name</th>
+                                    <th class="p-2 text-center">Type</th>
+                                    <th class="p-2 text-center">Internal</th>
+                                    <th class="p-2 text-center">External</th>
+                                    <th class="p-2 text-center">Back Paper</th>
+                                    <th class="p-2 text-center">Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${tableRowsHTML}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+                container.appendChild(semBlock);
+            }
+        }
+
+        function calculateGrade(total) {
+            if(total >= 85) return { grade: "O" };
+            if(total >= 75) return { grade: "A+" };
+            if(total >= 65) return { grade: "A" };
+            if(total >= 55) return { grade: "B+" };
+            if(total >= 45) return { grade: "B" };
+            if(total >= 40) return { grade: "C" };
+            return { grade: "F" };
+        }
+
+        function teacherUpdateYears() {
+            const deg = document.getElementById("tDegreeSelect").value;
+            const cfg = degreeDataConfig[deg];
+            const ySel = document.getElementById("tYearSelect");
+            ySel.innerHTML = "";
+            for(let y=1; y<=cfg.years; y++) {
+                let opt = document.createElement("option");
+                opt.value = y;
+                opt.textContent = `Year ${y}`;
+                ySel.appendChild(opt);
+            }
+            teacherUpdateSemesters();
+        }
+
+        function teacherUpdateSemesters() {
+            const deg = document.getElementById("tDegreeSelect").value;
+            const yr = parseInt(document.getElementById("tYearSelect").value) || 1;
+            const cfg = degreeDataConfig[deg];
+            const semSel = document.getElementById("tSemesterSelect");
+            semSel.innerHTML = "";
+
+            const start = (yr - 1) * cfg.semsPerYear + 1;
+            const end = yr * cfg.semsPerYear;
+            for(let s=start; s<=end; s++) {
+                let opt = document.createElement("option");
+                opt.value = s;
+                opt.textContent = `Semester ${s}`;
+                semSel.appendChild(opt);
+            }
+            loadTeacherTable();
+        }
+
+        function loadTeacherTable() {
+            const deg = document.getElementById("tDegreeSelect").value;
+            const yr = document.getElementById("tYearSelect").value;
+            const sem = document.getElementById("tSemesterSelect").value;
+
+            const studentsInSem = uniDB.students.filter(s => s.degree === deg && s.semester === sem);
+            const subjects = getSubjectListForSem(deg, sem);
+            const container = document.getElementById("teacherTableContainer");
+
+            let html = `
+                <table class="w-full text-left border-collapse border border-slate-300">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-300">
+                            <th class="p-2 border-r">Roll No</th>
+                            <th class="p-2 border-r">Student Name</th>
+                            ${subjects.map(sub => `<th class="p-2 text-center border-r" title="${sub.name}">${sub.code}<br><span class="text-[9px] font-normal text-slate-500">Int/Ext</span></th>`).join('')}
+                            <th class="p-2 text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            if(studentsInSem.length === 0) {
+                html += `
+                    <tr>
+                        <td colspan="${3 + subjects.length}" class="p-6 text-center text-slate-500">
+                            No students registered for this degree and semester yet. Use the form above to add a student.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                studentsInSem.forEach(st => {
+                    html += `
+                        <tr class="border-b border-slate-200">
+                            <td class="p-2 font-bold text-slate-950 border-r">${st.rollNo}</td>
+                            <td class="p-2 font-semibold text-slate-800 border-r">${st.name}</td>
+                    `;
+                    subjects.forEach(sub => {
+                        const m = st.marks?.[sub.code] || { internal: 24, external: 50 };
+                        html += `
+                            <td class="p-2 text-center border-r">
+                                <div class="flex justify-center space-x-1">
+                                    <input type="number" min="0" max="30" value="${m.internal}" id="int_${st.rollNo}_${sub.code}" class="w-10 text-center border rounded p-1 text-[11px]" title="Internal">
+                                    <span class="text-slate-400">/</span>
+                                    <input type="number" min="0" max="70" value="${m.external}" id="ext_${st.rollNo}_${sub.code}" class="w-10 text-center border rounded p-1 text-[11px]" title="External">
+                                </div>
+                            </td>
+                        `;
+                    });
+                    html += `
+                            <td class="p-2 text-center">
+                                <button onclick="saveStudentMarksRecord('${st.rollNo}', '${deg}', '${sem}')" class="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1 rounded font-bold shadow">Save</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+        }
+
+        async function addNewStudentRecord() {
+            const rollNo = document.getElementById("newRollNo").value.trim();
+            const name = document.getElementById("newStudentName").value.trim();
+            const fatherName = document.getElementById("newFatherName").value.trim();
+            const deg = document.getElementById("tDegreeSelect").value;
+            const yr = document.getElementById("tYearSelect").value;
+            const sem = document.getElementById("tSemesterSelect").value;
+
+            if(!rollNo || !name) {
+                alert("Please provide both Roll Number and Student Name.");
+                return;
+            }
+
+            if(uniDB.students.some(s => s.rollNo === rollNo)) {
+                alert("Student with this Roll Number already exists in the database.");
+                return;
+            }
+
+            const subjects = getSubjectListForSem(deg, sem);
+            let defaultMarks = {};
+            subjects.forEach(sub => {
+                defaultMarks[sub.code] = { internal: 25, external: 54 };
+            });
+
+            const newRecord = {
+                rollNo,
+                enrollNo: "R" + rollNo,
+                name: name.toUpperCase(),
+                hindiName: name,
+                fatherName: fatherName ? fatherName.toUpperCase() : "GUARDIAN",
+                gender: "M",
+                degree: deg,
+                year: yr,
+                semester: sem,
+                marks: defaultMarks
+            };
+            if (!(await saveStudentRecordToServer(newRecord))) return;
+            uniDB.students.push(newRecord);
+            saveUniDB();
+            document.getElementById("newRollNo").value = "";
+            document.getElementById("newStudentName").value = "";
+            document.getElementById("newFatherName").value = "";
+            loadTeacherTable();
+            alert("Student added successfully! You can now edit marks or search their One-View Result.");
+        }
+
+        async function saveStudentMarksRecord(rollNo, deg, sem) {
+            const student = uniDB.students.find(s => s.rollNo === rollNo);
+            if(!student) return;
+
+            const subjects = getSubjectListForSem(deg, sem);
+            subjects.forEach(sub => {
+                const intVal = document.getElementById(`int_${rollNo}_${sub.code}`).value;
+                const extVal = document.getElementById(`ext_${rollNo}_${sub.code}`).value;
+                student.marks[sub.code] = {
+                    internal: parseInt(intVal) || 0,
+                    external: parseInt(extVal) || 0
+                };
+            });
+
+            if (!(await saveStudentRecordToServer(student))) return;
+            saveUniDB();
+            alert(`Marks successfully updated for Roll No: ${rollNo}!`);
+        }
+
+        window.onload = function() {
+            syncReportCardsFromServer();
+        };
+    </script>
+
+</body>
+</html>

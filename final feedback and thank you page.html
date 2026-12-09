@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback Form - Resource Hub</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .feedback-container {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .feedback-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            background: linear-gradient(90deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 26px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #d1d5db;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: #818cf8;
+        }
+
+        .evaluation-section {
+            margin-top: 25px;
+            border-top: 1px solid #1f2937;
+            padding-top: 20px;
+        }
+
+        .evaluation-section h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #e5e7eb;
+        }
+
+        .radio-group-container {
+            margin-bottom: 15px;
+        }
+
+        .radio-group-container p {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #9ca3af;
+        }
+
+        .radio-options {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            color: #d1d5db;
+        }
+
+        /* Star Rating System Styling */
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 28px;
+            color: #4b5563;
+            cursor: pointer;
+            transition: color 0.2s;
+            margin-bottom: 0;
+        }
+
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #f59e0b;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: opacity 0.3s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Thank You Message Box */
+        .thank-you-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .thank-you-message h3 {
+            color: #34d399;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .thank-you-message p {
+            color: #9ca3af;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="feedback-container">
+        <!-- Feedback Form -->
+        <form id="feedbackForm" onsubmit="handleFormSubmit(event)">
+            <h2>Portal Feedback Form</h2>
+
+            <div class="form-group">
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="year">Year</label>
+                <select id="year" name="year" required>
+                    <option value="" disabled selected>Select your year</option>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course</label>
+                <select id="course" name="course" required>
+                    <option value="" disabled selected>Select your course</option>
+                    <option value="B.Tech">B.Tech</option>
+                    <option value="M.Tech">M.Tech</option>
+                    <option value="BCA">BCA</option>
+                    <option value="BBA">BBA</option>
+                    <option value="MBA">MBA</option>
+                    <option value="B.Com">B.Com</option>
+                    <option value="B.Pharma">B.Pharma</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="branch">Branch / Specialization</label>
+                <input type="text" id="branch" name="branch" placeholder="e.g. Computer Science & Engineering" required>
+            </div>
+
+            <!-- Content Evaluation Section -->
+            <div class="evaluation-section">
+                <h3>Content & Material Evaluation</h3>
+
+                <div class="radio-group-container">
+                    <p>1. Are the notes arranged in a proper and structured way?</p>
+                    <div class="radio-options">
+                        <label><input type="radio" name="notesArrangement" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="notesArrangement" value="No"> No</label>
+                        <label><input type="radio" name="notesArrangement" value="Partially"> Partially</label>
+                    </div>
+                </div>
+
+                <div class="radio-group-container">
+                    <p>2. Are the video lectures (Lec) properly organized and helpful?</p>
+                    <div class="radio-options">
+                        <label><input type="radio" name="lecArrangement" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="lecArrangement" value="No"> No</label>
+                        <label><input type="radio" name="lecArrangement" value="Partially"> Partially</label>
+                    </div>
+                </div>
+
+                <div class="radio-group-container">
+                    <p>3. How do you rate the quality of teacher-uploaded content?</p>
+                    <div class="radio-options">
+                        <label><input type="radio" name="teacherContent" value="Excellent" required> Excellent</label>
+                        <label><input type="radio" name="teacherContent" value="Good"> Good</label>
+                        <label><input type="radio" name="teacherContent" value="Needs Improvement"> Needs Improvement</label>
+                    </div>
+                </div>
+
+                <!-- Star Rating System -->
+                <div class="radio-group-container">
+                    <p>Overall Portal Rating</p>
+                    <div class="star-rating">
+                        <input type="radio" id="star5" name="rating" value="5" required/><label for="star5" title="5 stars">&#9733;</label>
+                        <input type="radio" id="star4" name="rating" value="4"/><label for="star4" title="4 stars">&#9733;</label>
+                        <input type="radio" id="star3" name="rating" value="3"/><label for="star3" title="3 stars">&#9733;</label>
+                        <input type="radio" id="star2" name="rating" value="2"/><label for="star2" title="2 stars">&#9733;</label>
+                        <input type="radio" id="star1" name="rating" value="1"/><label for="star1" title="1 star">&#9733;</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+
+        <!-- Thank You Message Section (Hidden by Default) -->
+        <div id="thankYouMessage" class="thank-you-message">
+            <h3>Thank You for Your Feedback!</h3>
+            <p>Your response has been successfully recorded. We appreciate your input to help improve our Student Resource Hub.</p>
+        </div>
+    </div>
+
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            // Hide form and display the thank you message
+            document.getElementById('feedbackForm').style.display = 'none';
+            document.getElementById('thankYouMessage').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

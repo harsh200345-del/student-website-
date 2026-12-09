@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Tech Student Feedback Form</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+        
+        <!-- Form Header -->
+        <div class="text-center mb-6 pb-4 border-b border-slate-100">
+            <h1 class="text-2xl font-bold text-slate-800">M.Tech Student Feedback Portal</h1>
+            <p class="text-sm text-slate-500 mt-1">Please share your valuable feedback and suggestions to help us improve.</p>
+        </div>
+
+        <!-- Feedback Form -->
+        <form id="feedbackForm" class="space-y-5">
+            
+            <!-- Column: Name -->
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">Full Name</label>
+                <input type="text" id="name" required placeholder="Enter your full name" 
+                    class="w-full rounded-lg border-slate-300 border p-3 text-sm focus:ring-2 focus:ring-indigo-600 outline-none transition">
+            </div>
+
+            <!-- Column: Year -->
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">M.Tech Year</label>
+                <select id="year" required 
+                    class="w-full rounded-lg border-slate-300 border p-3 text-sm focus:ring-2 focus:ring-indigo-600 outline-none bg-white transition">
+                    <option value="">Select your year...</option>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                </select>
+            </div>
+
+            <!-- Column: Branch -->
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">M.Tech Branch</label>
+                <select id="branch" required 
+                    class="w-full rounded-lg border-slate-300 border p-3 text-sm focus:ring-2 focus:ring-indigo-600 outline-none bg-white transition">
+                    <option value="">Select your branch...</option>
+                    <option value="Computer Science & Engineering (CSE)">Computer Science & Engineering (CSE)</option>
+                    <option value="Information Technology (IT)">Information Technology (IT)</option>
+                    <option value="Electronics & Communication Engineering (ECE)">Electronics & Communication Engineering (ECE)</option>
+                    <option value="Mechanical Engineering (ME)">Mechanical Engineering (ME)</option>
+                    <option value="Civil Engineering (CE)">Civil Engineering (CE)</option>
+                    <option value="Electrical Engineering (EE)">Electrical Engineering (EE)</option>
+                    <option value="Chemical Engineering">Chemical Engineering</option>
+                    <option value="Biotechnology">Biotechnology</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <!-- Column: Suggestion Box -->
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">Suggestion Box / Feedback</label>
+                <textarea id="suggestion" rows="4" required placeholder="Write your suggestions, comments, or feedback here..." 
+                    class="w-full rounded-lg border-slate-300 border p-3 text-sm focus:ring-2 focus:ring-indigo-600 outline-none transition"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" 
+                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 rounded-lg transition duration-200 text-sm shadow-sm">
+                Submit Feedback
+            </button>
+        </form>
+
+        <!-- Thank You Message Container (Hidden by Default) -->
+        <div id="thankYouMessage" class="hidden text-center py-12 space-y-3">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full text-2xl font-bold mb-2">
+                ✓
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800">Thank You!</h2>
+            <p class="text-slate-600 text-sm max-w-md mx-auto">
+                Thank you for taking the time to share your feedback. Your suggestions have been successfully recorded and will help us enhance your M.Tech academic experience.
+            </p>
+            <button onclick="resetForm()" class="mt-4 text-xs font-semibold text-indigo-600 hover:underline">
+                Submit Another Response
+            </button>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Handling -->
+    <script>
+        const feedbackForm = document.getElementById('feedbackForm');
+        const thankYouMessage = document.getElementById('thankYouMessage');
+
+        feedbackForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Collect form data (can be sent to an API/database backend)
+            const formData = {
+                name: document.getElementById('name').value,
+                year: document.getElementById('year').value,
+                branch: document.getElementById('branch').value,
+                suggestion: document.getElementById('suggestion').value,
+                date: new Date().toISOString()
+            };
+
+            console.log('Feedback Submitted:', formData);
+
+            // Hide form and show Thank You message
+            feedbackForm.classList.add('hidden');
+            thankYouMessage.classList.remove('hidden');
+        });
+
+        function resetForm() {
+            feedbackForm.reset();
+            thankYouMessage.classList.add('hidden');
+            feedbackForm.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

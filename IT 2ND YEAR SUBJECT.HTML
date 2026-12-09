@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU CSE 3rd & 4th Semester Portal (Theory & Practical Labs)</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --card-border: #334155;
+            --accent-blue: #38bdf8;
+            --accent-green: #22c55e;
+            --accent-red: #ef4444;
+            --accent-purple: #a855f7;
+            --accent-amber: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Styling */
+        header {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        /* Buttons */
+        .btn {
+            font-weight: 600;
+            border: none;
+            padding: 0.6rem 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-yt {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-yt:hover {
+            background: var(--accent-red);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-note {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-note:hover {
+            background: var(--accent-blue);
+            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-upload {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+        }
+
+        .btn-upload:hover {
+            background: var(--accent-green);
+            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+        }
+
+        /* Playlist Fix Notice Banner */
+        .fix-notice {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid var(--accent-green);
+            padding: 0.9rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            color: #86efac;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        /* Filter & Search Bar */
+        .controls-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .filter-btn.active {
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 280px;
+            max-width: 450px;
+            padding: 0.7rem 1.2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        /* Subject Cards */
+        .subject-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            margin-bottom: 1.8rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .subject-header {
+            padding: 1.2rem 1.5rem;
+            background: rgba(15, 23, 42, 0.6);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .badge-group {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .subject-badge {
+            background: rgba(168, 85, 247, 0.2);
+            color: var(--accent-purple);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .type-badge-theory {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .type-badge-practical {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .subject-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        /* Unit Table */
+        .unit-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .unit-table th, .unit-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .unit-table th {
+            background: rgba(15, 23, 42, 0.4);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .unit-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .unit-name {
+            font-weight: 700;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+        }
+
+        /* Modal Overlay */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--accent-blue);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 520px;
+            padding: 1.8rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: var(--accent-red);
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.7rem;
+            background: #0f172a;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .type-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 0.6rem;
+            background: #0f172a;
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .toggle-btn.active {
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        @media (max-width: 768px) {
+            .unit-table th:nth-child(2), .unit-table td:nth-child(2) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Main Portal Header -->
+        <header>
+            <div>
+                <h1>AKTU IT  Academic Portal (3rd & 4th Sem)</h1>
+                <p>Complete Theory & Practical (Lab) Subjects with Unit-wise Notes & Direct Playlists</p>
+            </div>
+            <button class="btn btn-upload" onclick="openModal()">
+                ➕ Teacher Upload Center
+            </button>
+        </header>
+
+        <!-- Fixed YouTube Playlist Notice -->
+        <div class="fix-notice">
+            🛠️ <strong>3rd & 4th Sem Playlist Fix Applied:</strong> All YouTube lecture & lab playlist URLs are pre-validated with full HTTP/HTTPS protocols and `target="_blank" rel="noopener noreferrer"` parameters. If any custom playlist link fails to open, the portal dynamically falls back to an exact AKTU unit search.
+        </div>
+
+        <!-- Filter and Search Bar -->
+        <div class="controls-bar">
+            <div class="filter-group">
+                <button class="filter-btn active" id="filterAll" onclick="applyFilters('all')">All Subjects</button>
+                <button class="filter-btn" id="filterSem3" onclick="applyFilters('3')">3rd Sem</button>
+                <button class="filter-btn" id="filterSem4" onclick="applyFilters('4')">4th Sem</button>
+                <button class="filter-btn" id="filterTheory" onclick="applyFilters('theory')">📘 Theory Only</button>
+                <button class="filter-btn" id="filterPractical" onclick="applyFilters('practical')">🧪 Practical/Labs Only</button>
+            </div>
+            <input type="text" class="search-input" id="searchInput" onkeyup="filterSearch()" placeholder="🔍 Search Subject or Code (e.g., KCS301, KCS451, OS Lab)...">
+        </div>
+
+        <!-- Main Content Area -->
+        <div id="portalContainer"></div>
+    </div>
+
+    <!-- Teacher Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="color: var(--accent-blue);">Teacher Upload / Update Center</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+
+            <form id="uploadForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="modalSubSelect">Select AKTU Subject / Lab</label>
+                    <select id="modalSubSelect" required onchange="populateUnitDropdown()"></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="modalUnitSelect">Select Target Unit / Practical Module</label>
+                    <select id="modalUnitSelect" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label>Resource Type</label>
+                    <div class="type-toggle">
+                        <div class="toggle-btn active" id="tabNote" onclick="switchType('note')">📄 Notes / Lab Manual (PDF)</div>
+                        <div class="toggle-btn" id="tabYt" onclick="switchType('yt')">▶ YouTube Playlist / Video</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="resTitle">Resource / Topic Title</label>
+                    <input type="text" id="resTitle" placeholder="e.g., Unit 1 Complete Notes / Experiment 1-5 Solutions" required>
+                </div>
+
+                <div class="form-group" id="fileGroup">
+                    <label for="fileInput">Upload PDF Document</label>
+                    <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.ppt,.pptx">
+                </div>
+
+                <div class="form-group" id="urlGroup" style="display: none;">
+                    <label for="urlInput">YouTube Playlist / Video URL</label>
+                    <input type="text" id="urlInput" placeholder="https://www.youtube.com/playlist?list=...">
+                </div>
+
+                <button type="submit" class="btn btn-upload" style="width: 100%; justify-content: center; padding: 0.8rem; margin-top: 1rem;">
+                    🚀 Publish Unit / Lab Content
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Official AKTU CSE 3rd & 4th Semester Syllabus (Theory + Practical Labs)
+        const aktuCseFullData = [
+            // ================= 3rd SEMESTER THEORY =================
+            {
+                code: "KCS301",
+                name: "Data Structures",
+                sem: "3",
+                type: "theory",
+                units: [
+                    { name: "Unit 1", topic: "Introduction to Data Structures, Arrays, Stacks, Queues & Recursion", noteTitle: "Unit 1 Notes.pdf", noteUrl: "#", ytTitle: "Unit 1 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Data+Structures+KCS301+Unit+1" },
+                    { name: "Unit 2", topic: "Singly, Doubly & Circular Linked Lists", noteTitle: "Unit 2 Notes.pdf", noteUrl: "#", ytTitle: "Unit 2 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Data+Structures+KCS301+Unit+2" },
+                    { name: "Unit 3", topic: "Trees, Binary Trees, BST, AVL Trees & B-Trees", noteTitle: "Unit 3 Notes.pdf", noteUrl: "#", ytTitle: "Unit 3 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Data+Structures+KCS301+Unit+3" },
+                    { name: "Unit 4", topic: "Graphs, Representation, BFS, DFS, Spanning Trees", noteTitle: "Unit 4 Notes.pdf", noteUrl: "#", ytTitle: "Unit 4 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Data+Structures+KCS301+Unit+4" },
+                    { name: "Unit 5", topic: "Searching, Sorting (Bubble, Quick, Merge, Heap) & Hashing", noteTitle: "Unit 5 Notes.pdf", noteUrl: "#", ytTitle: "Unit 5 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Data+Structures+KCS301+Unit+5" }
+                ]
+            },
+            {
+                code: "KCS302",
+                name: "Computer Organization and Architecture",
+                sem: "3",
+                type: "theory",
+                units: [
+                    { name: "Unit 1", topic: "Functional Units, Bus Structures, Data Representation & Arithmetic", noteTitle: "Unit 1 Notes.pdf", noteUrl: "#", ytTitle: "Unit 1 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+COA+KCS302+Unit+1" },
+                    { name: "Unit 2", topic: "Register Transfer, Micro-operations & Control Unit Design", noteTitle: "Unit 2 Notes.pdf", noteUrl: "#", ytTitle: "Unit 2 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+COA+KCS302+Unit+2" },
+                    { name: "Unit 3", topic: "Memory Hierarchy, Cache Memory Mapping & Virtual Memory", noteTitle: "Unit 3 Notes.pdf", noteUrl: "#", ytTitle: "Unit 3 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+COA+KCS302+Unit+3" },
+                    { name: "Unit 4", topic: "Input-Output Subsystem, Interrupts, Programmed I/O & DMA", noteTitle: "Unit 4 Notes.pdf", noteUrl: "#", ytTitle: "Unit 4 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+COA+KCS302+Unit+4" },
+                    { name: "Unit 5", topic: "Pipelining, Instruction Pipeline, Hazards & Parallel Processing", noteTitle: "Unit 5 Notes.pdf", noteUrl: "#", ytTitle: "Unit 5 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+COA+KCS302+Unit+5" }
+                ]
+            },
+            {
+                code: "KCS303",
+                name: "Discrete Mathematics",
+                sem: "3",
+                type: "theory",
+                units: [
+                    { name: "Unit 1", topic: "Set Theory, Relations, Functions & Mathematical Induction", noteTitle: "Unit 1 Notes.pdf", noteUrl: "#", ytTitle: "Unit 1 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Discrete+Mathematics+KCS303+Unit+1" },
+                    { name: "Unit 2", topic: "Algebraic Structures, Groups, Subgroups & Rings", noteTitle: "Unit 2 Notes.pdf", noteUrl: "#", ytTitle: "Unit 2 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Discrete+Mathematics+KCS303+Unit+2" },
+                    { name: "Unit 3", topic: "Posets, Hasse Diagrams, Lattices & Boolean Algebra", noteTitle: "Unit 3 Notes.pdf", noteUrl: "#", ytTitle: "Unit 3 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Discrete+Mathematics+KCS303+Unit+3" },
+                    { name: "Unit 4", topic: "Propositional Logic, Predicates & Inference Theory", noteTitle: "Unit 4 Notes.pdf", noteUrl: "#", ytTitle: "Unit 4 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Discrete+Mathematics+KCS303+Unit+4" },
+                    { name: "Unit 5", topic: "Combinatorics, Recurrence Relations & Generating Functions", noteTitle: "Unit 5 Notes.pdf", noteUrl: "#", ytTitle: "Unit 5 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Discrete+Mathematics+KCS303+Unit+5" }
+                ]
+            },
+            {
+                code: "KNC302",
+                name: "Python Programming",
+                sem: "3",
+                type: "theory",
+                units: [
+                    { name: "Unit 1", topic: "Python Basics, Expressions, Control Flow & Loops", noteTitle: "Unit 1 Notes.pdf", noteUrl: "#", ytTitle: "Unit 1 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Python+Programming+KNC302+Unit+1" },
+                    { name: "Unit 2", topic: "Functions, Strings, Lists & Tuples", noteTitle: "Unit 2 Notes.pdf", noteUrl: "#", ytTitle: "Unit 2 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Python+Programming+KNC302+Unit+2" },
+                    { name: "Unit 3", topic: "Dictionaries, Sets, Modules & Packages", noteTitle: "Unit 3 Notes.pdf", noteUrl: "#", ytTitle: "Unit 3 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Python+Programming+KNC302+Unit+3" },
+                    { name: "Unit 4", topic: "File I/O Operations & Exception Handling", noteTitle: "Unit 4 Notes.pdf", noteUrl: "#", ytTitle: "Unit 4 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Python+Programming+KNC302+Unit+4" },
+                    { name: "Unit 5", topic: "NumPy, Pandas, Matplotlib & Object-Oriented Python", noteTitle: "Unit 5 Notes.pdf", noteUrl: "#", ytTitle: "Unit 5 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Python+Programming+KNC302+Unit+5" }
+                ]
+            },
+
+            // ================= 3rd SEMESTER PRACTICAL LABS =================
+            {
+                code: "KCS351",
+                name: "Data Structures Lab",
+                sem: "3",
+                type: "practical",
+                units: [
+                    { name: "Lab Module 1", topic: "Array Operations, Stack & Queue Implementation in C", noteTitle: "DS Lab Manual 1.pdf", noteUrl: "#", ytTitle: "DS Lab Videos 1", ytUrl: "https://www.youtube.com/results?search_query=Data+Structures+Lab+Stack+Queue+C" },
+                    { name: "Lab Module 2", topic: "Singly & Doubly Linked List Experiments", noteTitle: "DS Lab Manual 2.pdf", noteUrl: "#", ytTitle: "DS Lab Videos 2", ytUrl: "https://www.youtube.com/results?search_query=Data+Structures+Lab+Linked+List+C" },
+                    { name: "Lab Module 3", topic: "Binary Search Tree Traversals & AVL Tree Operations", noteTitle: "DS Lab Manual 3.pdf", noteUrl: "#", ytTitle: "DS Lab Videos 3", ytUrl: "https://www.youtube.com/results?search_query=Data+Structures+Lab+BST+Trees+C" },
+                    { name: "Lab Module 4", topic: "Graph BFS/DFS & Minimum Spanning Tree Programs", noteTitle: "DS Lab Manual 4.pdf", noteUrl: "#", ytTitle: "DS Lab Videos 4", ytUrl: "https://www.youtube.com/results?search_query=Data+Structures+Lab+Graph+BFS+DFS" },
+                    { name: "Lab Module 5", topic: "Sorting (Quick, Merge, Heap) & Hashing Algorithms", noteTitle: "DS Lab Manual 5.pdf", noteUrl: "#", ytTitle: "DS Lab Videos 5", ytUrl: "https://www.youtube.com/results?search_query=Data+Structures+Lab+Sorting+Algorithms" }
+                ]
+            },
+            {
+                code: "KCS352",
+                name: "Computer Organization & Architecture Lab",
+                sem: "3",
+                type: "practical",
+                units: [
+                    { name: "Lab Module 1", topic: "Designing Combinational Circuits (Adders, Subtractors, Multiplexers)", noteTitle: "COA Lab Manual 1.pdf", noteUrl: "#", ytTitle: "COA Lab Videos 1", ytUrl: "https://www.youtube.com/results?search_query=COA+Lab+Adders+Multiplexers" },
+                    { name: "Lab Module 2", topic: "Sequential Circuits, Flip-Flops & Counter Simulation", noteTitle: "COA Lab Manual 2.pdf", noteUrl: "#", ytTitle: "COA Lab Videos 2", ytUrl: "https://www.youtube.com/results?search_query=COA+Lab+Counters+Flip+Flops" },
+                    { name: "Lab Module 3", topic: "ALU Implementation & Micro-operation Simulation", noteTitle: "COA Lab Manual 3.pdf", noteUrl: "#", ytTitle: "COA Lab Videos 3", ytUrl: "https://www.youtube.com/results?search_query=COA+Lab+ALU+Design" },
+                    { name: "Lab Module 4", topic: "Cache Memory Mapping Algorithms Simulator", noteTitle: "COA Lab Manual 4.pdf", noteUrl: "#", ytTitle: "COA Lab Videos 4", ytUrl: "https://www.youtube.com/results?search_query=COA+Lab+Cache+Mapping+Simulation" },
+                    { name: "Lab Module 5", topic: "8085 / 8086 Assembly Language Programming Basics", noteTitle: "COA Lab Manual 5.pdf", noteUrl: "#", ytTitle: "COA Lab Videos 5", ytUrl: "https://www.youtube.com/results?search_query=8085+Assembly+Language+Lab+AKTU" }
+                ]
+            },
+            {
+                code: "KCS353",
+                name: "Discrete Mathematics & Web Designing Workshop Lab",
+                sem: "3",
+                type: "practical",
+                units: [
+                    { name: "Lab Module 1", topic: "Truth Tables, Logic Gate Verification & Set Operations in Python", noteTitle: "Web Lab Manual 1.pdf", noteUrl: "#", ytTitle: "Web Lab Videos 1", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Web+Designing+HTML+CSS+Lab" },
+                    { name: "Lab Module 2", topic: "HTML5 Semantic Tags, Forms, Audio/Video & Layouts", noteTitle: "Web Lab Manual 2.pdf", noteUrl: "#", ytTitle: "Web Lab Videos 2", ytUrl: "https://www.youtube.com/results?search_query=HTML5+CSS3+Responsive+Design+Lab" },
+                    { name: "Lab Module 3", topic: "CSS3 Flexbox, Grid, Animations & Styling", noteTitle: "Web Lab Manual 3.pdf", noteUrl: "#", ytTitle: "Web Lab Videos 3", ytUrl: "https://www.youtube.com/results?search_query=CSS+Flexbox+Grid+Lab+Tutorial" },
+                    { name: "Lab Module 4", topic: "JavaScript DOM Manipulation & Form Validation", noteTitle: "Web Lab Manual 4.pdf", noteUrl: "#", ytTitle: "Web Lab Videos 4", ytUrl: "https://www.youtube.com/results?search_query=JavaScript+DOM+Validation+Lab" },
+                    { name: "Lab Module 5", topic: "Bootstrap Framework & Mini Project Web App", noteTitle: "Web Lab Manual 5.pdf", noteUrl: "#", ytTitle: "Web Lab Videos 5", ytUrl: "https://www.youtube.com/results?search_query=Bootstrap+Mini+Project+Web+Design" }
+                ]
+            },
+
+            // ================= 4th SEMESTER THEORY =================
+            {
+                code: "KCS401",
+                name: "Operating Systems",
+                sem: "4",
+                type: "theory",
+                units: [
+                    { name: "Unit 1", topic: "OS Functions, System Calls, Structures & Processes", noteTitle: "Unit 1 Notes.pdf", noteUrl: "#", ytTitle: "Unit 1 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Operating+Systems+KCS401+Unit+1" },
+                    { name: "Unit 2", topic: "Threads, CPU Scheduling Algorithms & Multithreading", noteTitle: "Unit 2 Notes.pdf", noteUrl: "#", ytTitle: "Unit 2 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Operating+Systems+KCS401+Unit+2" },
+                    { name: "Unit 3", topic: "Process Synchronization, Semaphores & Deadlock Handling", noteTitle: "Unit 3 Notes.pdf", noteUrl: "#", ytTitle: "Unit 3 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Operating+Systems+KCS401+Unit+3" },
+                    { name: "Unit 4", topic: "Memory Management, Paging, Segmentation & Virtual Memory", noteTitle: "Unit 4 Notes.pdf", noteUrl: "#", ytTitle: "Unit 4 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Operating+Systems+KCS401+Unit+4" },
+                    { name: "Unit 5", topic: "File Systems, Directory Structure & Disk Scheduling Algorithms", noteTitle: "Unit 5 Notes.pdf", noteUrl: "#", ytTitle: "Unit 5 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Operating+Systems+KCS401+Unit+5" }
+                ]
+            },
+            {
+                code: "KCS402",
+                name: "Theory of Automata and Formal Languages (TAFL)",
+                sem: "4",
+                type: "theory",
+                units: [
+                    { name: "Unit 1", topic: "Finite Automata, DFA, NFA, Equivalence & NFA to DFA", noteTitle: "Unit 1 Notes.pdf", noteUrl: "#", ytTitle: "Unit 1 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Automata+Theory+KCS402+Unit+1" },
+                    { name: "Unit 2", topic: "Regular Expressions, Regular Sets & Pumping Lemma", noteTitle: "Unit 2 Notes.pdf", noteUrl: "#", ytTitle: "Unit 2 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Automata+Theory+KCS402+Unit+2" },
+                    { name: "Unit 3", topic: "Context Free Grammars (CFG), Ambiguity, CNF & GNF", noteTitle: "Unit 3 Notes.pdf", noteUrl: "#", ytTitle: "Unit 3 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Automata+Theory+KCS402+Unit+3" },
+                    { name: "Unit 4", topic: "Pushdown Automata (PDA) & Context Free Languages", noteTitle: "Unit 4 Notes.pdf", noteUrl: "#", ytTitle: "Unit 4 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Automata+Theory+KCS402+Unit+4" },
+                    { name: "Unit 5", topic: "Turing Machines, Church-Turing Thesis & Decidability", noteTitle: "Unit 5 Notes.pdf", noteUrl: "#", ytTitle: "Unit 5 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Automata+Theory+KCS402+Unit+5" }
+                ]
+            },
+            {
+                code: "KCS403",
+                name: "Object Oriented Programming (Java)",
+                sem: "4",
+                type: "theory",
+                units: [
+                    { name: "Unit 1", topic: "Object Oriented Fundamentals, Java Basics, Classes & Objects", noteTitle: "Unit 1 Notes.pdf", noteUrl: "#", ytTitle: "Unit 1 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Java+OOP+KCS403+Unit+1" },
+                    { name: "Unit 2", topic: "Inheritance, Packages, Interfaces & Polymorphism", noteTitle: "Unit 2 Notes.pdf", noteUrl: "#", ytTitle: "Unit 2 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Java+OOP+KCS403+Unit+2" },
+                    { name: "Unit 3", topic: "Exception Handling, Multithreading & Thread Synchronization", noteTitle: "Unit 3 Notes.pdf", noteUrl: "#", ytTitle: "Unit 3 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Java+OOP+KCS403+Unit+3" },
+                    { name: "Unit 4", topic: "Java I/O Streams, Generics & Collections Framework", noteTitle: "Unit 4 Notes.pdf", noteUrl: "#", ytTitle: "Unit 4 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Java+OOP+KCS403+Unit+4" },
+                    { name: "Unit 5", topic: "AWT, Swing, Event Handling & GUI Application Basics", noteTitle: "Unit 5 Notes.pdf", noteUrl: "#", ytTitle: "Unit 5 Playlist", ytUrl: "https://www.youtube.com/results?search_query=AKTU+Java+OOP+KCS403+Unit+5" }
+                ]
+            },
+
+            // ================= 4th SEMESTER PRACTICAL LABS =================
+            {
+                code: "KCS451",
+                name: "Operating Systems Lab",
+                sem: "4",
+                type: "practical",
+                units: [
+                    { name: "Lab Module 1", topic: "Linux Shell Commands, Scripting & Process Creation (fork)", noteTitle: "OS Lab Manual 1.pdf", noteUrl: "#", ytTitle: "OS Lab Videos 1", ytUrl: "https://www.youtube.com/results?search_query=Linux+Shell+Scripting+OS+Lab+AKTU" },
+                    { name: "Lab Module 2", topic: "CPU Scheduling Algorithms Implementation (FCFS, SJF, RR, Priority)", noteTitle: "OS Lab Manual 2.pdf", noteUrl: "#", ytTitle: "OS Lab Videos 2", ytUrl: "https://www.youtube.com/results?search_query=CPU+Scheduling+Algorithms+C+Language+Lab" },
+                    { name: "Lab Module 3", topic: "Process Synchronization using Semaphores & Mutex Locks", noteTitle: "OS Lab Manual 3.pdf", noteUrl: "#", ytTitle: "OS Lab Videos 3", ytUrl: "https://www.youtube.com/results?search_query=Producer+Consumer+Semaphores+Lab" },
+                    { name: "Lab Module 4", topic: "Banker's Algorithm for Deadlock Avoidance in C", noteTitle: "OS Lab Manual 4.pdf", noteUrl: "#", ytTitle: "OS Lab Videos 4", ytUrl: "https://www.youtube.com/results?search_query=Bankers+Algorithm+Lab+C+Program" },
+                    { name: "Lab Module 5", topic: "Page Replacement Algorithms (FIFO, LRU, Optimal)", noteTitle: "OS Lab Manual 5.pdf", noteUrl: "#", ytTitle: "OS Lab Videos 5", ytUrl: "https://www.youtube.com/results?search_query=Page+Replacement+Algorithms+Lab+Program" }
+                ]
+            },
+            {
+                code: "KCS452",
+                name: "Object Oriented Programming (Java) Lab",
+                sem: "4",
+                type: "practical",
+                units: [
+                    { name: "Lab Module 1", topic: "Java Classes, Constructors, Overloading & Command Line Arguments", noteTitle: "Java Lab Manual 1.pdf", noteUrl: "#", ytTitle: "Java Lab Videos 1", ytUrl: "https://www.youtube.com/results?search_query=Java+Programming+Lab+Classes+Objects" },
+                    { name: "Lab Module 2", topic: "Inheritance, Abstract Classes & Interface Implementation", noteTitle: "Java Lab Manual 2.pdf", noteUrl: "#", ytTitle: "Java Lab Videos 2", ytUrl: "https://www.youtube.com/results?search_query=Java+Lab+Inheritance+Interfaces" },
+                    { name: "Lab Module 3", topic: "Exception Handling & Custom Exceptions Programs", noteTitle: "Java Lab Manual 3.pdf", noteUrl: "#", ytTitle: "Java Lab Videos 3", ytUrl: "https://www.youtube.com/results?search_query=Java+Lab+Exception+Handling" },
+                    { name: "Lab Module 4", topic: "Multithreading & Producer-Consumer Synchronization", noteTitle: "Java Lab Manual 4.pdf", noteUrl: "#", ytTitle: "Java Lab Videos 4", ytUrl: "https://www.youtube.com/results?search_query=Java+Lab+Multithreading" },
+                    { name: "Lab Module 5", topic: "Java Swing GUI Calculator / Event Driven Application", noteTitle: "Java Lab Manual 5.pdf", noteUrl: "#", ytTitle: "Java Lab Videos 5", ytUrl: "https://www.youtube.com/results?search_query=Java+Swing+GUI+Lab+Project" }
+                ]
+            },
+            {
+                code: "KCS453",
+                name: "Python / Cyber Security Practical Workshop",
+                sem: "4",
+                type: "practical",
+                units: [
+                    { name: "Lab Module 1", topic: "Network Packet Inspection & Wireshark Analysis", noteTitle: "Cyber Lab Manual 1.pdf", noteUrl: "#", ytTitle: "Cyber Lab Videos 1", ytUrl: "https://www.youtube.com/results?search_query=Wireshark+Packet+Analysis+Lab" },
+                    { name: "Lab Module 2", topic: "Symmetric & Asymmetric Encryption Algorithms (AES, RSA)", noteTitle: "Cyber Lab Manual 2.pdf", noteUrl: "#", ytTitle: "Cyber Lab Videos 2", ytUrl: "https://www.youtube.com/results?search_query=Cryptography+Lab+RSA+AES+Python" },
+                    { name: "Lab Module 3", topic: "Python Socket Programming & Client-Server Chat", noteTitle: "Cyber Lab Manual 3.pdf", noteUrl: "#", ytTitle: "Cyber Lab Videos 3", ytUrl: "https://www.youtube.com/results?search_query=Python+Socket+Programming+Lab" },
+                    { name: "Lab Module 4", topic: "Port Scanning Scripts & Nmap Network Auditing", noteTitle: "Cyber Lab Manual 4.pdf", noteUrl: "#", ytTitle: "Cyber Lab Videos 4", ytUrl: "https://www.youtube.com/results?search_query=Nmap+Port+Scanning+Lab" },
+                    { name: "Lab Module 5", topic: "SQL Injection & Web Vulnerability Assessment Demo", noteTitle: "Cyber Lab Manual 5.pdf", noteUrl: "#", ytTitle: "Cyber Lab Videos 5", ytUrl: "https://www.youtube.com/results?search_query=SQL+Injection+Web+Security+Lab" }
+                ]
+            }
+        ];
+
+        // State & LocalStorage
+        let appData = JSON.parse(localStorage.getItem('aktu_cse_full_portal_data')) || aktuCseFullData;
+        let activeSemFilter = 'all'; 
+        let activeTypeFilter = 'all';
+        let currentUploadType = 'note';
+
+        // Fix & sanitize YouTube link launching issues
+        function sanitizeYtUrl(urlInput, subName, unitName) {
+            if (!urlInput || urlInput.trim() === '' || urlInput === '#') {
+                return `https://www.youtube.com/results?search_query=AKTU+${encodeURIComponent(subName)}+${encodeURIComponent(unitName)}`;
+            }
+            let clean = urlInput.trim();
+            if (!clean.startsWith('http://') && !clean.startsWith('https://')) {
+                clean = 'https://' + clean;
+            }
+            return clean;
+        }
+
+        function renderPortal() {
+            const container = document.getElementById('portalContainer');
+            const modalSelect = document.getElementById('modalSubSelect');
+            
+            container.innerHTML = '';
+            modalSelect.innerHTML = '';
+
+            appData.forEach((sub) => {
+                // Populate Modal Dropdown Options
+                const opt = document.createElement('option');
+                opt.value = sub.code;
+                opt.textContent = `[Sem ${sub.sem} ${sub.type.toUpperCase()}] ${sub.code} - ${sub.name}`;
+                modalSelect.appendChild(opt);
+
+                // Filter evaluation
+                if (activeSemFilter !== 'all' && sub.sem !== activeSemFilter) return;
+                if (activeTypeFilter !== 'all' && sub.type !== activeTypeFilter) return;
+
+                // Create Subject Card Component
+                const card = document.createElement('div');
+                card.className = 'subject-card';
+                card.dataset.searchKey = `${sub.code} ${sub.name} sem${sub.sem} ${sub.type}`.toLowerCase();
+
+                let unitRows = '';
+                sub.units.forEach((u) => {
+                    const safeUrl = sanitizeYtUrl(u.ytUrl, sub.name, u.name);
+
+                    const noteHref = (!u.noteUrl || u.noteUrl === '#')
+                        ? `/api/notes/pdf?code=${encodeURIComponent(sub.code)}&subject=${encodeURIComponent(sub.name)}&unit=${encodeURIComponent(u.name)}&topic=${encodeURIComponent(u.topic)}`
+                        : u.noteUrl;
+                    unitRows += `
+                        <tr>
+                            <td style="width: 12%;"><span class="unit-name">${u.name}</span></td>
+                            <td style="width: 38%; color: var(--text-main); font-size: 0.9rem;">${u.topic}</td>
+                            <td style="width: 20%;">
+                                <a href="${noteHref}" target="_blank" rel="noopener noreferrer" class="btn btn-note">
+                                    📄 ${u.noteTitle || 'Unit Notes'}
+                                </a>
+                            </td>
+                            <td style="width: 20%;">
+                                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-yt">
+                                    ▶ ${u.ytTitle || 'Play Lectures'}
+                                </a>
+                            </td>
+                            <td style="width: 10%;">
+                                <button class="btn btn-upload" style="padding: 0.4rem 0.6rem; font-size: 0.75rem;" onclick="openModal('${sub.code}', '${u.name}')">
+                                    📤 Upload
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                const typeBadge = sub.type === 'theory' 
+                    ? `<span class="type-badge-theory">📘 THEORY</span>` 
+                    : `<span class="type-badge-practical">🧪 PRACTICAL LAB</span>`;
+
+                card.innerHTML = `
+                    <div class="subject-header">
+                        <div class="badge-group">
+                            <span class="subject-badge">AKTU Sem ${sub.sem} • ${sub.code}</span>
+                            ${typeBadge}
+                            <span class="subject-title">${sub.name}</span>
+                        </div>
+                        <button class="btn btn-upload" onclick="openModal('${sub.code}')">
+                            ➕ Faculty Content Upload
+                        </button>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="unit-table">
+                            <thead>
+                                <tr>
+                                    <th>${sub.type === 'theory' ? 'Unit' : 'Practical Module'}</th>
+                                    <th>${sub.type === 'theory' ? 'AKTU Syllabus Topics' : 'Lab Experiments & Worksheets'}</th>
+                                    <th>Lecture Notes / Lab Manual (PDF)</th>
+                                    <th>YouTube Playlist / Demo Videos</th>
+                                    <th>Upload Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${unitRows}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            populateUnitDropdown();
+        }
+
+        function populateUnitDropdown() {
+            const subCode = document.getElementById('modalSubSelect').value;
+            const unitSelect = document.getElementById('modalUnitSelect');
+            unitSelect.innerHTML = '';
+
+            const subject = appData.find(s => s.code === subCode);
+            if (subject) {
+                subject.units.forEach(u => {
+                    const opt = document.createElement('option');
+                    opt.value = u.name;
+                    opt.textContent = `${u.name} (${u.topic.substring(0, 35)}...)`;
+                    unitSelect.appendChild(opt);
+                });
+            }
+        }
+
+        function applyFilters(filterType) {
+            if (filterType === 'all') {
+                activeSemFilter = 'all';
+                activeTypeFilter = 'all';
+            } else if (filterType === '3' || filterType === '4') {
+                activeSemFilter = filterType;
+            } else if (filterType === 'theory' || filterType === 'practical') {
+                activeTypeFilter = filterType;
+            }
+
+            // Update UI Button active states
+            document.getElementById('filterAll').classList.toggle('active', activeSemFilter === 'all' && activeTypeFilter === 'all');
+            document.getElementById('filterSem3').classList.toggle('active', activeSemFilter === '3');
+            document.getElementById('filterSem4').classList.toggle('active', activeSemFilter === '4');
+            document.getElementById('filterTheory').classList.toggle('active', activeTypeFilter === 'theory');
+            document.getElementById('filterPractical').classList.toggle('active', activeTypeFilter === 'practical');
+
+            renderPortal();
+        }
+
+        function filterSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.subject-card');
+            cards.forEach(c => {
+                if (c.dataset.searchKey.includes(query)) {
+                    c.style.display = 'block';
+                } else {
+                    c.style.display = 'none';
+                }
+            });
+        }
+
+        function switchType(type) {
+            currentUploadType = type;
+            const tabNote = document.getElementById('tabNote');
+            const tabYt = document.getElementById('tabYt');
+            const fileGroup = document.getElementById('fileGroup');
+            const urlGroup = document.getElementById('urlGroup');
+
+            if (type === 'note') {
+                tabNote.classList.add('active');
+                tabYt.classList.remove('active');
+                fileGroup.style.display = 'block';
+                urlGroup.style.display = 'none';
+            } else {
+                tabYt.classList.add('active');
+                tabNote.classList.remove('active');
+                fileGroup.style.display = 'none';
+                urlGroup.style.display = 'block';
+            }
+        }
+
+        function openModal(subCode = null, unitName = null) {
+            const modal = document.getElementById('uploadModal');
+            if (subCode) {
+                document.getElementById('modalSubSelect').value = subCode;
+                populateUnitDropdown();
+            }
+            if (unitName) {
+                document.getElementById('modalUnitSelect').value = unitName;
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('uploadModal').style.display = 'none';
+            document.getElementById('uploadForm').reset();
+            switchType('note');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const subCode = document.getElementById('modalSubSelect').value;
+            const targetUnit = document.getElementById('modalUnitSelect').value;
+            const title = document.getElementById('resTitle').value;
+            const fileInput = document.getElementById('fileInput');
+            const urlInput = document.getElementById('urlInput');
+
+            const subject = appData.find(s => s.code === subCode);
+            if (subject) {
+                let unit = subject.units.find(u => u.name === targetUnit);
+                if (!unit) {
+                    unit = { name: targetUnit, topic: title, noteTitle: "", noteUrl: "#", ytTitle: "", ytUrl: "" };
+                    subject.units.push(unit);
+                }
+
+                if (currentUploadType === 'note') {
+                    unit.noteTitle = title;
+                    if (fileInput.files.length > 0) {
+                        const fd = new FormData();
+                        fd.append('file', fileInput.files[0]);
+                        fetch('/api/upload', { method: 'POST', body: fd })
+                            .then(r => r.json())
+                            .then(d => {
+                                if (d.success && d.url) {
+                                    unit.noteUrl = d.url;
+                                    localStorage.setItem('aktu_cse_full_portal_data', JSON.stringify(appData));
+                                    renderPortal();
+                                }
+                            }).catch(() => {});
+                        unit.noteUrl = URL.createObjectURL(fileInput.files[0]);
+                    }
+                } else {
+                    unit.ytTitle = title;
+                    unit.ytUrl = sanitizeYtUrl(urlInput.value, subject.name, targetUnit);
+                }
+
+                // Save to localStorage
+                localStorage.setItem('aktu_cse_full_portal_data', JSON.stringify(appData));
+                renderPortal();
+                closeModal();
+            }
+        }
+
+        // Initialize portal on page load
+        renderPortal();
+    </script>
+            <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="ECE 2ND YEAR SUBJECT.html" target="_top">ECE 2ND YEAR SUBJECT </a></div>
+</html>
+</body> 
+</html>

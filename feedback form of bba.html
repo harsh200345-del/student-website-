@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BBA Student Feedback Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .feedback-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 500px;
+      padding: 35px 30px;
+      border-radius: 12px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .feedback-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .feedback-header h2 {
+      color: #0f172a;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feedback-header p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      background-color: #f8fafc;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #2563eb;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* Submit Button */
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-submit {
+      background-color: #2563eb;
+      color: #ffffff;
+      margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background-color: #059669;
+      color: #ffffff;
+      margin-top: 15px;
+    }
+
+    .btn-secondary:hover {
+      background-color: #047857;
+    }
+
+    /* Thank You View Styling */
+    .thank-you-container {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background-color: #d1fae5;
+      color: #059669;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 20px auto;
+    }
+
+    .thank-you-container h2 {
+      color: #0f172a;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .thank-you-container p {
+      color: #64748b;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 25px;
+    }
+
+    /* Hidden utility */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="feedback-card">
+
+    <!-- ========================================== -->
+    <!-- SECTION 1: FEEDBACK FORM VIEW              -->
+    <!-- ========================================== -->
+    <div id="formView">
+      <div class="feedback-header">
+        <h2>BBA Feedback Portal</h2>
+        <p>Share your academic and course experience</p>
+      </div>
+
+      <form id="bbaFeedbackForm" onsubmit="handleFormSubmit(event)">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="studentName">Full Name</label>
+          <input type="text" id="studentName" placeholder="e.g. Alex Johnson" required>
+        </div>
+
+        <!-- Student Roll Number / ID -->
+        <div class="form-group">
+          <label for="studentId">Student Roll Number / ID</label>
+          <input type="text" id="studentId" placeholder="e.g. BBA2026_045" required>
+        </div>
+
+        <!-- BBA Branch / Specialization -->
+        <div class="form-group">
+          <label for="bbaBranch">BBA Branch / Specialization</label>
+          <select id="bbaBranch" required>
+            <option value="" disabled selected>Select your branch</option>
+            <option value="General Management">General Management</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Human Resource Management">Human Resource Management (HR)</option>
+            <option value="International Business">International Business</option>
+            <option value="Business Analytics">Business Analytics</option>
+          </select>
+        </div>
+
+        <!-- Year -->
+        <div class="form-group">
+          <label for="bbaYear">Academic Year</label>
+          <select id="bbaYear" required>
+            <option value="" disabled selected>Select year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+          </select>
+        </div>
+
+        <!-- Overall Rating -->
+        <div class="form-group">
+          <label for="overallRating">Overall Course & Teaching Rating</label>
+          <select id="overallRating" required>
+            <option value="" disabled selected>Select rating</option>
+            <option value="5 - Excellent">5 - Excellent</option>
+            <option value="4 - Very Good">4 - Very Good</option>
+            <option value="3 - Good">3 - Good</option>
+            <option value="2 - Fair">2 - Fair</option>
+            <option value="1 - Poor">1 - Poor</option>
+          </select>
+        </div>
+
+        <!-- Comments / Suggestions -->
+        <div class="form-group">
+          <label for="comments">Comments & Suggestions</label>
+          <textarea id="comments" placeholder="Write your feedback here..." required></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-submit">Submit Feedback</button>
+      </form>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: THANK YOU VIEW                  -->
+    <!-- ========================================== -->
+    <div id="thankYouView" class="hidden">
+      <div class="thank-you-container">
+        <div class="success-icon">&#10003;</div>
+        <h2>Thank You!</h2>
+        <p>Your valuable feedback for the BBA program has been successfully submitted and recorded. We appreciate your input!</p>
+        <button type="button" class="btn btn-secondary" onclick="resetForm()">Submit Another Response</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      // Simple validation check before showing thank you screen
+      const name = document.getElementById('studentName').value.trim();
+      const branch = document.getElementById('bbaBranch').value;
+      const year = document.getElementById('bbaYear').value;
+
+      if (!name || !branch || !year) {
+        alert('Please fill out all required fields.');
+        return;
+      }
+
+      // Hide form view and show thank you view
+      document.getElementById('formView').classList.add('hidden');
+      document.getElementById('thankYouView').classList.remove('hidden');
+    }
+
+    function resetForm() {
+      // Clear form inputs
+      document.getElementById('bbaFeedbackForm').reset();
+
+      // Show form view and hide thank you view
+      document.getElementById('thankYouView').classList.add('hidden');
+      document.getElementById('formView').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>

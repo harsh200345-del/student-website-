@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Course Information Sheets</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #2563eb;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --accent: #e0f2fe;
+      --accent-text: #0369a1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Print / Page Break Styling */
+    .course-page {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      position: relative;
+    }
+
+    /* Force new page for each course when printing or exporting to PDF */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .course-page {
+        border: none;
+        box-shadow: none;
+        padding: 1rem 0;
+        margin-bottom: 0;
+        break-after: page;
+        page-break-after: always;
+      }
+    }
+
+    /* Page Content Structure */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .badge {
+      padding: 0.35rem 0.8rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .badge-ug { background: #dbeafe; color: #1e40af; }
+    .badge-pg { background: #fef3c7; color: #92400e; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .info-card h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.5px;
+    }
+
+    .info-card p {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin: 1.5rem 0 0.8rem 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+    }
+
+    .list-items {
+      list-style-type: square;
+      padding-left: 1.2rem;
+      line-height: 1.7;
+    }
+
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .print-bar {
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+      background: #1e293b;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-print {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-print:hover {
+      background: #1d4ed8;
+    }
+
+    .page-tag-label {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Control Bar (Hidden on Print) -->
+    <div class="print-bar no-print">
+      <div>
+        <strong>Course Fact Sheets</strong> (6 Pages Generated)
+      </div>
+      <button class="btn-print" onclick="window.print()">🖨️ Print / Save as Multi-Page PDF</button>
+    </div>
+
+    <!-- PAGE 1: B.TECH -->
+    <section class="course-page">
+      <span class="page-tag-label no-print">&lt;page: 1&gt;</span>
+      <div class="page-header">
+        <div>
+          <h1>B.Tech</h1>
+          <p>Bachelor of Technology</p>
+        </div>
+        <span class="badge badge-ug">Undergraduate</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>Duration</h3>
+          <p>4 Years (8 Semesters)</p>
+        </div>
+        <div class="info-card">
+          <h3>Eligibility Criteria</h3>
+          <p>10+2 with PCM (Min 50-60% Marks)</p>
+        </div>
+        <div class="info-card">
+          <h3>Estimated Fee Structure</h3>
+          <p>₹1,00,000 - ₹4,00,000 / Year</p>
+        </div>
+        <div class="info-card">
+          <h3>Degree Type</h3>
+          <p>Professional Technical Degree</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Key Specializations</h2>
+      <div class="tag-container">
+        <span class="tag">Computer Science & Engg</span>
+        <span class="tag">AI & Machine Learning</span>
+        <span class="tag">Information Technology</span>
+        <span class="tag">Mechanical Engineering</span>
+        <span class="tag">Civil Engineering</span>
+        <span class="tag">Electronics & Comm.</span>
+      </div>
+
+      <h2 class="section-title">Core Subjects Covered</h2>
+      <ul class="list-items">
+        <li>Data Structures & Algorithms</li>
+        <li>Database Management Systems (DBMS)</li>
+        <li>Thermodynamics & Fluid Mechanics</li>
+        <li>Engineering Mathematics & Discrete Structure</li>
+        <li>Object Oriented Programming & Software Engineering</li>
+      </ul>
+
+      <h2 class="section-title">Career Roles & Opportunities</h2>
+      <ul class="list-items">
+        <li>Software Development Engineer (SDE)</li>
+        <li>Data Scientist / AI Specialist</li>
+        <li>Systems Architect & DevOps Engineer</li>
+        <li>Core Technical & Industrial Engineer</li>
+      </ul>
+     <button></button> <body> <a href="btech branch.html" target="_top">btech branch page</a>  </body></button> 
+    </section>
+
+    <!-- PAGE BREAK TAG / DIV -->
+\<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Course Information Sheets</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #2563eb;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --accent: #e0f2fe;
+      --accent-text: #0369a1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Print / Page Break Styling */
+    .course-page {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      position: relative;
+    }
+
+    /* Force new page for each course when printing or exporting to PDF */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .course-page {
+        border: none;
+        box-shadow: none;
+        padding: 1rem 0;
+        margin-bottom: 0;
+        break-after: page;
+        page-break-after: always;
+      }
+    }
+
+    /* Page Content Structure */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .badge {
+      padding: 0.35rem 0.8rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .badge-ug { background: #dbeafe; color: #1e40af; }
+    .badge-pg { background: #fef3c7; color: #92400e; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .info-card h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.5px;
+    }
+
+    .info-card p {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin: 1.5rem 0 0.8rem 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+    }
+
+    .list-items {
+      list-style-type: square;
+      padding-left: 1.2rem;
+      line-height: 1.7;
+    }
+
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .print-bar {
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+      background: #1e293b;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-print {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button{
+      color: #92400e;
+    }
+
+    .btn-print:hover {
+      background: #1d4ed8;
+    }
+
+    .page-tag-label {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Control Bar (Hidden on Print) -->
+    <div class="print-bar no-print">
+      <div>
+        <strong>Course Fact Sheets</strong> (6 Pages Generated)
+      </div>
+      <button class="btn-print" onclick="window.print()">🖨️ Print / Save as Multi-Page PDF</button>
+    </div>
+
+   
+
+    <!-- PAGE BREAK TAG / DIV -->
+    <div style="break-after: page; page-break-after: always;"></div>
+
+
+    <!-- PAGE 3: BBA -->
+    <section class="course-page">
+      <span class="page-tag-label no-print">&lt;page: 3&gt;</span>
+      <div class="page-header">
+        <div>
+          <h1>BBA</h1>
+          <p>Bachelor of Business Administration</p>
+        </div>
+        <span class="badge badge-ug">Undergraduate</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>Duration</h3>
+          <p>3 Years (6 Semesters)</p>
+        </div>
+        <div class="info-card">
+          <h3>Eligibility Criteria</h3>
+          <p>10+2 in Any Stream (Min 50% Marks)</p>
+        </div>
+        <div class="info-card">
+          <h3>Estimated Fee Structure</h3>
+          <p>₹60,000 - ₹2,50,000 / Year</p>
+        </div>
+        <div class="info-card">
+          <h3>Degree Type</h3>
+          <p>Professional Management Degree</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Key Specializations</h2>
+      <div class="tag-container">
+        <span class="tag">Marketing Management</span>
+        <span class="tag">Finance & Banking</span>
+        <span class="tag">Human Resources (HR)</span>
+        <span class="tag">International Business</span>
+        <span class="tag">Digital Marketing</span>
+      </div>
+
+      <h2 class="section-title">Core Subjects Covered</h2>
+      <ul class="list-items">
+        <li>Principles of Management & Organization Behavior</li>
+        <li>Business Economics & Financial Accounting</li>
+        <li>Marketing Management & Consumer Behavior</li>
+        <li>Business Law & Corporate Taxation</li>
+      </ul>
+
+      <h2 class="section-title">Career Roles & Opportunities</h2>
+      <ul class="list-items">
+        <li>Business Analyst & Consultant</li>
+        <li>Marketing Executive / Brand Manager</li>
+        <li>Human Resource Associate</li>
+        <li>Operations Manager</li>
+      </ul>
+    </section>
+
+    <!-- PAGE BREAK TAG / DIV -->
+    <body> <a href="bba.html" target="_top">bba page</a>  </body>
+
+    <!-- PAGE 4: BCA -->
+    <section class="course-page">
+      <span class="page-tag-label no-print">&lt;page: 4&gt;</span>
+      <div class="page-header">
+        <div>
+          <h1>BCA</h1>
+          <p>Bachelor of Computer Applications</p>
+        </div>
+        <span class="badge badge-ug">Undergraduate</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>Duration</h3>
+          <p>3 Years (6 Semesters)</p>
+        </div>
+        <div class="info-card">
+          <h3>Eligibility Criteria</h3>
+          <p>10+2 in Any Stream (Maths Preferred)</p>
+        </div>
+        <div class="info-card">
+          <h3>Estimated Fee Structure</h3>
+          <p>₹50,000 - ₹2,00,000 / Year</p>
+        </div>
+        <div class="info-card">
+          <h3>Degree Type</h3>
+          <p>Computer Applications Degree</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Key Specializations</h2>
+      <div class="tag-container">
+        <span class="tag">Web Development</span>
+        <span class="tag">Cloud Computing</span>
+        <span class="tag">Cyber Security</span>
+        <span class="tag">Mobile App Development</span>
+        <span class="tag">Data Analytics</span>
+      </div>
+
+      <h2 class="section-title">Core Subjects Covered</h2>
+      <ul class="list-items">
+        <li>Programming in C, C++, and Java</li>
+        <li>Database Management Systems (DBMS)</li>
+        <li>Web Technologies (HTML/CSS/JS)</li>
+        <li>Operating Systems & Computer Networks</li>
+      </ul>
+
+      <h2 class="section-title">Career Roles & Opportunities</h2>
+      <ul class="list-items">
+        <li>Full Stack Web Developer</li>
+        <li>Software Developer</li>
+        <li>Database Administrator (DBA)</li>
+        <li>System Analyst & Tester</li>
+      </ul>
+    </section>
+
+    
+     <body> <a href="bca.html" target="_top">bca page</a>  </body>
+
+    <!-- PAGE 5: B.PHARMA -->
+    <section class="course-page">
+      <span class="page-tag-label no-print">&lt;page: 5&gt;</span>
+      <div class="page-header">
+        <div>
+          <h1>B.Pharma</h1>
+          <p>Bachelor of Pharmacy</p>
+        </div>
+        <span class="badge badge-ug">Undergraduate</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3<!-- PAGE BREAK TAG / DIV -->>Duration</h3>
+          <p>4 Years (8 Semesters)</p>
+        </div>
+        <div class="info-card">
+          <h3>Eligibility Criteria</h3>
+          <p>10+2 with PCB or PCM (Min 50% Marks)</p>
+        </div>
+        <div class="info-card">
+          <h3>Estimated Fee Structure</h3>
+          <p>₹80,000 - ₹3,00,000 / Year</p>
+        </div>
+        <div class="info-card">
+          <h3>Degree Type</h3>
+          <p>Professional Healthcare Degree</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Key Specializations</h2>
+      <div class="tag-container">
+        <span class="tag">Pharmaceutics</span>
+        <span class="tag">Pharmacology</span>
+        <span class="tag">Pharmaceutical Chemistry</span>
+        <span class="tag">Pharmacognosy</span>
+        <span class="tag">Quality Assurance</span>
+      </div>
+
+      <h2 class="section-title">Core Subjects Covered</h2>
+      <ul class="list-items">
+        <li>Human Anatomy & Physiology</li>
+        <li>Pharmaceutical Analysis & Organic Chemistry</li>
+        <li>Medicinal Chemistry & Biochemistry</li>
+        <li>Novel Drug Delivery Systems</li>
+      </ul>
+
+      <h2 class="section-title">Career Roles & Opportunities</h2>
+      <ul class="list-items">
+        <li>Drug Regulatory Officer / Inspector</li>
+        <li>Quality Control (QC) Specialist</li>
+        <li>Community / Hospital Pharmacist</li>
+        <li>Medical Writer & Clinical Researcher</li>
+      </ul>
+    </section>
+
+    <!-- PAGE BREAK TAG / DIV --> 
+      <body> <a href="B PHARAMA COURSE.html" target="_top">B PHARAMA COURSE</a>  </body>
+   
+    <!-- PAGE 6: B.COM -->
+    <section class="course-page">
+      <span class="page-tag-label no-print">&lt;page: 6&gt;</span>
+      <div class="page-header">
+        <div>
+          <h1>B.Com</h1>
+          <p>Bachelor of Commerce</p>
+        </div>
+        <span class="badge badge-ug">Undergraduate</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>Duration</h3>
+          <p>3 Years (6 Semesters)</p>
+        </div>
+        <div class="info-card">
+          <h3>Eligibility Criteria</h3>
+          <p>10+2 in Commerce / Science Stream</p>
+        </div>
+        <div class="info-card">
+          <h3>Estimated Fee Structure</h3>
+          <p>₹20,000 - ₹1,50,000 / Year</p>
+        </div>
+        <div class="info-card">
+          <h3>Degree Type</h3>
+          <p>Commerce & Finance Degree</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Key Specializations</h2>
+      <div class="tag-container">
+        <span class="tag">Accounting & Finance</span>
+        <span class="tag">Taxation & Auditing</span>
+        <span class="tag">Banking & Insurance</span>
+        <span class="tag">E-Commerce</span>
+      </div>
+
+      <h2 class="section-title">Core Subjects Covered</h2>
+      <ul class="list-items">
+        <li>Financial Accounting & Corporate Law</li>
+        <li>Income Tax Law & Goods and Services Tax (GST)</li>
+        <li>Cost & Management Accounting</li>
+        <li>Auditing & Business Mathematics</li>
+      </ul>
+
+      <h2 class="section-title">Career Roles & Opportunities</h2>
+      <ul class="list-items">
+        <li>Chartered Accountant / Accountant</li>
+        <li>Financial Analyst</li>
+        <li>Taxation Consultant</li>
+        <li>Auditor</li>
+      </ul>
+    </section>
+<body> <a href="bcom.html" target="_top">b com page</a>  </body>
+  </div>
+
+
+
+    <!-- PAGE 2: M.TECH -->
+    <section class="course-page">
+      <span class="page-tag-label no-print">&lt;page: 2&gt;</span>
+      <div class="page-header">
+        <div>
+          <h1>M.Tech</h1>
+          <p>Master of Technology</p>
+        </div>
+        <span class="badge badge-pg">Postgraduate</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>Duration</h3>
+          <p>2 Years (4 Semesters)</p>
+        </div>
+        <div class="info-card">
+          <h3>Eligibility Criteria</h3>
+          <p>B.Tech / B.E. Degree (GATE Score)</p>
+        </div>
+        <div class="info-card">
+          <h3>Estimated Fee Structure</h3>
+          <p>₹1,20,000 - ₹3,50,000 / Year</p>
+        </div>
+        <div class="info-card">
+          <h3>Degree Type</h3>
+          <p>Advanced Research & Technical Degree</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Key Specializations</h2>
+      <div class="tag-container">
+        <span class="tag">VLSI & Microelectronics</span>
+        <span class="tag">Structural Engineering</span>
+        <span class="tag">Data Science & AI</span>
+        <span class="tag">Thermal & Energy Systems</span>
+        <span class="tag">Robotics & Automation</span>
+      </div>
+
+      <h2 class="section-title">Core Subjects Covered</h2>
+      <ul class="list-items">
+        <li>Advanced Algorithms & Optimization</li>
+        <li>Neural Networks & Deep Learning</li>
+        <li>Embedded Systems & Microcontrollers</li>
+        <li>Research Methodology & Thesis Writing</li>
+      </ul>
+
+      <h2 class="section-title">Career Roles & Opportunities</h2>
+      <ul class="list-items">
+        <li>Senior Research & Development (R&D) Engineer</li>
+        <li>Technical Lead & Solution Architect</li>
+        <li>University Professor / Researcher</li>
+      </ul>
+    </section>
+
+    <!-- PAGE BREAK TAG / DIV -->
+  <body> <a href="mtech.html" target="_top">mtech page</a>  </body>
+
+    
+    <!-- PAGE 4: BCA -->
+    <section class="course-page">
+      <span class="page-tag-label no-print">&lt;page: 4&gt;</span>
+      <div class="page-header">
+        <div>
+          <h1>BCA</h1>
+          <p>Bachelor of Computer Applications</p>
+        </div>
+        <span class="badge badge-ug">Undergraduate</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>Duration</h3>
+          <p>3 Years (6 Semesters)</p>
+        </div>
+        <div class="info-card">
+          <h3>Eligibility Criteria</h3>
+          <p>10+2 in Any Stream (Maths Preferred)</p>
+        </div>
+        <div class="info-card">
+          <h3>Estimated Fee Structure</h3>
+          <p>₹50,000 - ₹2,00,000 / Year</p>
+        </div>
+        <div class="info-card">
+          <h3>Degree Type</h3>
+          <p>Computer Applications Degree</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Key Specializations</h2>
+      <div class="tag-container">
+        <span class="tag">Web Development</span>
+        <span class="tag">Cloud Computing</span>
+        <span class="tag">Cyber Security</span>
+        <span class="tag">Mobile App Development</span>
+        <span class="tag">Data Analytics</span>
+      </div>
+
+      <h2 class="section-title">Core Subjects Covered</h2>
+      <ul class="list-items">
+        <li>Programming in C, C++, and Java</li>
+        <li>Database Management Systems (DBMS)</li>
+        <li>Web Technologies (HTML/CSS/JS)</li>
+        <li>Operating Systems & Computer Networks</li>
+      </ul>
+
+      <h2 class="section-title">Career Roles & Opportunities</h2>
+      <ul class="list-items">
+        <li>Full Stack Web Developer</li>
+        <li>Software Developer</li>
+        <li>Database Administrator (DBA)</li>
+        <li>System Analyst & Tester</li>
+      </ul>
+    </section>
+
+    <!-- PAGE BREAK TAG / DIV -->
+    <div style="break-after: page; page-break-after: always;"></div>
+
+    <!-- PAGE 5: B.PHARMA -->
+    <section class="course-page">
+      <span class="page-tag-label no-print">&lt;page: 5&gt;</span>
+      <div class="page-header">
+        <div>
+          <h1>B.Pharma</h1>
+          <p>Bachelor of Pharmacy</p>
+        </div>
+        <span class="badge badge-ug">Undergraduate</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>Duration</h3>
+          <p>4 Years (8 Semesters)</p>
+        </div>
+        <div class="info-card">
+          <h3>Eligibility Criteria</h3>
+          <p>10+2 with PCB or PCM (Min 50% Marks)</p>
+        </div>
+        <div class="info-card">
+          <h3>Estimated Fee Structure</h3>
+          <p>₹80,000 - ₹3,00,000 / Year</p>
+        </div>
+        <div class="info-card">
+          <h3>Degree Type</h3>
+          <p>Professional Healthcare Degree</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Key Specializations</h2>
+      <div class="tag-container">
+        <span class="tag">Pharmaceutics</span>
+        <span class="tag">Pharmacology</span>
+        <span class="tag">Pharmaceutical Chemistry</span>
+        <span class="tag">Pharmacognosy</span>
+        <span class="tag">Quality Assurance</span>
+      </div>
+
+      <h2 class="section-title">Core Subjects Covered</h2>
+      <ul class="list-items">
+        <li>Human Anatomy & Physiology</li>
+        <li>Pharmaceutical Analysis & Organic Chemistry</li>
+        <li>Medicinal Chemistry & Biochemistry</li>
+        <li>Novel Drug Delivery Systems</li>
+      </ul>
+
+      <h2 class="section-title">Career Roles & Opportunities</h2>
+      <ul class="list-items">
+        <li>Drug Regulatory Officer / Inspector</li>
+        <li>Quality Control (QC) Specialist</li>
+        <li>Community / Hospital Pharmacist</li>
+        <li>Medical Writer & Clinical Researcher</li>
+      </ul>
+    </section>
+
+    <!-- PAGE BREAK TAG / DIV -->
+    <div style="break-after: page; page-break-after: always;"></div>
+
+    <!-- PAGE 6: B.COM -->
+    <section class="course-page">
+      <span class="page-tag-label no-print">&lt;page: 6&gt;</span>
+      <div class="page-header">
+        <div>
+          <h1>B.Com</h1>
+          <p>Bachelor of Commerce</p>
+        </div>
+        <span class="badge badge-ug">Undergraduate</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>Duration</h3>
+          <p>3 Years (6 Semesters)</p>
+        </div>
+        <div class="info-card">
+          <h3>Eligibility Criteria</h3>
+          <p>10+2 in Commerce / Science Stream</p>
+        </div>
+        <div class="info-card">
+          <h3>Estimated Fee Structure</h3>
+          <p>₹20,000 - ₹1,50,000 / Year</p>
+        </div>
+        <div class="info-card">
+          <h3>Degree Type</h3>
+          <p>Commerce & Finance Degree</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Key Specializations</h2>
+      <div class="tag-container">
+        <span class="tag">Accounting & Finance</span>
+        <span class="tag">Taxation & Auditing</span>
+        <span class="tag">Banking & Insurance</span>
+        <span class="tag">E-Commerce</span>
+      </div>
+
+      <h2 class="section-title">Core Subjects Covered</h2>
+      <ul class="list-items">
+        <li>Financial Accounting & Corporate Law</li>
+        <li>Income Tax Law & Goods and Services Tax (GST)</li>
+        <li>Cost & Management Accounting</li>
+        <li>Auditing & Business Mathematics</li>
+      </ul>
+
+      <h2 class="section-title">Career Roles & Opportunities</h2>
+      <ul class="list-items">
+        <li>Chartered Accountant / Accountant</li>
+        <li>Financial Analyst</li>
+        <li>Taxation Consultant</li>
+        <li>Auditor</li>
+      </ul>
+    </section>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Tech Fourth Year - Engineering Branches</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1b2a;
+            color: #e0e1dd;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Background Graphic Elements */
+        .bg-graphic {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.12;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(circle at 15% 20%, #4ea8de 0%, transparent 35%),
+                radial-gradient(circle at 85% 80%, #7209b7 0%, transparent 35%),
+                linear-gradient(45deg, #1b263b 25%, transparent 25%),
+                linear-gradient(135deg, #1b263b 25%, transparent 25%);
+            background-size: 100% 100%, 100% 100%, 50px 50px, 50px 50px;
+            background-position: 0 0, 0 0, 0 0, 25px 25px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 40px;
+            background: rgba(27, 38, 59, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #4ea8de, #7209b7);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            background: linear-gradient(90deg, #4ea8de, #79c0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #8d99ae;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: #4ea8de;
+            border-left: 4px solid #4ea8de;
+            padding-left: 12px;
+        }
+
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .branch-card {
+            background: rgba(13, 27, 42, 0.7);
+            border: 1px solid rgba(78, 168, 222, 0.2);
+            border-radius: 10px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .branch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #4ea8de, transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(78, 168, 222, 0.6);
+            box-shadow: 0 10px 25px rgba(78, 168, 222, 0.15);
+            background: rgba(27, 38, 59, 0.95);
+        }
+
+        .branch-card:hover::before {
+            opacity: 1;
+        }
+
+        .branch-code {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .branch-desc {
+            font-size: 0.9rem;
+            color: #adb5bd;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Graphic Layer -->
+    <div class="bg-graphic"></div>
+
+    <div class="container">
+        <header>
+            <h1>Bachelor of Technology</h1>
+            <div class="subtitle">Fourth Year Curriculum & Specializations</div>
+        </header>
+
+        <div class="section-title">Engineering Disciplines</div>
+
+        <div class="branches-grid">
+            <div class="branch-card">
+                <div class="branch-code">CSE</div>
+                <div class="branch-desc">Computer Science & Engineering focuses on core algorithms, software development, advanced data structures, and complex computing system architectures.</div>
+            </div>
+            
+            <div class="branch-card">
+                <div class="branch-code">CSE (AIML)</div>
+                <div class="branch-desc">Artificial Intelligence & Machine Learning concentrates on neural networks, deep learning models, pattern recognition, and intelligent automation systems.</div>
+            </div>
+            
+            <div class="branch-card">
+                <div class="branch-code">CSE (DS)</div>
+                <div class="branch-desc">Data Science deals with big data analytics, statistical modeling, data mining, and deriving actionable predictive insights from complex datasets.</div>
+            </div>
+            
+            <div class="branch-card">
+                <div class="branch-code">CSE (IOT)</div>
+                <div class="branch-desc">Internet of Things explores interconnected smart devices, embedded systems, sensor networks, cloud connectivity, and edge computing.</div>
+            </div>
+            
+            <div class="branch-card">
+                <div class="branch-code">IT</div>
+                <div class="branch-desc">Information Technology emphasizes enterprise software solutions, network administration, database management, and robust system integration.</div>
+            </div>
+            
+            <div class="branch-card">
+                <div class="branch-code">MECHANICAL</div>
+                <div class="branch-desc">Mechanical Engineering covers advanced thermal systems, robotics, manufacturing processes, machine design, and fluid mechanics.</div>
+            </div>
+            
+            <div class="branch-card">
+                <div class="branch-code">ECE</div>
+                <div class="branch-desc">Electronics & Communication Engineering focuses on VLSI design, wireless communication systems, signal processing, and embedded electronics.</div>
+            </div>
+            
+            <div class="branch-card">
+                <div class="branch-code">CIVIL</div>
+                <div class="branch-desc">Civil Engineering involves structural analysis, geotechnical engineering, construction management, and modern sustainable infrastructure development.</div>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2026 Academic Department Overview
+        </footer>
+    </div>
+<script></script>
+  <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="cse 4rth year subject.html" target="_top">cse 4rth year subject</a></div>
+</body>
+</html>

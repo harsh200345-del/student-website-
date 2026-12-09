@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBA Specializations</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #64748b;
+        }
+
+        /* Container grid for 5 responsive columns */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Card Container */
+        .branch-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid #4f46e5;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .branch-title {
+            font-size: 1.35rem;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .branch-desc {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .skills-header {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .skills-list {
+            list-style-type: none;
+            margin-bottom: 25px;
+        }
+
+        .skills-list li {
+            font-size: 0.85rem;
+            background-color: #f1f5f9;
+            color: #334155;
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-right: 6px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        /* Apply Now Button */
+        .apply-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #4f46e5;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 12px 0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .apply-btn:hover {
+            background-color: #4338ca;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bachelor of Business Administration (BBA)</h1>
+        <p>Select your management track to build leadership and business skills</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Column 1: Marketing -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Marketing</h2>
+                <p class="branch-desc">Focuses on market research, consumer psychology, brand development, promotional strategies, and digital marketing techniques.</p>
+                
+                <div class="skills-header">Core Topics</div>
+                <ul class="skills-list">
+                    <li>Brand Management</li>
+                    <li>Digital Marketing</li>
+                    <li>Consumer Behavior</li>
+                    <li>Sales Strategy</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for BBA in Marketing')">Apply Now</button>
+        </div>
+
+        <!-- Column 2: Finance -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Finance</h2>
+                <p class="branch-desc">Covers corporate financial management, investment strategies, banking systems, financial modeling, and risk evaluation.</p>
+                
+                <div class="skills-header">Core Topics</div>
+                <ul class="skills-list">
+                    <li>Financial Analysis</li>
+                    <li>Investment Banking</li>
+                    <li>Portfolio Management</li>
+                    <li>Corporate Finance</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for BBA in Finance')">Apply Now</button>
+        </div>
+
+        <!-- Column 3: HR Management -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Human Resource Management</h2>
+                <p class="branch-desc">Focuses on talent acquisition, organizational behavior, employee relations, performance assessment, and labor laws.</p>
+                
+                <div class="skills-header">Core Topics</div>
+                <ul class="skills-list">
+                    <li>Talent Acquisition</li>
+                    <li>Organizational Behavior</li>
+                    <li>Labor Legislation</li>
+                    <li>Performance Mgmt</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for BBA in Human Resource Management')">Apply Now</button>
+        </div>
+
+        <!-- Column 4: International Business -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">International Business</h2>
+                <p class="branch-desc">Prepares students for global trade operations, cross-cultural management, import-export policies, and international finance.</p>
+                
+                <div class="skills-header">Core Topics</div>
+                <ul class="skills-list">
+                    <li>Global Trade Laws</li>
+                    <li>Import-Export Logistics</li>
+                    <li>Cross-Cultural Mgmt</li>
+                    <li>Forex Markets</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for BBA in International Business')">Apply Now</button>
+        </div>
+
+        <!-- Column 5: Entrepreneurship -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Entrepreneurship</h2>
+                <p class="branch-desc">Designed for aspiring founders and innovators, focusing on business plan creation, venture capital funding, scalability, and startup management.</p>
+                
+                <div class="skills-header">Core Topics</div>
+                <ul class="skills-list">
+                    <li>Business Model Design</li>
+                    <li>Venture Capital</li>
+                    <li>Innovation & Growth</li>
+                    <li>Startup Law</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for BBA in Entrepreneurship')">Apply Now</button>
+        </div>
+
+    </div>
+<script></script>
+<div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="bba 1st year subject.html" target="_top">bba 1st year subject </a></div>  
+</body>
+</html>

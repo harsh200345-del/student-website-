@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Com 2nd Year Syllabus & Resources</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --practical-bg: #dcfce7;
+            --practical-text: #166534;
+            --theory-bg: #e0f2fe;
+            --theory-text: #075985;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        /* Search Filter */
+        .search-container {
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--secondary-color);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 32px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 800px;
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        /* Subject Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-practical {
+            background-color: var(--practical-bg);
+            color: var(--practical-text);
+        }
+
+        .badge-theory {
+            background-color: var(--theory-bg);
+            color: var(--theory-text);
+        }
+
+        .spec-tag {
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.85rem;
+        }
+
+        /* Action Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-notes {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+
+        .btn-notes:hover {
+            background-color: #dbeafe;
+        }
+
+        .btn-lecture {
+            background-color: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-lecture:hover {
+            background-color: #fee2e2;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 10px;
+            margin: 24px 0 16px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>B.Com 2nd Year Subject Directory</h1>
+        <p class="subtitle">Comprehensive curriculum, specializations, video lectures, and PDF study notes</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="subjectSearch" class="search-input" placeholder="🔍 Search subject name, code, or specialization..." onkeyup="filterSubjects()">
+    </div>
+
+    <!-- SEMESTER 3 -->
+    <h2 class="section-title">Semester III</h2>
+    <div class="table-responsive">
+        <table id="sem3Table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Subject Name</th>
+                    <th>Specialization Track</th>
+                    <th>Type</th>
+                    <th>Lectures</th>
+                    <th>Study Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>BC301</strong></td>
+                    <td>Corporate Accounting</td>
+                    <td><span class="spec-tag">Accounting & Finance</span></td>
+                    <td><span class="badge badge-practical">Theory + Practical</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=bcom+2nd+year+corporate+accounting+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=bcom+2nd+year+corporate+accounting+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BC302</strong></td>
+                    <td>Company Law</td>
+                    <td><span class="spec-tag">Corporate Law</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=bcom+2nd+year+company+law+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=bcom+2nd+year+company+law+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BC303</strong></td>
+                    <td>Income Tax Law & Practice</td>
+                    <td><span class="spec-tag">Taxation</span></td>
+                    <td><span class="badge badge-practical">Theory + Practical</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=bcom+2nd+year+income+tax+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=bcom+2nd+year+income+tax+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BC304</strong></td>
+                    <td>Principles of Marketing</td>
+                    <td><span class="spec-tag">Marketing</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=bcom+principles+of+marketing+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=bcom+principles+of+marketing+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BC305</strong></td>
+                    <td>Computer Applications in Business</td>
+                    <td><span class="spec-tag">IT & E-Commerce</span></td>
+                    <td><span class="badge badge-practical">Practical (Lab)</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=computer+applications+in+business+bcom+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=computer+applications+in+business+bcom+practical+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 Lab Manual</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SEMESTER 4 -->
+    <h2 class="section-title">Semester IV</h2>
+    <div class="table-responsive">
+        <table id="sem4Table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Subject Name</th>
+                    <th>Specialization Track</th>
+                    <th>Type</th>
+                    <th>Lectures</th>
+                    <th>Study Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>BC401</strong></td>
+                    <td>Cost Accounting</td>
+                    <td><span class="spec-tag">Accounting & Finance</span></td>
+                    <td><span class="badge badge-practical">Theory + Practical</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=bcom+2nd+year+cost+accounting+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=bcom+2nd+year+cost+accounting+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BC402</strong></td>
+                    <td>Business Mathematics & Statistics</td>
+                    <td><span class="spec-tag">Analytics / Core</span></td>
+                    <td><span class="badge badge-practical">Theory + Practical</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=bcom+business+mathematics+and+statistics+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=bcom+business+mathematics+and+statistics+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BC403</strong></td>
+                    <td>Financial Management</td>
+                    <td><span class="spec-tag">Finance</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=bcom+financial+management+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=bcom+financial+management+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BC404</strong></td>
+                    <td>Human Resource Management</td>
+                    <td><span class="spec-tag">HR & Management</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=bcom+human+resource+management+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=bcom+human+resource+management+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td><strong>BC405</strong></td>
+                    <td>E-Commerce & Digital Marketing</td>
+                    <td><span class="spec-tag">IT & Marketing</span></td>
+                    <td><span class="badge badge-practical">Practical (Lab)</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=bcom+e-commerce+and+digital+marketing+lectures" target="_blank" rel="noopener noreferrer" class="btn btn-lecture">▶ Watch Video</a></td>
+                    <td><a href="https://www.google.com/search?q=bcom+e-commerce+and+digital+marketing+notes+pdf" target="_blank" rel="noopener noreferrer" class="btn btn-notes">📄 Lab Manual</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function filterSubjects() {
+        const input = document.getElementById('subjectSearch').value.toLowerCase();
+        const rows = document.querySelectorAll('tbody tr');
+
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = text.includes(input) ? '' : 'none';
+        });
+    }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Com 2nd Year Teacher Portal - AKTU</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-emerald-900 text-white shadow-lg py-6 px-6 mb-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">AKTU B.Com 2nd Year Teacher Portal</h1>
+                <p class="text-emerald-200 text-xs sm:text-sm mt-1">Dr. A.P.J. Abdul Kalam Technical University — Faculty Resource Management</p>
+            </div>
+            <span class="bg-emerald-800 text-emerald-100 text-xs px-3 py-1 rounded-full font-medium border border-emerald-700">B.Com 2nd Year (Sem III & IV)</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-8 pb-12">
+        <!-- Form Section -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 lg:col-span-1">
+            <h2 class="text-xl font-semibold mb-6 text-emerald-900 border-b pb-2">Upload Resources</h2>
+            <form id="resourceForm" class="space-y-4">
+                <!-- Teacher Name Column -->
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Teacher Name</label>
+                    <input type="text" id="teacherName" required placeholder="e.g., Dr. R. Sharma" class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+                </div>
+
+                <!-- Subject Column (B.Com 2nd Year AKTU) -->
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Subject</label>
+                    <select id="subject" required class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-emerald-500 outline-none bg-white text-sm">
+                        <option value="">Select B.Com 2nd Year Subject...</option>
+                        <optgroup label="Semester III">
+                            <option value="BCOM-301: Company Law">BCOM-301: Company Law</option>
+                            <option value="BCOM-302: Cost Accounting">BCOM-302: Cost Accounting</option>
+                            <option value="BCOM-303: Business Mathematics">BCOM-303: Business Mathematics</option>
+                            <option value="BCOM-304: Information Technology in Business">BCOM-304: Information Technology in Business</option>
+                        </optgroup>
+                        <optgroup label="Semester IV">
+                            <option value="BCOM-401: Income Tax Law and Accounts">BCOM-401: Income Tax Law and Accounts</option>
+                            <option value="BCOM-402: Fundamentals of Marketing">BCOM-402: Fundamentals of Marketing</option>
+                            <option value="BCOM-403: Auditing">BCOM-403: Auditing</option>
+                            <option value="BCOM-404: Financial Management">BCOM-404: Financial Management</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Unit Column -->
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Unit</label>
+                    <select id="unit" required class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-emerald-500 outline-none bg-white text-sm">
+                        <option value="">Select Unit...</option>
+                        <option value="Unit I">Unit I</option>
+                        <option value="Unit II">Unit II</option>
+                        <option value="Unit III">Unit III</option>
+                        <option value="Unit IV">Unit IV</option>
+                        <option value="Unit V">Unit V</option>
+                    </select>
+                </div>
+
+                <!-- Notes Column -->
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Notes (PDF/Document URL)</label>
+                    <input type="url" id="notesLink" required placeholder="https://example.com/notes.pdf" class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+                </div>
+
+                <!-- Lecture Column (Optional) -->
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Lecture Video URL <span class="text-gray-400 font-normal">(Optional)</span></label>
+                    <input type="url" id="lectureLink" placeholder="https://youtube.com/watch?v=..." class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-emerald-900 text-white font-bold py-3 rounded-lg hover:bg-emerald-800 transition text-sm shadow-sm">
+                    Publish Resource
+                </button>
+            </form>
+        </section>
+
+        <!-- Repository Section -->
+        <section class="lg:col-span-2 flex flex-col">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 flex-1 flex flex-col">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b pb-2 gap-3">
+                    <h2 class="text-xl font-semibold text-emerald-900">Uploaded Resource Repository</h2>
+                    <!-- Filter -->
+                    <select id="filterSubject" class="text-sm border border-gray-300 rounded-lg p-2 outline-none focus:ring-2 focus:ring-emerald-500 bg-white max-w-xs">
+                        <option value="">All Subjects</option>
+                        <option value="BCOM-301: Company Law">BCOM-301: Company Law</option>
+                        <option value="BCOM-302: Cost Accounting">BCOM-302: Cost Accounting</option>
+                        <option value="BCOM-303: Business Mathematics">BCOM-303: Business Mathematics</option>
+                        <option value="BCOM-304: Information Technology in Business">BCOM-304: Information Technology in Business</option>
+                        <option value="BCOM-401: Income Tax Law and Accounts">BCOM-401: Income Tax Law and Accounts</option>
+                        <option value="BCOM-402: Fundamentals of Marketing">BCOM-402: Fundamentals of Marketing</option>
+                        <option value="BCOM-403: Auditing">BCOM-403: Auditing</option>
+                        <option value="BCOM-404: Financial Management">BCOM-404: Financial Management</option>
+                    </select>
+                </div>
+                <div id="repo" class="space-y-4 overflow-y-auto max-h-[600px] pr-2">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const form = document.getElementById('resourceForm');
+        const repo = document.getElementById('repo');
+        const filterSubject = document.getElementById('filterSubject');
+        let resources = JSON.parse(localStorage.getItem('bcom_2nd_year_resources')) || [];
+
+        function updateRepo() {
+            repo.innerHTML = '';
+            const selectedFilter = filterSubject.value;
+            const filteredResources = selectedFilter ? resources.filter(r => r.subject === selectedFilter) : resources;
+
+            if (filteredResources.length === 0) {
+                repo.innerHTML = `
+                    <div class="text-center py-16 text-gray-400">
+                        <p class="text-base font-medium">No resources uploaded yet.</p>
+                        <p class="text-xs mt-1">Use the form on the left to add unit-wise notes and lectures.</p>
+                    </div>`;
+                return;
+            }
+
+            filteredResources.forEach((r) => {
+                const originalIndex = resources.indexOf(r);
+                const card = document.createElement('div');
+                card.className = 'border border-gray-200 rounded-xl p-4 bg-gray-50 flex justify-between items-start hover:shadow-md transition';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="bg-emerald-100 text-emerald-900 text-xs font-semibold px-2.5 py-0.5 rounded-full">${r.subject}</span>
+                            <span class="bg-teal-100 text-teal-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">${r.unit}</span>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1">Faculty: <span class="font-medium text-gray-700">${r.teacherName}</span> | Date: ${r.date}</div>
+                        <div class="mt-3 flex items-center gap-3 text-xs">
+                            <a href="${r.notesLink}" target="_blank" class="text-emerald-700 font-semibold hover:underline flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">
+                                📄 View Notes
+                            </a>
+                            ${r.lectureLink ? `
+                            <a href="${r.lectureLink}" target="_blank" class="text-teal-700 font-semibold hover:underline flex items-center gap-1 bg-teal-50 px-2.5 py-1 rounded border border-teal-200">
+                                ▶ Watch Lecture
+                            </a>` : ''}
+                        </div>
+                    </div>
+                    <button onclick="remove(${originalIndex})" class="text-gray-400 hover:text-red-600 text-xs font-medium px-2 py-1 rounded transition shrink-0">Delete</button>
+                `;
+                repo.appendChild(card);
+            });
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const resource = {
+                teacherName: document.getElementById('teacherName').value,
+                subject: document.getElementById('subject').value,
+                unit: document.getElementById('unit').value,
+                notesLink: document.getElementById('notesLink').value,
+                lectureLink: document.getElementById('lectureLink').value,
+                date: new Date().toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })
+            };
+            resources.unshift(resource);
+            localStorage.setItem('bcom_2nd_year_resources', JSON.stringify(resources));
+            form.reset();
+            updateRepo();
+        });
+
+        function remove(index) {
+            if (confirm('Are you sure you want to delete this resource?')) {
+                resources.splice(index, 1);
+                localStorage.setItem('bcom_2nd_year_resources', JSON.stringify(resources));
+                updateRepo();
+            }
+        }
+
+        filterSubject.addEventListener('change', updateRepo);
+
+        updateRepo();
+    </script>
+      <button><a href="bcom 3rd year subject.html" target="_top">bcom 3rd year subject</a>  </button></div>
+</body>
+</html>

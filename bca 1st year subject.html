@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BCA 1st Year Syllabus & Learning Hub</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #0d9488;
+      --secondary-hover: #0f766e;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.75rem;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin: 0 0 16px 0;
+      font-size: 0.95rem;
+    }
+
+    .instruction-box {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 24px;
+    }
+
+    .sem-title {
+      font-size: 1.25rem;
+      color: #1e40af;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+      margin: 32px 0 16px 0;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+      padding: 12px 16px;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-theory {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-practical {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-spec {
+      background-color: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-link:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-notes {
+      background-color: var(--secondary);
+    }
+
+    .btn-notes:hover {
+      background-color: var(--secondary-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>BCA 1st Year Subjects & Resources</h1>
+    <p class="subtitle">Curriculum overview featuring specialization tracks, theory, practical labs, notes, and video lecture links.</p>
+
+    <div class="instruction-box">
+      <strong>💡 Tip:</strong> All buttons below are linked to active learning resources. To replace them with your custom Google Drive files, swap out the <code>href="..."</code> URLs inside the HTML code.
+    </div>
+
+    <!-- Semester 1 -->
+    <div class="sem-title">Semester 1</div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Subject Code</th>
+            <th>Subject Name</th>
+            <th>Type</th>
+            <th>Specialization</th>
+            <th>Study Notes</th>
+            <th>Video Lectures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BCA-101</strong></td>
+            <td>Computer Fundamentals & Information Technology</td>
+            <td><span class="badge badge-theory">Theory</span></td>
+            <td><span class="badge badge-spec">Core Track</span></td>
+            <td><a href="https://www.geeksforgeeks.org/computer-fundamentals-tutorial/" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📄 PDF Notes</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=computer+fundamentals+and+information+technology+full+course" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Playlist</a></td>
+          </tr>
+          <tr>
+            <td><strong>BCA-102</strong></td>
+            <td>Programming Principles using C</td>
+            <td><span class="badge badge-theory">Theory</span></td>
+            <td><span class="badge badge-spec">Core Track</span></td>
+            <td><a href="https://www.geeksforgeeks.org/c-programming-language/" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📄 PDF Notes</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=c+programming+full+course+for+beginners" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Playlist</a></td>
+          </tr>
+          <tr>
+            <td><strong>BCA-103</strong></td>
+            <td>Discrete Mathematics</td>
+            <td><span class="badge badge-theory">Theory</span></td>
+            <td><span class="badge badge-spec">Core Track</span></td>
+            <td><a href="https://www.geeksforgeeks.org/discrete-mathematics-tutorial/" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📄 PDF Notes</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=discrete+mathematics+playlist" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Playlist</a></td>
+          </tr>
+          <tr>
+            <td><strong>BCA-104</strong></td>
+            <td>Technical Communication & Soft Skills</td>
+            <td><span class="badge badge-theory">Theory</span></td>
+            <td><span class="badge badge-spec">Core Track</span></td>
+            <td><a href="https://www.tutorialspoint.com/effective_communication/index.htm" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📄 PDF Notes</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=technical+communication+and+soft+skills" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Playlist</a></td>
+          </tr>
+          <tr>
+            <td><strong>BCA-101P</strong></td>
+            <td>Office Automation & PC Software Lab</td>
+            <td><span class="badge badge-practical">Practical</span></td>
+            <td><span class="badge badge-spec">Core Track</span></td>
+            <td><a href="https://www.tutorialspoint.com/ms_office/index.htm" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📗 Lab Manual</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=ms+office+automation+tutorial" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Practical Demos</a></td>
+          </tr>
+          <tr>
+            <td><strong>BCA-102P</strong></td>
+            <td>C Programming Lab</td>
+            <td><span class="badge badge-practical">Practical</span></td>
+            <td><span class="badge badge-spec">Core Track</span></td>
+            <td><a href="https://www.geeksforgeeks.org/c-programs-gq/" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📗 Lab Manual</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=c+programming+lab+practical+programs" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Practical Demos</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Semester 2 -->
+    <div class="sem-title">Semester 2</div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Subject Code</th>
+            <th>Subject Name</th>
+            <th>Type</th>
+            <th>Specialization</th>
+            <th>Study Notes</th>
+            <th>Video Lectures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BCA-201</strong></td>
+            <td>Data Structures using C</td>
+            <td><span class="badge badge-theory">Theory</span></td>
+            <td><span class="badge badge-spec">Core Track</span></td>
+            <td><a href="https://www.geeksforgeeks.org/data-structures/" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📄 PDF Notes</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=data+structures+using+c+playlist" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Playlist</a></td>
+          </tr>
+          <tr>
+            <td><strong>BCA-202</strong></td>
+            <td>Database Management Systems (DBMS)</td>
+            <td><span class="badge badge-theory">Theory</span></td>
+            <td><span class="badge badge-spec">Core Track</span></td>
+            <td><a href="https://www.geeksforgeeks.org/dbms/" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📄 PDF Notes</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=dbms+full+course+playlist" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Playlist</a></td>
+          </tr>
+          <tr>
+            <td><strong>BCA-203</strong></td>
+            <td>Object-Oriented Programming with C++</td>
+            <td><span class="badge badge-theory">Theory</span></td>
+            <td><span class="badge badge-spec">Core Track</span></td>
+            <td><a href="https://www.geeksforgeeks.org/c-plus-plus/" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📄 PDF Notes</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=cpp+object+oriented+programming+playlist" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Playlist</a></td>
+          </tr>
+          <tr>
+            <td><strong>BCA-204A</strong></td>
+            <td>Introduction to Artificial Intelligence & ML</td>
+            <td><span class="badge badge-theory">Theory</span></td>
+            <td><span class="badge badge-spec">AI & Data Science</span></td>
+            <td><a href="https://www.geeksforgeeks.org/artificial-intelligence-an-introduction/" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📄 PDF Notes</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=introduction+to+artificial+intelligence+and+machine+learning" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Playlist</a></td>
+          </tr>
+          <tr>
+            <td><strong>BCA-204B</strong></td>
+            <td>Fundamentals of Cyber Security</td>
+            <td><span class="badge badge-theory">Theory</span></td>
+            <td><span class="badge badge-spec">Cyber Security</span></td>
+            <td><a href="https://www.geeksforgeeks.org/cyber-security-tutorial/" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📄 PDF Notes</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=cyber+security+fundamentals+playlist" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Playlist</a></td>
+          </tr>
+          <tr>
+            <td><strong>BCA-201P</strong></td>
+            <td>Data Structures Lab</td>
+            <td><span class="badge badge-practical">Practical</span></td>
+            <td><span class="badge badge-spec">Core Track</span></td>
+            <td><a href="https://www.geeksforgeeks.org/data-structure-gq/" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📗 Lab Manual</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=data+structures+practical+lab" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Practical Demos</a></td>
+          </tr>
+          <tr>
+            <td><strong>BCA-202P</strong></td>
+            <td>DBMS (SQL) Lab</td>
+            <td><span class="badge badge-practical">Practical</span></td>
+            <td><span class="badge badge-spec">Core Track</span></td>
+            <td><a href="https://www.w3schools.com/sql/" target="_blank" rel="noopener noreferrer" class="btn-link btn-notes">📗 Lab Manual</a></td>
+            <td><a href="https://www.youtube.com/results?search_query=sql+practical+lab+tutorial" target="_blank" rel="noopener noreferrer" class="btn-link">▶️ Practical Demos</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+html_content = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA 1st Year Teacher Portal - AKTU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+
+    <header class="bg-indigo-900 text-white shadow-lg py-6 px-6 mb-8">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-3xl font-bold">AKTU BCA 1st Year Teacher Portal</h1>
+            <p class="text-indigo-200 mt-2">Manage and share curriculum resources</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-8 pb-12">
+        <!-- Input Form -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200">
+            <h2 class="text-xl font-semibold mb-6 text-indigo-900 border-b pb-2">Upload Resources</h2>
+            <form id="resourceForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Teacher Name</label>
+                    <input type="text" id="teacherName" required class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Subject</label>
+                    <select id="subject" required class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <option value="BCA 101: Computer Fundamentals & Programming">BCA 101: Computer Fundamentals & Programming</option>
+                        <option value="BCA 102: Mathematics">BCA 102: Mathematics</option>
+                        <option value="BCA 103: Principle of Management">BCA 103: Principle of Management</option>
+                        <option value="BCA 104: Business Communication">BCA 104: Business Communication</option>
+                        <option value="BCA 105: Introduction to Computers & IT">BCA 105: Introduction to Computers & IT</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Unit</label>
+                    <select id="unit" required class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <option value="Unit 1">Unit 1</option>
+                        <option value="Unit 2">Unit 2</option>
+                        <option value="Unit 3">Unit 3</option>
+                        <option value="Unit 4">Unit 4</option>
+                        <option value="Unit 5">Unit 5</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Notes Link (URL)</label>
+                    <input type="url" id="notesLink" required placeholder="https://drive.google.com/..." class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Lecture Link (Optional)</label>
+                    <input type="url" id="lectureLink" placeholder="https://youtube.com/..." class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <button type="submit" class="w-full bg-indigo-700 text-white font-bold py-3 rounded-lg hover:bg-indigo-800 transition">Publish</button>
+            </form>
+        </section>
+
+        <!-- Repository Display -->
+        <section class="lg:col-span-2">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200">
+                <h2 class="text-xl font-semibold mb-6 text-indigo-900 border-b pb-2">Resource Repository</h2>
+                <div id="repo" class="space-y-4">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById('resourceForm');
+        const repo = document.getElementById('repo');
+        let resources = JSON.parse(localStorage.getItem('bca_resources')) || [];
+
+        function updateRepo() {
+            repo.innerHTML = resources.map((r, i) => `
+                <div class="border rounded-xl p-4 bg-gray-50 flex justify-between items-start">
+                    <div>
+                        <div class="font-bold text-indigo-800">${r.subject}</div>
+                        <div class="text-sm text-gray-600">${r.unit} | ${r.teacherName}</div>
+                        <div class="mt-2 space-x-2">
+                            <a href="${r.notesLink}" target="_blank" class="text-blue-600 font-medium text-sm hover:underline">View Notes</a>
+                            ${r.lectureLink ? `<a href="${r.lectureLink}" target="_blank" class="text-green-600 font-medium text-sm hover:underline">View Lecture</a>` : ''}
+                        </div>
+                    </div>
+                    <button onclick="remove(${i})" class="text-red-500 text-sm hover:underline">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const resource = {
+                teacherName: document.getElementById('teacherName').value,
+                subject: document.getElementById('subject').value,
+                unit: document.getElementById('unit').value,
+                notesLink: document.getElementById('notesLink').value,
+                lectureLink: document.getElementById('lectureLink').value,
+            };
+            resources.unshift(resource);
+            localStorage.setItem('bca_resources', JSON.stringify(resources));
+            form.reset();
+            updateRepo();
+        });
+
+        function remove(index) {
+            resources.splice(index, 1);
+            localStorage.setItem('bca_resources', JSON.stringify(resources));
+            updateRepo();
+        }
+
+        updateRepo();
+    </script>
+     <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="bca 2nd year subject.html" target="_top">bca 2nd year subject</a></div>
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mechanical Engineering 4th Year Academic & Lab Resource Portal</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent-me: #ea580c;
+      --accent-blue: #2563eb;
+      --accent-green: #16a34a;
+      --accent-purple: #9333ea;
+      --accent-amber: #d97706;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #334155;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 30px 15px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-banner {
+      text-align: center;
+      background: linear-gradient(135deg, var(--accent-me), var(--primary));
+      color: #ffffff;
+      padding: 35px 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      margin-bottom: 35px;
+    }
+
+    .header-banner h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .header-banner p {
+      font-size: 15px;
+      color: #ffedd5;
+    }
+
+    .sem-heading {
+      font-size: 20px;
+      color: var(--primary);
+      margin: 35px 0 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sem-heading::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background-color: var(--accent-me);
+      border-radius: 3px;
+    }
+
+    .table-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border-color);
+      overflow-x: auto;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 900px;
+    }
+
+    thead {
+      background-color: #f1f5f9;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    th {
+      padding: 16px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #475569;
+    }
+
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .section-row-header {
+      background-color: #f1f5f9;
+    }
+
+    .section-row-header td {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 12px 18px;
+      border-top: 2px solid var(--border-color);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .badge-core {
+      background-color: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-elective {
+      background-color: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge-lab {
+      background-color: #f3e8ff;
+      color: #7e22ce;
+    }
+
+    /* Action Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-notes {
+      background-color: #eff6ff;
+      color: var(--accent-blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-notes:hover {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-lecture {
+      background-color: #f0fdf4;
+      color: var(--accent-green);
+      border: 1px solid #bbf7d0;
+    }
+
+    .btn-lecture:hover {
+      background-color: var(--accent-green);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2);
+    }
+
+    .btn-lab {
+      background-color: #faf5ff;
+      color: var(--accent-purple);
+      border: 1px solid #e9d5ff;
+    }
+
+    .btn-lab:hover {
+      background-color: var(--accent-purple);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(147, 51, 234, 0.2);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Header Banner -->
+    <div class="header-banner">
+      <h1>Mechanical Engineering (ME)</h1>
+      <p>4th Year Academic Resource & Practical Portal (Semesters VII & VIII)</p>
+    </div>
+
+    <!-- SEMESTER 7 SECTION -->
+    <h2 class="sem-heading">Semester VII - Core Theory, Electives & Practical Labs</h2>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 10%;">Code</th>
+            <th style="width: 35%;">Subject / Lab Title</th>
+            <th style="width: 15%;">Type</th>
+            <th style="width: 20%;">Notes / Lab Manual</th>
+            <th style="width: 20%;">Video Lectures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Theory Subjects -->
+          <tr>
+            <td><strong>ME701</strong></td>
+            <td>CAD/CAM & Automation</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=CAD+CAM+and+Automation+Notes+PDF+Mechanical+Engineering" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=CAD+CAM+and+Automation+Full+Course+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>ME702</strong></td>
+            <td>Power Plant Engineering</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Power+Plant+Engineering+Notes+PDF+Mechanical+Engineering" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Power+Plant+Engineering+Full+Course+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>ME703</strong></td>
+            <td>Mechanical Vibrations & Noise Control</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Mechanical+Vibrations+and+Noise+Control+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Mechanical+Vibrations+Full+Course+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>ME704</strong></td>
+            <td>Automobile Engineering & Electric Vehicles</td>
+            <td><span class="badge badge-elective">Elective I</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Automobile+Engineering+Notes+PDF+Mechanical" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Automobile+Engineering+Full+Course+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>ME705</strong></td>
+            <td>Renewable Energy Resources</td>
+            <td><span class="badge badge-elective">Elective II</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Renewable+Energy+Resources+Notes+PDF+Mechanical" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Renewable+Energy+Resources+Lectures+Mechanical" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+
+          <!-- Practical Labs Section -->
+          <tr class="section-row-header">
+            <td colspan="5">🧪 Practical Laboratories & Projects (Semester VII)</td>
+          </tr>
+          <tr>
+            <td><strong>ME706L</strong></td>
+            <td>CAD/CAM & FEA Simulation Lab (ANSYS / SolidWorks)</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=CAD+CAM+Simulation+Lab+Manual+ANSYS+SolidWorks+PDF" target="_blank" class="btn btn-lab">🧪 Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=ANSYS+SolidWorks+Simulation+Lab+Tutorials" target="_blank" class="btn btn-lecture">▶ Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>ME707L</strong></td>
+            <td>IC Engines & Energy Systems Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=IC+Engines+Energy+Systems+Lab+Manual+PDF" target="_blank" class="btn btn-lab">🧪 Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=IC+Engine+Performance+Testing+Lab+Experiments" target="_blank" class="btn btn-lecture">▶ Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>ME708P</strong></td>
+            <td>Major Project Stage-I & Industrial Training</td>
+            <td><span class="badge badge-lab">Project / Seminar</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Mechanical+Major+Project+Synopsis+and+Report+Format+PDF" target="_blank" class="btn btn-notes">📄 Project Guidelines</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Mechanical+Engineering+Final+Year+Project+Ideas" target="_blank" class="btn btn-lecture">▶ Project Guidance</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SEMESTER 8 SECTION -->
+    <h2 class="sem-heading">Semester VIII - Advanced Electives & Dissertation</h2>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 10%;">Code</th>
+            <th style="width: 35%;">Subject / Lab Title</th>
+            <th style="width: 15%;">Type</th>
+            <th style="width: 20%;">Notes / Lab Manual</th>
+            <th style="width: 20%;">Video Lectures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Theory Subjects -->
+          <tr>
+            <td><strong>ME801</strong></td>
+            <td>Total Quality Management & Industrial Engineering</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Total+Quality+Management+and+Industrial+Engineering+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Total+Quality+Management+Full+Course+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>ME802</strong></td>
+            <td>Advanced Manufacturing Technology & Additive Manufacturing</td>
+            <td><span class="badge badge-elective">Elective III</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Advanced+Manufacturing+Technology+Notes+PDF+Mechanical" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Advanced+Manufacturing+Technology+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>ME803</strong></td>
+            <td>Computational Fluid Dynamics (CFD)</td>
+            <td><span class="badge badge-elective">Open Elective</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Computational+Fluid+Dynamics+Notes+PDF+Mechanical" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Computational+Fluid+Dynamics+Full+Course+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+
+          <!-- Practical / Final Project Header -->
+          <tr class="section-row-header">
+            <td colspan="5">🎓 Final Dissertation & Viva (Semester VIII)</td>
+          </tr>
+          <tr>
+            <td><strong>ME804P</strong></td>
+            <td>Major Project Stage-II / Dissertation</td>
+            <td><span class="badge badge-lab">Final Project</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Mechanical+Engineering+Final+Year+Project+Report+Format+PDF" target="_blank" class="btn btn-notes">📄 Report Format PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=How+to+present+Mechanical+final+year+project" target="_blank" class="btn btn-lecture">▶ Presentation Guide</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>ME805V</strong></td>
+            <td>Comprehensive Mechanical Technical Viva-Voce</td>
+            <td><span class="badge badge-lab">Viva / Evaluation</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Mechanical+Engineering+Technical+Viva+Voce+Questions+PDF" target="_blank" class="btn btn-notes">📄 Viva Prep Notes</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Mechanical+Engineering+Technical+Viva+Questions" target="_blank" class="btn btn-lecture">▶ Viva Video Prep</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>© 2026 Mechanical Engineering Department Academic Portal | Dynamic Real-Time Resource Links</p>
+    </div>
+
+  </div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU Mechanical Engineering 4th Year - Faculty & Study Portal</title>
+    <style>
+        :root {
+            --primary-color: #003366; /* AKTU Academic Blue Theme */
+            --secondary-color: #f4f6f9;
+            --border-color: #d1d5db;
+            --text-color: #1f2937;
+            --accent-color: #2563eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        header span {
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 950px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+            margin-bottom: 25px;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        /* Form Controls */
+        form label {
+            display: block;
+            margin-top: 14px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        form select, form input[type="text"], form input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .upload-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 20px;
+            width: 100%;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .upload-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Data Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-theory {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .badge-practical {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        a.action-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a.action-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Dr. A.P.J. Abdul Kalam Technical University (AKTU)</h1>
+        <span>Mechanical Engineering 4th Year Portal</span>
+    </header>
+
+    <div class="container">
+        <div class="grid-layout">
+            
+            <!-- Left Column: Teacher Upload Panel -->
+            <div>
+                <div class="card">
+                    <h2>Faculty Upload Portal (4th Year Mechanical)</h2>
+                    <form id="uploadForm">
+                        <label for="category">Subject Category:</label>
+                        <select id="category" name="category" required>
+                            <option value="Theory">Theory Subject</option>
+                            <option value="Practical">Practical / Project</option>
+                        </select>
+
+                        <label for="subject">Select AKTU Mechanical Subject:</label>
+                        <select id="subject" name="subject" required>
+                            <optgroup label="Semester 7 Core & Electives (ME)">
+                                <option value="KME-701: Computer-Aided Design & Manufacturing (CAD/CAM)">KME-701: CAD/CAM</option>
+                                <option value="KME-702: Finite Element Methods (FEM)">KME-702: Finite Element Methods (FEM)</option>
+                                <option value="KME-071: Power Plant Engineering">KME-071: Power Plant Engineering</option>
+                                <option value="KME-072: Operations Research">KME-072: Operations Research</option>
+                            </optgroup>
+                            <optgroup label="Semester 8 Core & Electives (ME)">
+                                <option value="KME-801: Automobile Engineering">KME-801: Automobile Engineering</option>
+                                <option value="KOE-081: Digital Image Processing">KOE-081: Digital Image Processing</option>
+                            </optgroup>
+                            <optgroup label="Practical / Project / Training">
+                                <option value="KME-751: CAD/CAM Lab">KME-751: CAD/CAM Lab</option>
+                                <option value="KME-752: Finite Element Analysis (FEA) Lab">KME-752: FEA Lab</option>
+                                <option value="KME-851: Mechanical Major Project / Dissertation">KME-851: Major Project / Dissertation</option>
+                                <option value="KME-852: Industrial Training Seminar">KME-852: Industrial Training Seminar</option>
+                            </optgroup>
+                        </select>
+
+                        <label for="contentType">Material Type:</label>
+                        <select id="contentType" name="contentType" required>
+                            <option value="Lecture Notes (PDF)">Lecture Notes (PDF)</option>
+                            <option value="Lecture Slides (PPT)">Lecture Slides (PPT)</option>
+                            <option value="Video Recording Link">Video Recording Link</option>
+                            <option value="Project Guidelines / Manual">Project Guidelines / Code Manual</option>
+                        </select>
+
+                        <label for="title">Topic / Unit Name:</label>
+                        <input type="text" id="title" name="title" placeholder="e.g., Unit-1 Geometric Modeling Notes" required>
+
+                        <label for="fileInput">Choose File or Provide Link:</label>
+                        <input type="file" id="fileInput" name="fileInput">
+
+                        <button type="submit" class="upload-btn">Upload & Publish Material</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Uploaded Resources Display Tables -->
+            <div>
+                <!-- Theory Section -->
+                <div class="card">
+                    <h2>📚 AKTU 4th Year ME - Theory Subject Notes & Lectures</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code & Subject</th>
+                                <th>Type</th>
+                                <th>Description / Title</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="theoryTableBody">
+                            <tr>
+                                <td><strong>KME-701</strong><br>CAD/CAM</td>
+                                <td><span class="badge badge-theory">Theory</span></td>
+                                <td>Unit-1: Transformations & Wireframe Modeling (PDF)</td>
+                                <td><a href="#" class="action-link">Download</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>KME-702</strong><br>Finite Element Methods</td>
+                                <td><span class="badge badge-theory">Theory</span></td>
+                                <td>Unit-2: 1D Element Shape Functions Video Link</td>
+                                <td><a href="#" class="action-link">Watch</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>KME-071</strong><br>Power Plant Engineering</td>
+                                <td><span class="badge badge-theory">Theory</span></td>
+                                <td>Module 3: Steam Generator & Turbine Cycles Slides (PPT)</td>
+                                <td><a href="#" class="action-link">Download</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Practical Section -->
+                <div class="card">
+                    <h2>💻 AKTU 4th Year ME - Practical & Project Materials</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Lab Code & Name</th>
+                                <th>Type</th>
+                                <th>Experiment / Project Title</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="practicalTableBody">
+                            <tr>
+                                <td><strong>KME-751</strong><br>CAD/CAM Lab</td>
+                                <td><span class="badge badge-practical">Practical</span></td>
+                                <td>Experiment 1: 3D Part Modeling & Assembly using SolidWorks</td>
+                                <td><a href="#" class="action-link">View Manual</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>KME-851</strong><br>Major Project</td>
+                                <td><span class="badge badge-practical">Practical</span></td>
+                                <td>Mechanical Capstone Project Report Formatting Guidelines</td>
+                                <td><a href="#" class="action-link">Download PDF</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // JavaScript handling interactive table update on form submission
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const category = document.getElementById('category').value;
+            const subject = document.getElementById('subject').value;
+            const contentType = document.getElementById('contentType').value;
+            const title = document.getElementById('title').value;
+
+            const tableBodyId = category === 'Theory' ? 'theoryTableBody' : 'practicalTableBody';
+            const targetTable = document.getElementById(tableBodyId);
+
+            const subjectCode = subject.split(':')[0];
+            const subjectName = subject.split(':')[1];
+
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td><strong>${subjectCode}</strong><br>${subjectName}</td>
+                <td><span class="badge ${category === 'Theory' ? 'badge-theory' : 'badge-practical'}">${category}</span></td>
+                <td>${title} (${contentType})</td>
+                <td><a href="#" class="action-link">Access File</a></td>
+            `;
+
+            targetTable.prepend(newRow);
+            alert('Study material successfully uploaded to the AKTU Mechanical 4th Year portal!');
+            document.getElementById('uploadForm').reset();
+        });
+    </script>
+    <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="civil 4rth year subject.html" target="_top">civil 4rth year subject</a></div>  
+</body>
+</html>

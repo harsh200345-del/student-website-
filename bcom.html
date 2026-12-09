@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Com Specializations</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #64748b;
+        }
+
+        /* Container grid for 6 responsive columns */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        /* Card Container */
+        .branch-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid #2563eb;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .branch-title {
+            font-size: 1.35rem;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .branch-desc {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .skills-header {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .skills-list {
+            list-style-type: none;
+            margin-bottom: 25px;
+        }
+
+        .skills-list li {
+            font-size: 0.85rem;
+            background-color: #f1f5f9;
+            color: #334155;
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-right: 6px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        /* Apply Now Button */
+        .apply-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 12px 0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .apply-btn:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bachelor of Commerce (B.Com)</h1>
+        <p>Explore specialized tracks in finance, commerce, and digital trade</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Column 1: Accounting & Finance -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Accounting & Finance</h2>
+                <p class="branch-desc">Focuses on corporate financial management, advanced bookkeeping, auditing standards, cost control, and investment planning.</p>
+                
+                <div class="skills-header">Core Topics</div>
+                <ul class="skills-list">
+                    <li>Financial Accounting</li>
+                    <li>Cost Management</li>
+                    <li>Auditing</li>
+                    <li>Corporate Finance</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Com in Accounting & Finance')">Apply Now</button>
+        </div>
+
+        <!-- Column 2: Banking & Insurance -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Banking & Insurance</h2>
+                <p class="branch-desc">Covers commercial banking operations, risk assessment models, actuarial principles, wealth management, and insurance laws.</p>
+                
+                <div class="skills-header">Core Topics</div>
+                <ul class="skills-list">
+                    <li>Bank Management</li>
+                    <li>Risk Assessment</li>
+                    <li>Insurance Law</li>
+                    <li>Financial Markets</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Com in Banking & Insurance')">Apply Now</button>
+        </div>
+
+        <!-- Column 3: Marketing -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Marketing</h2>
+                <p class="branch-desc">Learn brand strategies, consumer behavior analysis, digital campaign planning, market research, and sales management.</p>
+                
+                <div class="skills-header">Core Topics</div>
+                <ul class="skills-list">
+                    <li>Consumer Behavior</li>
+                    <li>Digital Marketing</li>
+                    <li>Brand Strategy</li>
+                    <li>Market Research</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Com in Marketing')">Apply Now</button>
+        </div>
+
+        <!-- Column 4: Computer Applications / IT -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Computer Applications / IT</h2>
+                <p class="branch-desc">Blends traditional commerce with modern technology, focusing on financial software, database management, and business logic coding.</p>
+                
+                <div class="skills-header">Core Topics</div>
+                <ul class="skills-list">
+                    <li>Tally & ERP</li>
+                    <li>Database Management</li>
+                    <li>Business Analytics</li>
+                    <li>Web Concepts</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Com in Computer Applications / IT')">Apply Now</button>
+        </div>
+
+        <!-- Column 5: Taxation -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Taxation</h2>
+                <p class="branch-desc">Specializes in direct and indirect tax codes, GST compliance, tax planning strategies, corporate tax computation, and filing procedures.</p>
+                
+                <div class="skills-header">Core Topics</div>
+                <ul class="skills-list">
+                    <li>Direct Taxes (Income Tax)</li>
+                    <li>GST & Indirect Taxes</li>
+                    <li>Tax Planning</li>
+                    <li>Corporate Tax</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Com in Taxation')">Apply Now</button>
+        </div>
+
+        <!-- Column 6: E-Commerce -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">E-Commerce</h2>
+                <p class="branch-desc">Focuses on online retail models, digital payment gateways, web store management, logistics integration, and online marketplace strategies.</p>
+                
+                <div class="skills-header">Core Topics</div>
+                <ul class="skills-list">
+                    <li>Digital Store Management</li>
+                    <li>Payment Gateways</li>
+                    <li>Supply Chain & Logistics</li>
+                    <li>Digital Business Laws</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Com in E-Commerce')">Apply Now</button>
+        </div>
+
+    </div>
+
+</body>
+<script></script>
+     <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="bcom 1st year subject .html" target="_top">bcom 1st year subject </a></div>
+</html>

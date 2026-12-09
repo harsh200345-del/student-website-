@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU CSE - 3rd & 4th Semester Portal</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #0f172a;
+            --border-color: #e2e8f0;
+            --accent-practical: #059669;
+            --accent-theory: #2563eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            border: none;
+            background-color: #cbd5e1;
+            color: #334155;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .search-box {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            width: 250px;
+            outline: none;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 950px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .badge-theory { background-color: var(--accent-theory); }
+        .badge-practical { background-color: var(--accent-practical); }
+
+        .unit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .unit-item {
+            font-size: 0.85rem;
+            background: #f1f5f9;
+            padding: 6px 8px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .unit-links a {
+            color: #2563eb;
+            text-decoration: none;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+
+        .unit-links a:hover {
+            text-decoration: underline;
+        }
+
+        .upload-section {
+            background: #faf5ff;
+            border: 1px dashed #a855f7;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+        }
+
+        .upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .upload-form input, .upload-form select {
+            padding: 4px 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .upload-btn {
+            background-color: #9333ea;
+            color: white;
+            border: none;
+            padding: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .upload-btn:hover {
+            background-color: #7e22ce;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AKTU ECE Academic Portal</h1>
+        <p>3rd & 4th Semester | Theory & Practical Subjects | Direct Lecture & Notes Access</p>
+    </header>
+
+    <div class="controls">
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchTab('sem3')">3rd Semester</button>
+            <button class="tab-btn" onclick="switchTab('sem4')">4th Semester</button>
+        </div>
+        <input type="text" id="searchInput" class="search-box" placeholder="Search Subject or Code..." onkeyup="filterSubjects()">
+    </div>
+
+    <!-- SEMESTER 3 TABLE -->
+    <div id="sem3" class="tab-content active">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">Code</th>
+                        <th style="width: 20%;">Subject Name</th>
+                        <th style="width: 10%;">Type</th>
+                        <th style="width: 35%;">Unit-wise Notes & Video Lectures</th>
+                        <th style="width: 25%;">Teacher Portal (Upload Notes/Lectures)</th>
+                    </tr>
+                </thead>
+                <tbody id="sem3-body">
+                    <!-- Data Structures -->
+                    <tr data-code="KCS301">
+                        <td><strong>KCS301</strong></td>
+                        <td>Data Structures</td>
+                        <td><span class="badge badge-theory">Theory</span></td>
+                        <td>
+                            <div class="unit-list">
+                                <div class="unit-item">
+                                    <span>Unit 1: Introduction & Arrays</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Data+Structures+Unit+1" target="_blank" rel="noopener">Video</a> | 
+                                        <a href="#" class="notes-link">Notes PDF</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 2: Stacks & Queues</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Data+Structures+Unit+2" target="_blank" rel="noopener">Video</a> | 
+                                        <a href="#" class="notes-link">Notes PDF</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 3: Searching & Sorting</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Data+Structures+Unit+3" target="_blank" rel="noopener">Video</a> | 
+                                        <a href="#" class="notes-link">Notes PDF</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 4: Trees & Binary Search Trees</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Data+Structures+Unit+4" target="_blank" rel="noopener">Video</a> | 
+                                        <a href="#" class="notes-link">Notes PDF</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 5: Graphs & Hashing</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Data+Structures+Unit+5" target="_blank" rel="noopener">Video</a> | 
+                                        <a href="#" class="notes-link">Notes PDF</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="upload-section">
+                                <form class="upload-form" onsubmit="handleUpload(event, this)">
+                                    <select required>
+                                        <option value="">Select Target Unit</option>
+                                        <option value="1">Unit 1</option>
+                                        <option value="2">Unit 2</option>
+                                        <option value="3">Unit 3</option>
+                                        <option value="4">Unit 4</option>
+                                        <option value="5">Unit 5</option>
+                                    </select>
+                                    <input type="text" placeholder="YouTube Video URL" required>
+                                    <input type="file" accept=".pdf,.docx,.ppt" required>
+                                    <button type="submit" class="upload-btn">Upload Content</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- COA -->
+                    <tr data-code="KCS302">
+                        <td><strong>KCS302</strong></td>
+                        <td>Computer Organization & Architecture</td>
+                        <td><span class="badge badge-theory">Theory</span></td>
+                        <td>
+                            <div class="unit-list">
+                                <div class="unit-item">
+                                    <span>Unit 1: Functional Units & Buses</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+COA+Unit+1" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 2: Arithmetic Logic Unit</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+COA+Unit+2" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 3: The Control Unit</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+COA+Unit+3" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 4: Memory System</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+COA+Unit+4" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 5: I/O Organization</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+COA+Unit+5" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="upload-section">
+                                <form class="upload-form" onsubmit="handleUpload(event, this)">
+                                    <select required>
+                                        <option value="">Select Target Unit</option>
+                                        <option value="1">Unit 1</option>
+                                        <option value="2">Unit 2</option>
+                                        <option value="3">Unit 3</option>
+                                        <option value="4">Unit 4</option>
+                                        <option value="5">Unit 5</option>
+                                    </select>
+                                    <input type="text" placeholder="YouTube Video URL" required>
+                                    <input type="file" accept=".pdf,.docx,.ppt" required>
+                                    <button type="submit" class="upload-btn">Upload Content</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- DSTL -->
+                    <tr data-code="KCS303">
+                        <td><strong>KCS303</strong></td>
+                        <td>Discrete Structures & Theory of Logic</td>
+                        <td><span class="badge badge-theory">Theory</span></td>
+                        <td>
+                            <div class="unit-list">
+                                <div class="unit-item">
+                                    <span>Unit 1: Set Theory & Relations</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+DSTL+Unit+1" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 2: Algebraic Structures</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+DSTL+Unit+2" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 3: Posets & Lattices</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+DSTL+Unit+3" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 4: Propositional Logic</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+DSTL+Unit+4" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 5: Recurrence Relations</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+DSTL+Unit+5" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="upload-section">
+                                <form class="upload-form" onsubmit="handleUpload(event, this)">
+                                    <select required>
+                                        <option value="">Select Target Unit</option>
+                                        <option value="1">Unit 1</option>
+                                        <option value="2">Unit 2</option>
+                                        <option value="3">Unit 3</option>
+                                        <option value="4">Unit 4</option>
+                                        <option value="5">Unit 5</option>
+                                    </select>
+                                    <input type="text" placeholder="YouTube Video URL" required>
+                                    <input type="file" accept=".pdf,.docx,.ppt" required>
+                                    <button type="submit" class="upload-btn">Upload Content</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- PRACTICALS (3rd Sem) -->
+                    <tr data-code="KCS351">
+                        <td><strong>KCS351</strong></td>
+                        <td>Data Structures Lab</td>
+                        <td><span class="badge badge-practical">Practical</span></td>
+                        <td>
+                            <div class="unit-list">
+                                <div class="unit-item">
+                                    <span>Lab Experiments & Code Manual</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Data+Structures+Lab+experiments" target="_blank" rel="noopener">Video Playlist</a> | <a href="#">Lab Manual</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="upload-section">
+                                <form class="upload-form" onsubmit="handleUpload(event, this)">
+                                    <input type="text" placeholder="Practical Playlist URL" required>
+                                    <input type="file" accept=".pdf,.docx" required>
+                                    <button type="submit" class="upload-btn">Upload Lab Content</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-code="KCS352">
+                        <td><strong>KCS352</strong></td>
+                        <td>Computer Organization Lab</td>
+                        <td><span class="badge badge-practical">Practical</span></td>
+                        <td>
+                            <div class="unit-list">
+                                <div class="unit-item">
+                                    <span>Lab Experiments & Simulation</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+COA+Lab+experiments" target="_blank" rel="noopener">Video Playlist</a> | <a href="#">Lab Manual</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="upload-section">
+                                <form class="upload-form" onsubmit="handleUpload(event, this)">
+                                    <input type="text" placeholder="Practical Playlist URL" required>
+                                    <input type="file" accept=".pdf,.docx" required>
+                                    <button type="submit" class="upload-btn">Upload Lab Content</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-code="KCS353">
+                        <td><strong>KCS353</strong></td>
+                        <td>Web Designing Workshop Lab</td>
+                        <td><span class="badge badge-practical">Practical</span></td>
+                        <td>
+                            <div class="unit-list">
+                                <div class="unit-item">
+                                    <span>HTML/CSS/JS Project Experiments</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Web+Designing+Workshop+Lab" target="_blank" rel="noopener">Video Playlist</a> | <a href="#">Lab Manual</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="upload-section">
+                                <form class="upload-form" onsubmit="handleUpload(event, this)">
+                                    <input type="text" placeholder="Practical Playlist URL" required>
+                                    <input type="file" accept=".pdf,.docx" required>
+                                    <button type="submit" class="upload-btn">Upload Lab Content</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SEMESTER 4 TABLE -->
+    <div id="sem4" class="tab-content">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">Code</th>
+                        <th style="width: 20%;">Subject Name</th>
+                        <th style="width: 10%;">Type</th>
+                        <th style="width: 35%;">Unit-wise Notes & Video Lectures</th>
+                        <th style="width: 25%;">Teacher Portal (Upload Notes/Lectures)</th>
+                    </tr>
+                </thead>
+                <tbody id="sem4-body">
+                    <!-- Operating Systems -->
+                    <tr data-code="KCS401">
+                        <td><strong>KCS401</strong></td>
+                        <td>Operating Systems</td>
+                        <td><span class="badge badge-theory">Theory</span></td>
+                        <td>
+                            <div class="unit-list">
+                                <div class="unit-item">
+                                    <span>Unit 1: Introduction & System Calls</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Operating+System+Unit+1" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 2: Process Management & CPU Scheduling</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Operating+System+Unit+2" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 3: Deadlocks & Synchronization</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Operating+System+Unit+3" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 4: Memory Management</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Operating+System+Unit+4" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 5: File Systems & I/O</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Operating+System+Unit+5" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="upload-section">
+                                <form class="upload-form" onsubmit="handleUpload(event, this)">
+                                    <select required>
+                                        <option value="">Select Target Unit</option>
+                                        <option value="1">Unit 1</option>
+                                        <option value="2">Unit 2</option>
+                                        <option value="3">Unit 3</option>
+                                        <option value="4">Unit 4</option>
+                                        <option value="5">Unit 5</option>
+                                    </select>
+                                    <input type="text" placeholder="YouTube Video URL" required>
+                                    <input type="file" accept=".pdf,.docx,.ppt" required>
+                                    <button type="submit" class="upload-btn">Upload Content</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- TAFL -->
+                    <tr data-code="KCS402">
+                        <td><strong>KCS402</strong></td>
+                        <td>Theory of Automata & Formal Languages</td>
+                        <td><span class="badge badge-theory">Theory</span></td>
+                        <td>
+                            <div class="unit-list">
+                                <div class="unit-item">
+                                    <span>Unit 1: Finite Automata & DFA/NFA</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+TAFL+Unit+1" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 2: Regular Expressions & Languages</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+TAFL+Unit+2" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 3: Context-Free Grammars (CFG)</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+TAFL+Unit+3" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 4: Pushdown Automata (PDA)</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+TAFL+Unit+4" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 5: Turing Machines & Decidability</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+TAFL+Unit+5" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="upload-section">
+                                <form class="upload-form" onsubmit="handleUpload(event, this)">
+                                    <select required>
+                                        <option value="">Select Target Unit</option>
+                                        <option value="1">Unit 1</option>
+                                        <option value="2">Unit 2</option>
+                                        <option value="3">Unit 3</option>
+                                        <option value="4">Unit 4</option>
+                                        <option value="5">Unit 5</option>
+                                    </select>
+                                    <input type="text" placeholder="YouTube Video URL" required>
+                                    <input type="file" accept=".pdf,.docx,.ppt" required>
+                                    <button type="submit" class="upload-btn">Upload Content</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Python Programming -->
+                    <tr data-code="KNC402">
+                        <td><strong>KNC402</strong></td>
+                        <td>Python Programming</td>
+                        <td><span class="badge badge-theory">Theory</span></td>
+                        <td>
+                            <div class="unit-list">
+                                <div class="unit-item">
+                                    <span>Unit 1: Basics & Control Structures</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Python+Programming+Unit+1" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 2: Functions & Strings</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Python+Programming+Unit+2" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 3: Lists, Tuples & Dictionaries</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Python+Programming+Unit+3" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 4: Files & Exception Handling</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Python+Programming+Unit+4" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                                <div class="unit-item">
+                                    <span>Unit 5: Python Modules & OOPs</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Python+Programming+Unit+5" target="_blank" rel="noopener">Video</a> | <a href="#">Notes</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="upload-section">
+                                <form class="upload-form" onsubmit="handleUpload(event, this)">
+                                    <select required>
+                                        <option value="">Select Target Unit</option>
+                                        <option value="1">Unit 1</option>
+                                        <option value="2">Unit 2</option>
+                                        <option value="3">Unit 3</option>
+                                        <option value="4">Unit 4</option>
+                                        <option value="5">Unit 5</option>
+                                    </select>
+                                    <input type="text" placeholder="YouTube Video URL" required>
+                                    <input type="file" accept=".pdf,.docx,.ppt" required>
+                                    <button type="submit" class="upload-btn">Upload Content</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- PRACTICALS (4th Sem) -->
+                    <tr data-code="KCS451">
+                        <td><strong>KCS451</strong></td>
+                        <td>Operating Systems Lab</td>
+                        <td><span class="badge badge-practical">Practical</span></td>
+                        <td>
+                            <div class="unit-list">
+                                <div class="unit-item">
+                                    <span>Shell Scripting & CPU Algorithms Lab</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Operating+System+Lab+practical" target="_blank" rel="noopener">Video Playlist</a> | <a href="#">Lab Manual</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="upload-section">
+                                <form class="upload-form" onsubmit="handleUpload(event, this)">
+                                    <input type="text" placeholder="Practical Playlist URL" required>
+                                    <input type="file" accept=".pdf,.docx" required>
+                                    <button type="submit" class="upload-btn">Upload Lab Content</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-code="KCS453">
+                        <td><strong>KCS453</strong></td>
+                        <td>Python Programming Lab</td>
+                        <td><span class="badge badge-practical">Practical</span></td>
+                        <td>
+                            <div class="unit-list">
+                                <div class="unit-item">
+                                    <span>Python Practical Programs</span>
+                                    <span class="unit-links">
+                                        <a href="https://www.youtube.com/results?search_query=AKTU+Python+Lab+experiments" target="_blank" rel="noopener">Video Playlist</a> | <a href="#">Lab Manual</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="upload-section">
+                                <form class="upload-form" onsubmit="handleUpload(event, this)">
+                                    <input type="text" placeholder="Practical Playlist URL" required>
+                                    <input type="file" accept=".pdf,.docx" required>
+                                    <button type="submit" class="upload-btn">Upload Lab Content</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Tab Switcher
+        function switchTab(semId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(semId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Live Search Filter
+        function filterSubjects() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const activeTab = document.querySelector('.tab-content.active');
+            const rows = activeTab.querySelectorAll('tbody tr');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(input) ? '' : 'none';
+            });
+        }
+
+        // Teacher Content Upload Handler
+        function handleUpload(event, form) {
+            event.preventDefault();
+            
+            const inputs = form.querySelectorAll('input');
+            const select = form.querySelector('select');
+            
+            let targetUnit = select ? select.value : 'General';
+            let videoUrl = '';
+            let fileInput = null;
+
+            inputs.forEach(input => {
+                if (input.type === 'text') videoUrl = input.value;
+                if (input.type === 'file') fileInput = input;
+            });
+
+            const fileName = fileInput.files[0] ? fileInput.files[0].name : 'Uploaded File';
+
+            // Find subject container row
+            const row = form.closest('tr');
+            const unitList = row.querySelector('.unit-list');
+
+            if (select && select.value) {
+                // Find matching unit or append
+                const unitItems = unitList.querySelectorAll('.unit-item');
+                let targetItem = unitItems[parseInt(targetUnit) - 1];
+
+                if (targetItem) {
+                    const linksSpan = targetItem.querySelector('.unit-links');
+                    linksSpan.innerHTML = `
+                        <a href="${videoUrl}" target="_blank" rel="noopener">Video</a> | 
+                        <a href="#" title="${fileName}">Notes (${fileName})</a>
+                    `;
+                }
+            } else {
+                // Practical Upload logic
+                const newUnit = document.createElement('div');
+                newUnit.className = 'unit-item';
+                newUnit.innerHTML = `
+                    <span>Updated Lab Resource</span>
+                    <span class="unit-links">
+                        <a href="${videoUrl}" target="_blank" rel="noopener">Video Playlist</a> | 
+                        <a href="#">Manual (${fileName})</a>
+                    </span>
+                `;
+                unitList.appendChild(newUnit);
+            }
+
+            alert(`Successfully updated content for Unit/Lab ${targetUnit}! Links are now active.`);
+            form.reset();
+        }
+    </script>
+      <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="civil  2nd year.html" target="_top">civil  2nd year </a></div>
+</body>
+</html>

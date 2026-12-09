@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE 4th Year Academic & Lab Resource Portal</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent-blue: #2563eb;
+      --accent-green: #16a34a;
+      --accent-purple: #9333ea;
+      --accent-amber: #d97706;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #334155;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 30px 15px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-banner {
+      text-align: center;
+      background: linear-gradient(135deg, var(--accent-blue), var(--primary));
+      color: #ffffff;
+      padding: 35px 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      margin-bottom: 35px;
+    }
+
+    .header-banner h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .header-banner p {
+      font-size: 15px;
+      color: #dbeafe;
+    }
+
+    .sem-heading {
+      font-size: 20px;
+      color: var(--primary);
+      margin: 35px 0 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sem-heading::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background-color: var(--accent-blue);
+      border-radius: 3px;
+    }
+
+    .table-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border-color);
+      overflow-x: auto;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 900px;
+    }
+
+    thead {
+      background-color: #f1f5f9;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    th {
+      padding: 16px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #475569;
+    }
+
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .section-row-header {
+      background-color: #f1f5f9;
+    }
+
+    .section-row-header td {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 12px 18px;
+      border-top: 2px solid var(--border-color);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .badge-core {
+      background-color: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-elective {
+      background-color: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge-lab {
+      background-color: #f3e8ff;
+      color: #7e22ce;
+    }
+
+    /* Action Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-notes {
+      background-color: #eff6ff;
+      color: var(--accent-blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-notes:hover {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-lecture {
+      background-color: #f0fdf4;
+      color: var(--accent-green);
+      border: 1px solid #bbf7d0;
+    }
+
+    .btn-lecture:hover {
+      background-color: var(--accent-green);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2);
+    }
+
+    .btn-lab {
+      background-color: #faf5ff;
+      color: var(--accent-purple);
+      border: 1px solid #e9d5ff;
+    }
+
+    .btn-lab:hover {
+      background-color: var(--accent-purple);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(147, 51, 234, 0.2);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Header Banner -->
+    <div class="header-banner">
+      <h1>Computer Science & Engineering (CSE)</h1>
+      <p>4th Year Academic Resource & Practical Portal (Semesters VII & VIII)</p>
+    </div>
+
+    <!-- SEMESTER 7 SECTION -->
+    <h2 class="sem-heading">Semester VII - Core, Elective & Lab Subjects</h2>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 10%;">Code</th>
+            <th style="width: 35%;">Subject / Lab Title</th>
+            <th style="width: 15%;">Type</th>
+            <th style="width: 20%;">Notes / Lab Manual</th>
+            <th style="width: 20%;">Video Lectures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Theory Subjects -->
+          <tr>
+            <td><strong>CS701</strong></td>
+            <td>Cloud Computing & DevOps</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Cloud+Computing+and+DevOps+Notes+PDF+Computer+Science" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Cloud+Computing+and+DevOps+Full+Course+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CS702</strong></td>
+            <td>Machine Learning & Deep Learning</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Machine+Learning+and+Deep+Learning+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Machine+Learning+and+Deep+Learning+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CS703</strong></td>
+            <td>Information & Cyber Security</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Information+and+Cyber+Security+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Information+and+Cyber+Security+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CS704</strong></td>
+            <td>Distributed Systems & Grid Computing</td>
+            <td><span class="badge badge-elective">Elective I</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Distributed+Systems+Notes+PDF+Computer+Science" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Distributed+Systems+Full+Course+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CS705</strong></td>
+            <td>Natural Language Processing (NLP)</td>
+            <td><span class="badge badge-elective">Elective II</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Natural+Language+Processing+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Natural+Language+Processing+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+
+          <!-- Practical Labs Section -->
+          <tr class="section-row-header">
+            <td colspan="5">🧪 Practical Laboratories & Projects (Semester VII)</td>
+          </tr>
+          <tr>
+            <td><strong>CS706L</strong></td>
+            <td>Cloud Computing & DevOps Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Cloud+Computing+and+DevOps+Lab+Manual+PDF" target="_blank" class="btn btn-lab">🧪 Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Cloud+Computing+DevOps+Lab+Tutorials" target="_blank" class="btn btn-lecture">▶ Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CS707L</strong></td>
+            <td>Machine Learning & AI Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Machine+Learning+Lab+Manual+Python+PDF" target="_blank" class="btn btn-lab">🧪 Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Machine+Learning+Lab+Programs+Tutorial" target="_blank" class="btn btn-lecture">▶ Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CS708P</strong></td>
+            <td>Major Project Stage-I & Industrial Training</td>
+            <td><span class="badge badge-lab">Project / Seminar</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=CSE+Major+Project+Synopsis+and+Report+Format+PDF" target="_blank" class="btn btn-notes">📄 Project Guidelines</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=CSE+Final+Year+Project+Ideas+and+Implementation" target="_blank" class="btn btn-lecture">▶ Project Guidance</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SEMESTER 8 SECTION -->
+    <h2 class="sem-heading">Semester VIII - Advanced Electives & Dissertation</h2>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 10%;">Code</th>
+            <th style="width: 35%;">Subject / Lab Title</th>
+            <th style="width: 15%;">Type</th>
+            <th style="width: 20%;">Notes / Lab Manual</th>
+            <th style="width: 20%;">Video Lectures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Theory Subjects -->
+          <tr>
+            <td><strong>CS801</strong></td>
+            <td>Big Data Analytics & Hadoop</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Big+Data+Analytics+Notes+PDF+Computer+Science" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Big+Data+Analytics+Full+Course+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CS802</strong></td>
+            <td>Blockchain Architecture & Smart Contracts</td>
+            <td><span class="badge badge-elective">Elective III</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Blockchain+Technology+Notes+PDF+CSE" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Blockchain+Architecture+Full+Course" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CS803</strong></td>
+            <td>Quantum Computing Fundamentals</td>
+            <td><span class="badge badge-elective">Open Elective</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Quantum+Computing+Notes+PDF+CSE" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Quantum+Computing+Lectures+CSE" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+
+          <!-- Practical / Final Project Header -->
+          <tr class="section-row-header">
+            <td colspan="5">🎓 Final Dissertation & Viva (Semester VIII)</td>
+          </tr>
+          <tr>
+            <td><strong>CS804P</strong></td>
+            <td>Major Project Stage-II / Dissertation</td>
+            <td><span class="badge badge-lab">Final Project</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=CSE+Final+Year+Project+Report+Format+PDF" target="_blank" class="btn btn-notes">📄 Report Format PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=How+to+present+final+year+CSE+project" target="_blank" class="btn btn-lecture">▶ Presentation Guide</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CS805V</strong></td>
+            <td>Comprehensive CSE Technical Viva-Voce</td>
+            <td><span class="badge badge-lab">Viva / Evaluation</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=CSE+Technical+Viva+Voce+Questions+and+Answers+PDF" target="_blank" class="btn btn-notes">📄 Viva Prep Notes</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Computer+Science+Technical+Viva+Questions" target="_blank" class="btn btn-lecture">▶ Viva Video Prep</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>© 2026 CSE Department Academic Portal | Dynamic Real-Time Resource Links</p>
+    </div>
+
+  </div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU CSE 4th Year - Faculty & Study Portal</title>
+    <style>
+        :root {
+            --primary-color: #003366; /* AKTU Academic Blue Theme */
+            --secondary-color: #f4f6f9;
+            --border-color: #d1d5db;
+            --text-color: #1f2937;
+            --accent-color: #2563eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        header span {
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 950px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+            margin-bottom: 25px;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        /* Form Controls */
+        form label {
+            display: block;
+            margin-top: 14px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        form select, form input[type="text"], form input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .upload-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 20px;
+            width: 100%;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .upload-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Data Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-theory {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .badge-practical {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        a.action-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a.action-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Dr. A.P.J. Abdul Kalam Technical University (AKTU)</h1>
+        <h1>CSE 4th Year Faculty & Student Portal</h1>
+    </header>
+
+    <div class="container">
+        <div class="grid-layout">
+            
+            <!-- Left Column: Teacher Upload Panel -->
+            <div>
+                <div class="card">
+                    <h2>Faculty Upload Portal (4th Year CSE)</h2>
+                    <form id="uploadForm">
+                        <label for="category">Subject Category:</label>
+                        <select id="category" name="category" required>
+                            <option value="Theory">Theory Subject</option>
+                            <option value="Practical">Practical / Project</option>
+                        </select>
+
+                        <label for="subject">Select AKTU 4th Year Subject:</label>
+                        <select id="subject" name="subject" required>
+                            <optgroup label="Semester 7 Core & Electives">
+                                <option value="KCS-701: Artificial Intelligence">KCS-701: Artificial Intelligence</option>
+                                <option value="KCS-702: Cryptography & Network Security">KCS-702: Cryptography & Network Security</option>
+                                <option value="KOE-071: Cloud Computing">KOE-071: Cloud Computing</option>
+                                <option value="KCS-072: Big Data Analytics">KCS-072: Big Data Analytics</option>
+                            </optgroup>
+                            <optgroup label="Semester 8 Core & Electives">
+                                <option value="KCS-801: Distributed Systems">KCS-801: Distributed Systems</option>
+                                <option value="KOE-081: Digital Image Processing">KOE-081: Digital Image Processing</option>
+                            </optgroup>
+                            <optgroup label="Practical / Project / Training">
+                                <option value="KCS-751: Artificial Intelligence Lab">KCS-751: Artificial Intelligence Lab</option>
+                                <option value="KCS-752: Mobile Application Development Lab">KCS-752: Mobile Application Development Lab</option>
+                                <option value="KCS-851: Project Work / Dissertation">KCS-851: Project Work / Dissertation</option>
+                                <option value="KCS-852: Industrial Training Seminar">KCS-852: Industrial Training Seminar</option>
+                            </optgroup>
+                        </select>
+
+                        <label for="contentType">Material Type:</label>
+                        <select id="contentType" name="contentType" required>
+                            <option value="Lecture Notes (PDF)">Lecture Notes (PDF)</option>
+                            <option value="Lecture Slides (PPT)">Lecture Slides (PPT)</option>
+                            <option value="Video Recording Link">Video Recording Link</option>
+                            <option value="Project Guidelines / Manual">Project Guidelines / Manual</option>
+                        </select>
+
+                        <label for="title">Topic / Unit Name:</label>
+                        <input type="text" id="title" name="title" placeholder="e.g., Unit-1 Search Strategies Notes" required>
+
+                        <label for="fileInput">Choose File or Provide Link:</label>
+                        <input type="file" id="fileInput" name="fileInput">
+
+                        <button type="submit" class="upload-btn">Upload & Publish Material</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Uploaded Resources Display Tables -->
+            <div>
+                <!-- Theory Section -->
+                <div class="card">
+                    <h2>📚 AKTU 4th Year CSE - Theory Subject Notes & Lectures</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code & Subject</th>
+                                <th>Type</th>
+                                <th>Description / Title</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="theoryTableBody">
+                            <tr>
+                                <td><strong>KCS-701</strong><br>Artificial Intelligence</td>
+                                <td><span class="badge badge-theory">Theory</span></td>
+                                <td>Unit-1: Heuristic Search Techniques Notes (PDF)</td>
+                                <td><a href="#" class="action-link">Download</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>KCS-702</strong><br>Cryptography</td>
+                                <td><span class="badge badge-theory">Theory</span></td>
+                                <td>Unit-2: Symmetric & Asymmetric Encryption Video Link</td>
+                                <td><a href="#" class="action-link">Watch</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>KOE-071</strong><br>Cloud Computing</td>
+                                <td><span class="badge badge-theory">Theory</span></td>
+                                <td>Module 3: Virtualization Architecture Slides (PPT)</td>
+                                <td><a href="#" class="action-link">Download</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Practical Section -->
+                <div class="card">
+                    <h2>💻 AKTU 4th Year CSE - Practical & Project Materials</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Lab Code & Name</th>
+                                <th>Type</th>
+                                <th>Experiment / Project Title</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="practicalTableBody">
+                            <tr>
+                                <td><strong>KCS-751</strong><br>AI Lab</td>
+                                <td><span class="badge badge-practical">Practical</span></td>
+                                <td>Experiment 1: Implementation of A* Search Algorithm in Python</td>
+                                <td><a href="#" class="action-link">View Code</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>KCS-851</strong><br>Project Work</td>
+                                <td><span class="badge badge-practical">Practical</span></td>
+                                <td>Final Year Project Report Formatting Guidelines & Synopsis Template</td>
+                                <td><a href="#" class="action-link">Download PDF</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // JavaScript handling interactive table update on form submission
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const category = document.getElementById('category').value;
+            const subject = document.getElementById('subject').value;
+            const contentType = document.getElementById('contentType').value;
+            const title = document.getElementById('title').value;
+
+            const tableBodyId = category === 'Theory' ? 'theoryTableBody' : 'practicalTableBody';
+            const targetTable = document.getElementById(tableBodyId);
+
+            const subjectCode = subject.split(':')[0];
+            const subjectName = subject.split(':')[1];
+
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td><strong>${subjectCode}</strong><br>${subjectName}</td>
+                <td><span class="badge ${category === 'Theory' ? 'badge-theory' : 'badge-practical'}">${category}</span></td>
+                <td>${title} (${contentType})</td>
+                <td><a href="#" class="action-link">Access File</a></td>
+            `;
+
+            targetTable.prepend(newRow);
+            alert('Study material successfully uploaded to the AKTU 4th Year portal!');
+            document.getElementById('uploadForm').reset();
+        });
+    </script>
+     <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="cse (aiml)  4rth year subject.html" target="_top">cse (aiml)  4rth year subject</a></div>
+</body>
+</html>

@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Tech Civil Engineering (CE) - 1st Year Curriculum & Resource Sheet</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-theory-bg: #dbeafe;
+            --badge-theory-text: #1e40af;
+            --badge-practical-bg: #dcfce7;
+            --badge-practical-text: #166534;
+            --badge-spec-bg: #f3e8ff;
+            --badge-spec-text: #6b21a8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .header-section h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .header-section p {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .stat-card .val {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        .stat-card .lbl {
+            font-size: 0.825rem;
+            color: #cbd5e1;
+        }
+
+        .table-card {
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.925rem;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tr.sem-row {
+            background-color: #f8fafc;
+            border-top: 2px solid var(--border);
+        }
+
+        tr.sem-row td {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.975rem;
+            padding: 0.85rem 1rem;
+        }
+
+        tbody tr:hover:not(.sem-row) {
+            background-color: #f8fafc;
+        }
+
+        .subject-title {
+            font-weight: 600;
+            color: var(--text-main);
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .subject-code {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .subject-desc {
+            font-size: 0.825rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.28rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-theory {
+            background-color: var(--badge-theory-bg);
+            color: var(--badge-theory-text);
+        }
+
+        .badge-practical {
+            background-color: var(--badge-practical-bg);
+            color: var(--badge-practical-text);
+        }
+
+        .badge-spec {
+            background-color: var(--badge-spec-bg);
+            color: var(--badge-spec-text);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.45rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s ease-in-out;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn-lecture {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-lecture:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-notes {
+            background-color: #ffffff;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-notes:hover {
+            background-color: #f1f5f9;
+        }
+
+        /* Modal Overlay & Drawer */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 650px;
+            width: 100%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: modalFadeIn 0.2s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+        }
+
+        .modal-header h3 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+        }
+
+        .modal-close {
+            background: #e2e8f0;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: #cbd5e1;
+            color: var(--text-main);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            font-size: 0.925rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .topic-list {
+            margin-left: 1.25rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .topic-list li {
+            margin-bottom: 0.4rem;
+        }
+
+        .resource-box {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 0.9rem;
+            border-radius: 0 6px 6px 0;
+            margin-top: 1rem;
+        }
+
+        .resource-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.825rem;
+            margin-top: 0.4rem;
+        }
+
+        .resource-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            .header-section {
+                padding: 1.25rem;
+            }
+            .header-section h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="header-section">
+        <h1>M.Tech Civil Engineering (CE) — 1st Year Curriculum</h1>
+        <p>Complete 1st Year Layout: Core Theory, Specialization Tracks, Practical Labs & Resource Materials (Semesters 1 & 2)</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="val">1st Year</div>
+                <div class="lbl">Academic Stage</div>
+            </div>
+            <div class="stat-card">
+                <div class="val">Semesters 1 & 2</div>
+                <div class="lbl">Coverage</div>
+            </div>
+            <div class="stat-card">
+                <div class="val">Structures, Geotech & Transpo</div>
+                <div class="lbl">Specialization Tracks</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Curriculum Table Card -->
+    <div class="table-card">
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 14%;">Semester</th>
+                        <th style="width: 28%;">Subject Title & Code</th>
+                        <th style="width: 13%;">Subject Type</th>
+                        <th style="width: 19%;">Specialization Track</th>
+                        <th style="width: 13%;">Lectures</th>
+                        <th style="width: 13%;">Notes & Resources</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <!-- SEMESTER 1 -->
+                    <tr class="sem-row">
+                        <td colspan="6"> 1st Year — Semester I (Foundational Core & Advanced Analysis)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1st Year (Sem 1)</strong></td>
+                        <td>
+                            <span class="subject-title">Advanced Structural Analysis & Dynamics</span>
+                            <span class="subject-code">CE-501</span>
+                            <div class="subject-desc">Matrix Methods, Stiffness & Flexibility Matrix, Structural Dynamics</div>
+                        </td>
+                        <td><span class="badge badge-theory">Theory Subject</span></td>
+                        <td><span class="badge badge-spec">Structural Engineering</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('Advanced Structural Analysis & Dynamics (CE-501)', 'lecture')">
+                                Watch Lectures
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('Advanced Structural Analysis & Dynamics (CE-501)', 'notes')">
+                                 Get Notes
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>1st Year (Sem 1)</strong></td>
+                        <td>
+                            <span class="subject-title">Advanced Soil Mechanics & Foundation Design</span>
+                            <span class="subject-code">CE-503</span>
+                            <div class="subject-desc">Stress Distribution, Shear Strength, Deep Foundations & Pile Dynamics</div>
+                        </td>
+                        <td><span class="badge badge-theory">Theory Subject</span></td>
+                        <td><span class="badge badge-spec">Geotechnical Engineering</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('Advanced Soil Mechanics & Foundation Design (CE-503)', 'lecture')">
+                                 Watch Lectures
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('Advanced Soil Mechanics & Foundation Design (CE-503)', 'notes')">
+                                 Get Notes
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>1st Year (Sem 1)</strong></td>
+                        <td>
+                            <span class="subject-title">Highway Materials & Pavement Design</span>
+                            <span class="subject-code">CE-505</span>
+                            <div class="subject-desc">Flexible & Rigid Pavement Design, Bituminous Mixes, IRC Standards</div>
+                        </td>
+                        <td><span class="badge badge-theory">Theory Subject</span></td>
+                        <td><span class="badge badge-spec">Transportation Track</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('Highway Materials & Pavement Design (CE-505)', 'lecture')">
+                                 Watch Lectures
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('Highway Materials & Pavement Design (CE-505)', 'notes')">
+                                 Get Notes
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>1st Year (Sem 1)</strong></td>
+                        <td>
+                            <span class="subject-title">Advanced Concrete Testing & NDT Lab</span>
+                            <span class="subject-code">CE-507L</span>
+                            <div class="subject-desc">High-Performance Concrete, Non-Destructive Testing (Rebound Hammer, UPV)</div>
+                        </td>
+                        <td><span class="badge badge-practical">Practical Subject</span></td>
+                        <td><span class="badge badge-spec">Materials & Testing Lab</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('Advanced Concrete Testing & NDT Lab (CE-507L)', 'lecture')">
+                                 Lab Demos
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('Advanced Concrete Testing & NDT Lab (CE-507L)', 'notes')">
+                                 Lab Manuals
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>1st Year (Sem 1)</strong></td>
+                        <td>
+                            <span class="subject-title">Computational Methods & CAD in Civil Engineering Lab</span>
+                            <span class="subject-code">CE-509L</span>
+                            <div class="subject-desc">Numerical Methods in C++/Python, STAAD.Pro / ETABS Modeling</div>
+                        </td>
+                        <td><span class="badge badge-practical">Practical Subject</span></td>
+                        <td><span class="badge badge-spec">Computational Lab Track</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('Computational Methods & CAD Lab (CE-509L)', 'lecture')">
+                                 Software Demos
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('Computational Methods & CAD Lab (CE-509L)', 'notes')">
+                                 CAD Manuals
+                            </button>
+                        </td>
+                    </tr>
+
+                    <!-- SEMESTER 2 -->
+                    <tr class="sem-row">
+                        <td colspan="6"> 1st Year — Semester II (Specialized Modeling, Management & Environmental Engineering)</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>1st Year (Sem 2)</strong></td>
+                        <td>
+                            <span class="subject-title">Finite Element Method (FEM) in Civil Engineering</span>
+                            <span class="subject-code">CE-502</span>
+                            <div class="subject-desc">Discretization, Shape Functions, Isoparametric Formulations, Plate Bending</div>
+                        </td>
+                        <td><span class="badge badge-theory">Theory Subject</span></td>
+                        <td><span class="badge badge-spec">Computational Structures</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('Finite Element Method in Civil Engineering (CE-502)', 'lecture')">
+                                 Watch Lectures
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('Finite Element Method in Civil Engineering (CE-502)', 'notes')">
+                                 Get Notes
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>1st Year (Sem 2)</strong></td>
+                        <td>
+                            <span class="subject-title">Environmental Impact Assessment & Waste Management</span>
+                            <span class="subject-code">CE-504</span>
+                            <div class="subject-desc">EIA Methodologies, Solid Waste Treatment, Air/Water Quality Modeling</div>
+                        </td>
+                        <td><span class="badge badge-theory">Theory Subject</span></td>
+                        <td><span class="badge badge-spec">Environmental Track</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('Environmental Impact Assessment & Waste Management (CE-504)', 'lecture')">
+                                 Watch Lectures
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('Environmental Impact Assessment & Waste Management (CE-504)', 'notes')">
+                                 Get Notes
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>1st Year (Sem 2)</strong></td>
+                        <td>
+                            <span class="subject-title">Construction Planning, Management & BIM</span>
+                            <span class="subject-code">CE-506</span>
+                            <div class="subject-desc">PERT/CPM Networks, Primavera/MS Project, Building Information Modeling</div>
+                        </td>
+                        <td><span class="badge badge-theory">Theory Subject</span></td>
+                        <td><span class="badge badge-spec">Construction Management</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('Construction Planning Management & BIM (CE-506)', 'lecture')">
+                                 Watch Lectures
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('Construction Planning Management & BIM (CE-506)', 'notes')">
+                                 Get Notes
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>1st Year (Sem 2)</strong></td>
+                        <td>
+                            <span class="subject-title">Advanced Geotechnical & Environmental Engineering Lab</span>
+                            <span class="subject-code">CE-508L</span>
+                            <div class="subject-desc">Triaxial Shear Test, Dynamic Cone Penetration, Water Quality Analysis</div>
+                        </td>
+                        <td><span class="badge badge-practical">Practical Subject</span></td>
+                        <td><span class="badge badge-spec">Geotech & Environmental Lab</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('Advanced Geotechnical & Environmental Lab (CE-508L)', 'lecture')">
+                                 Lab Demos
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('Advanced Geotechnical & Environmental Lab (CE-508L)', 'notes')">
+                                 Lab Manuals
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>1st Year (Sem 2)</strong></td>
+                        <td>
+                            <span class="subject-title">GIS, Remote Sensing & Transportation Simulation Lab</span>
+                            <span class="subject-code">CE-510L</span>
+                            <div class="subject-desc">ArcGIS / QGIS Spatial Mapping, VISSIM / MX Road Traffic Modeling</div>
+                        </td>
+                        <td><span class="badge badge-practical">Practical Subject</span></td>
+                        <td><span class="badge badge-spec">Spatial & Traffic Lab</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('GIS & Transportation Simulation Lab (CE-510L)', 'lecture')">
+                                 Software Demos
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('GIS & Transportation Simulation Lab (CE-510L)', 'notes')">
+                                 Software Tutorials
+                            </button>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Overlay & Drawer -->
+<div class="modal-overlay" id="resourceModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="modalTitle">Subject Resource</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modalContent">
+            <!-- Injected by JavaScript -->
+        </div>
+    </div>
+</div>
+
+<script>
+    const resourceData = {
+        'Advanced Structural Analysis & Dynamics (CE-501)': {
+            lecture: {
+                title: " Video Lectures & Course Modules",
+                topics: [
+                    "Module 1: Direct Stiffness Method & Matrix Transformations",
+                    "Module 2: Flexibility Method for Indeterminate Beams & Frames",
+                    "Module 3: Single Degree of Freedom (SDOF) Dynamic Response",
+                    "Module 4: Multi-Degree of Freedom (MDOF) Eigenvalue Analysis",
+                    "Module 5: Earthquake Engineering & Response Spectrum Method"
+                ],
+                searchQuery: "Advanced Structural Analysis and Dynamics NPTEL lectures civil engineering"
+            },
+            notes: {
+                title: " Handwritten Notes, Formula Sheets & Solved Problems",
+                topics: [
+                    "Class Notes: Matrix Analysis Derivations & Stiffness Equations PDF",
+                    "Formula Sheet: Structural Dynamics & Mode Shapes Formulas",
+                    "Solved Examples: Frame Analysis & Vibration Calculation Problems",
+                    "Previous Papers: Semester Mid-term & End-term Question Papers"
+                ],
+                searchQuery: "Advanced Structural Analysis lecture notes pdf Civil Engineering"
+            }
+        },
+        'Advanced Soil Mechanics & Foundation Design (CE-503)': {
+            lecture: {
+                title: " Video Lectures & Geotechnical Modules",
+                topics: [
+                    "Module 1: Effective Stress Concept & Shear Strength Criteria (Mohr-Coulomb)",
+                    "Module 2: Consolidation Dynamics & Settlement Calculation Methods",
+                    "Module 3: Bearing Capacity Theories (Terzaghi, Meyerhof, Hansen)",
+                    "Module 4: Deep Foundation: Pile Load Capacity & Pile Dynamic Testing",
+                    "Module 5: Soil Dynamics & Liquefaction Potential Analysis"
+                ],
+                searchQuery: "Advanced Soil Mechanics and Foundation Engineering NPTEL lectures"
+            },
+            notes: {
+                title: " Geotechnical Notes & Standard Charts",
+                topics: [
+                    "Lecture Slides: Foundation Design & Settlement Calculations PDF",
+                    "IS Code Sheets: IS 2911 (Pile Foundations) & IS 1893 Guidance",
+                    "Lab Formulas: Triaxial Test Data Interpretation",
+                    "Question Bank: Solved Numerical Problems on Deep Foundations"
+                ],
+                searchQuery: "Advanced Soil Mechanics foundation engineering notes pdf"
+            }
+        },
+        'Highway Materials & Pavement Design (CE-505)': {
+            lecture: {
+                title: " Video Lectures & Transportation Modules",
+                topics: [
+                    "Module 1: Subgrade Soil Properties & CBR Method Analysis",
+                    "Module 2: Aggregate & Bituminous Characterization (Marshall Mix Design)",
+                    "Module 3: Flexible Pavement Design as per IRC:37",
+                    "Module 4: Rigid Pavement Stress Analysis (Westergaard Equations) & IRC:58",
+                    "Module 5: Pavement Evaluation, Overlay Design & Maintenance"
+                ],
+                searchQuery: "Highway Materials Pavement Design NPTEL lectures civil"
+            },
+            notes: {
+                title: " Pavement Design Notes & IRC Codes",
+                topics: [
+                    "IRC Guidelines: Summary Notes for IRC 37 and IRC 58 PDF",
+                    "Formula Sheet: Flexible & Rigid Pavement Thickness Formulas",
+                    "Lab Manual Summary: Marshall Stability & Bitumen Tests",
+                    "Exam Review: Expected Questions on Pavement Failure"
+                ],
+                searchQuery: "Pavement Design and Highway Materials lecture notes pdf"
+            }
+        },
+        'Advanced Concrete Testing & NDT Lab (CE-507L)': {
+            lecture: {
+                title: " Lab Video Demos & Testing Tutorials",
+                topics: [
+                    "Lab Demo 1: Non-Destructive Testing via Rebound Hammer & UPV",
+                    "Lab Demo 2: Mix Design of High-Strength Concrete (M60/M80)",
+                    "Lab Demo 3: Split Tensile Strength & Flexural Strength Testing",
+                    "Lab Demo 4: Core Cutter Extraction & Compressive Strength Evaluation"
+                ],
+                searchQuery: "Concrete Testing NDT lab demonstration civil engineering"
+            },
+            notes: {
+                title: " Lab Manuals & Experimental Protocols",
+                topics: [
+                    "Lab Manual PDF: Complete Concrete & Materials Testing Procedures",
+                    "Calculation Sheets: Concrete Mix Design as per IS 10262",
+                    "NDT Standard Curves: Ultrasonic Pulse Velocity Calibration Charts"
+                ],
+                searchQuery: "Advanced Concrete Testing lab manual PDF IS 10262"
+            }
+        },
+        'Computational Methods & CAD Lab (CE-509L)': {
+            lecture: {
+                title: " Software Tutorials & Software Demos",
+                topics: [
+                    "Tutorial 1: STAAD.Pro Building Frame Modeling & Analysis",
+                    "Tutorial 2: ETABS High-Rise Structure Seismic & Wind Load Design",
+                    "Tutorial 3: Writing C++/Python Code for Matrix Stiffness Method",
+                    "Tutorial 4: Finite Element Modeling in ANSYS / ABAQUS Basics"
+                ],
+                searchQuery: "STAAD Pro ETABS civil engineering modeling tutorials"
+            },
+            notes: {
+                title: " CAD Guides & Programming Manuals",
+                topics: [
+                    "Software Guide: STAAD.Pro & ETABS Step-by-step Command Manual",
+                    "Python Scripts: Matrix Analysis & Numerical Root Finding Programs",
+                    "Structural Detail Drawings (.DWG & PDF Format)"
+                ],
+                searchQuery: "STAAD Pro ETABS structural analysis lab manual pdf"
+            }
+        },
+        'Finite Element Method in Civil Engineering (CE-502)': {
+            lecture: {
+                title: " Video Lectures & Mathematical Formulations",
+                topics: [
+                    "Module 1: Introduction to FEM, Variational Methods & Rayleigh-Ritz",
+                    "Module 2: 1D Truss & Beam Finite Elements Formulation",
+                    "Module 3: 2D Plane Stress & Plane Strain CST/LST Elements",
+                    "Module 4: Isoparametric Elements & Numerical Integration (Gauss Quadrature)",
+                    "Module 5: Application of FEM to Plate Bending & Seepage Problems"
+                ],
+                searchQuery: "Finite Element Method in Civil Engineering NPTEL lectures"
+            },
+            notes: {
+                title: "📄 FEM Derivation Notes & Solved Problems",
+                topics: [
+                    "Derivations: Stiffness Matrix for CST & Quadrilateral Elements PDF",
+                    "Notes: Shape Functions & Isoparametric Coordinate Systems",
+                    "Solved Problems: 1D & 2D FEM Numerical Exercises",
+                    "Exam Review: Important Theoretical Questions"
+                ],
+                searchQuery: "Finite Element Method Civil Engineering lecture notes pdf"
+            }
+        },
+        'Environmental Impact Assessment & Waste Management (CE-504)': {
+            lecture: {
+                title: " Video Lectures & Environmental Seminars",
+                topics: [
+                    "Module 1: EIA Framework, Scoping, Screening & Public Hearing",
+                    "Module 2: Air & Water Quality Modeling Techniques",
+                    "Module 3: Solid Waste Management: Leachate & Gas Control",
+                    "Module 4: Hazardous & Electronic Waste Treatment Protocols",
+                    "Module 5: Environmental Auditing & Sustainable Infrastructure"
+                ],
+                searchQuery: "Environmental Impact Assessment waste management lectures"
+            },
+            notes: {
+                title: " EIA Case Studies & Regulatory Frameworks",
+                topics: [
+                    "Case Studies: EIA for Highways, Dams & Industrial Projects PDF",
+                    "Regulatory Guide: MoEFCC EIA Notification Guidelines",
+                    "Notes: Municipal Solid Waste Processing & Landfill Design",
+                    "Summary Sheets: Air Quality Index (AQI) Calculation"
+                ],
+                searchQuery: "Environmental Impact Assessment lecture notes pdf civil"
+            }
+        },
+        'Construction Planning Management & BIM (CE-506)': {
+            lecture: {
+                title: " Video Lectures & Project Management Demos",
+                topics: [
+                    "Module 1: Network Techniques: PERT, CPM & Precedence Networks",
+                    "Module 2: Resource Allocation, Smoothing & Crashing Analysis",
+                    "Module 3: Construction Equipment Management & Cost Control",
+                    "Module 4: Primavera P6 & MS Project Practical Workflow",
+                    "Module 5: BIM 4D/5D Integration for Construction Projects"
+                ],
+                searchQuery: "Construction Project Management PERT CPM BIM NPTEL lectures"
+            },
+            notes: {
+                title: " Planning Notes & Primavera Tutorials",
+                topics: [
+                    "Notes: PERT Probability Calculations & CPM Float Derivations PDF",
+                    "Software Guide: Primavera P6 & MS Project Step-by-Step Guide",
+                    "BIM Guide: Introduction to Autodesk Revit 4D Scheduling",
+                    "Solved Examples: Project Crashing & Cost Optimization"
+                ],
+                searchQuery: "Construction Planning and Management lecture notes pdf"
+            }
+        },
+        'Advanced Geotechnical & Environmental Lab (CE-508L)': {
+            lecture: {
+                title: " Geotech & Environmental Testing Demos",
+                topics: [
+                    "Lab Demo 1: Unconsolidated Undrained (UU) & Consolidated Drained (CD) Triaxial Tests",
+                    "Lab Demo 2: Dynamic Cone Penetration Test (DCPT) Field Demo",
+                    "Lab Demo 3: Wastewater Testing (BOD, COD, Heavy Metals Determination)",
+                    "Lab Demo 4: Soil Permeability & Consolidation Test Setup"
+                ],
+                searchQuery: "Triaxial shear test BOD COD lab demonstration civil engineering"
+            },
+            notes: {
+                title: " Lab Manuals & Testing Calculations",
+                topics: [
+                    "Lab Manual PDF: Advanced Geotechnical Testing Procedures",
+                    "Environmental Manual: Standard Water & Wastewater Analysis Protocols",
+                    "Excel Data Sheets: Triaxial & Settlement Calculation Spreadsheets"
+                ],
+                searchQuery: "Advanced Geotechnical Environmental Engineering lab manual pdf"
+            }
+        },
+        'GIS & Transportation Simulation Lab (CE-510L)': {
+            lecture: {
+                title: " Spatial Software & Traffic Simulation Demos",
+                topics: [
+                    "Tutorial 1: ArcGIS / QGIS Georeferencing, Digitization & Spatial Analysis",
+                    "Tutorial 2: Creating Digital Elevation Models (DEM) & Contour Mapping",
+                    "Tutorial 3: Traffic Micro-Simulation using VISSIM / AIMSUN",
+                    "Tutorial 4: Pavement Asset Management & Route Optimization using GIS"
+                ],
+                searchQuery: "ArcGIS QGIS VISSIM traffic simulation tutorials civil engineering"
+            },
+            notes: {
+                title: "📄 Software Tutorials & GIS Datasets",
+                topics: [
+                    "QGIS Manual: Step-by-Step Open Source GIS Exercise Guide",
+                    "VISSIM Manual: Traffic Signal & Roundabout Simulation Rules",
+                    "Sample Datasets: Shapefiles & Traffic Volume Data"
+                ],
+                searchQuery: "GIS Remote Sensing Transportation lab manual pdf Civil"
+            }
+        }
+    };
+
+    function openResource(subjectKey, type) {
+        const modal = document.getElementById('resourceModal');
+        const title = document.getElementById('modalTitle');
+        const content = document.getElementById('modalContent');
+
+        const subjectInfo = resourceData[subjectKey];
+
+        if (!subjectInfo) {
+            title.innerText = subjectKey;
+            content.innerHTML = `<p>Resource details currently being updated. Please check back shortly.</p>`;
+        } else {
+            const data = subjectInfo[type];
+            title.innerText = subjectKey;
+
+            let topicsHTML = data.topics.map(t => `<li>${t}</li>`).join('');
+
+            content.innerHTML = `
+                <div style="font-weight:700; color:#0f172a; margin-bottom:0.5rem;">${data.title}</div>
+                <ul class="topic-list">
+                    ${topicsHTML}
+                </ul>
+                <div class="resource-box">
+                    <p style="font-size:0.875rem; color:#475569;"><strong>Direct Search & Access Link:</strong></p>
+                    <a href="https://www.google.com/search?q=${encodeURIComponent(data.searchQuery)}" target="_blank" class="resource-btn">
+                        Open Relevant Resources & Materials ↗
+                    </a>
+                </div>
+            `;
+        }
+
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('resourceModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('resourceModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Tech 1st Year (CE) - Teacher Notes Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #042f2e, #0f172a, #030712);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .portal-container {
+            width: 100%;
+            max-width: 980px;
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Login Section Styling --- */
+        #login-section {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .login-header-icon {
+            font-size: 3rem;
+            color: #2dd4bf;
+            margin-bottom: 15px;
+            background: rgba(45, 212, 191, 0.1);
+            padding: 22px;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 25px rgba(45, 212, 191, 0.25);
+        }
+
+        #login-section h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: #f1f5f9;
+        }
+
+        #login-section p {
+            color: #94a3b8;
+            margin-bottom: 35px;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: #2dd4bf;
+            box-shadow: 0 0 15px rgba(45, 212, 191, 0.3);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 16px;
+            top: 43px;
+            color: #64748b;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(13, 148, 136, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(13, 148, 136, 0.6);
+        }
+
+        /* --- Dashboard Section Styling --- */
+        #dashboard-section {
+            display: none;
+            padding: 35px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 1.4rem;
+            color: #f1f5f9;
+        }
+
+        .user-tag {
+            font-size: 0.8rem;
+            background: rgba(45, 212, 191, 0.15);
+            color: #2dd4bf;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 i {
+            color: #2dd4bf;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Modern Drag & Drop File Upload Box */
+        .file-upload-container {
+            border: 2px dashed #475569;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            background: rgba(15, 23, 42, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-container:hover {
+            border-color: #2dd4bf;
+            background: rgba(45, 212, 191, 0.05);
+        }
+
+        .file-upload-container i {
+            font-size: 2.2rem;
+            color: #2dd4bf;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-container input {
+            display: none;
+        }
+
+        /* Notes Table Layout */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.8);
+            color: #2dd4bf;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .unit-badge {
+            background: rgba(45, 212, 191, 0.15);
+            color: #2dd4bf;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(45, 212, 191, 0.2);
+        }
+
+        .download-link {
+            color: #38bdf8;
+            text-decoration: none;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .download-link:hover {
+            background: rgba(56, 189, 248, 0.2);
+        }
+
+        @media(max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .portal-container {
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        <!-- LOGIN SECTION -->
+        <div id="login-section">
+            <div class="login-header-icon">
+                <i class="fas fa-helmet-safety"></i>
+            </div>
+            <h2>M.Tech 1st Year (CE) Portal</h2>
+            <p>Faculty Notes & Engineering Material Sharing System</p>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Faculty Email / ID</label>
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="teacherEmail" placeholder="e.g. professor.ce@college.edu" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="teacherPassword" placeholder="Enter secure password" required>
+                </div>
+                <button type="submit" class="btn"><i class="fas fa-sign-in-alt"></i> Login to Portal</button>
+            </form>
+        </div>
+
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboard-section">
+            <div class="dashboard-header">
+                <div>
+                    <h2>M.Tech 1st Year (CE) Dashboard</h2>
+                    <span class="user-tag" id="welcomeTeacher"><i class="fas fa-user-tie"></i> Faculty Upload Panel</span>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()"><i class="fas fa-power-off"></i> Logout</button>
+            </div>
+
+            <!-- Upload Card -->
+            <div class="card">
+                <h3><i class="fas fa-cloud-arrow-up"></i> Upload Study Material & Notes</h3>
+                <form id="uploadForm" onsubmit="handleUpload(event)">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Name of Teacher</label>
+                            <i class="fas fa-user-pen"></i>
+                            <input type="text" id="uploadTeacherName" placeholder="e.g. Dr. V. K. Singh" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Select Unit</label>
+                            <i class="fas fa-layer-group"></i>
+                            <select id="uploadUnit" required>
+                                <option value="" disabled selected>Choose Course Unit</option>
+                                <option value="Unit I">Unit I</option>
+                                <option value="Unit II">Unit II</option>
+                                <option value="Unit III">Unit III</option>
+                                <option value="Unit IV">Unit IV</option>
+                                <option value="Unit V">Unit V</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label>Subject Name (M.Tech 1st Year CE)</label>
+                            <i class="fas fa-book-bookmark"></i>
+                            <input type="text" id="uploadSubject" placeholder="e.g. Advanced Structural Analysis / Finite Element Methods" required>
+                        </div>
+
+                        <div class="full-width">
+                            <label style="display:block; margin-bottom:8px; font-size:0.85rem; color:#cbd5e1; font-weight:500;">Upload Section (PDF, DOCX, PPT)</label>
+                            <label class="file-upload-container" for="noteFile">
+                                <i class="fas fa-file-arrow-up"></i>
+                                <p id="fileNameDisplay" style="color:#94a3b8; font-size:0.9rem;">Drag & drop notes file here or <span style="color:#2dd4bf; font-weight:500;">Browse Files</span></p>
+                                <input type="file" id="noteFile" accept=".pdf,.doc,.docx,.ppt,.pptx" required onchange="updateFileName(this)">
+                            </label>
+                        </div>
+
+                        <div class="full-width">
+                            <button type="submit" class="btn"><i class="fas fa-upload"></i> Publish Notes to CE Students</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Uploaded Notes Table Card -->
+            <div class="card" style="margin-bottom: 0;">
+                <h3><i class="fas fa-folder-open"></i> Shared Notes Repository</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Unit</th>
+                                <th>Teacher Name</th>
+                                <th>File Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notesTableBody">
+                            <tr>
+                                <td>Advanced Structural Analysis</td>
+                                <td><span class="unit-badge">Unit I</span></td>
+                                <td>Dr. R. K. Sharma</td>
+                                <td>ASA_Unit1_Notes.pdf</td>
+                                <td><a href="#" class="download-link"><i class="fas fa-download"></i> Download</a></td>
+                            </tr>
+                            <tr>
+                                <td>Finite Element Methods in Civil Engg</td>
+                                <td><span class="unit-badge">Unit II</span></td>
+                                <td>Dr. Manish Kumar</td>
+                                <td>FEM_Module2.pdf</td>
+                                <td><a href="#" class="download-link"><i class="fas fa-download"></i> Download</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('teacherEmail').value;
+            
+            document.getElementById('welcomeTeacher').innerHTML = `<i class="fas fa-user-tie"></i> Logged in as: ${email}`;
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('dashboard-section').style.display = 'block';
+        }
+
+        function handleLogout() {
+            document.getElementById('dashboard-section').style.display = 'none';
+            document.getElementById('login-section').style.display = 'block';
+            document.getElementById('loginForm').reset();
+        }
+
+        function updateFileName(input) {
+            const display = document.getElementById('fileNameDisplay');
+            if(input.files && input.files[0]) {
+                display.innerHTML = `<b style="color:#2dd4bf;">Selected File:</b> ${input.files[0].name}`;
+            }
+        }
+
+        function handleUpload(event) {
+            event.preventDefault();
+            
+            const teacherName = document.getElementById('uploadTeacherName').value;
+            const unit = document.getElementById('uploadUnit').value;
+            const subject = document.getElementById('uploadSubject').value;
+            const fileInput = document.getElementById('noteFile');
+            const fileName = fileInput.files[0] ? fileInput.files[0].name : "document.pdf";
+
+            const tbody = document.getElementById('notesTableBody');
+            const newRow = document.createElement('tr');
+            
+            newRow.innerHTML = `
+                <td>${subject}</td>
+                <td><span class="unit-badge">${unit}</span></td>
+                <td>${teacherName}</td>
+                <td>${fileName}</td>
+                <td><a href="#" class="download-link"><i class="fas fa-download"></i> Download</a></td>
+            `;
+            
+            tbody.prepend(newRow);
+            alert("Notes successfully uploaded and shared for M.Tech 1st Year (CE)!");
+            
+            document.getElementById('uploadForm').reset();
+            document.getElementById('fileNameDisplay').innerHTML = `Drag & drop notes file here or <span style="color:#2dd4bf; font-weight:500;">Browse Files</span>`;
+        }
+    </script>
+             <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="mtech 2nd year (ce) subject.html" target="_top"> mtech 2nd year (ce) subject</a></div>
+</body>
+</html>

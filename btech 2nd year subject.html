@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Tech 2nd Year Branches Portal</title>
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --card-bg: rgba(21, 29, 46, 0.85);
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --accent-green: #00e676;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            --border-hover: #00f2fe;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Interactive Particle Background Graphic */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        /* Hero Header Section */
+        header {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-text {
+            max-width: 650px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* Hero Vector Graphic */
+        .hero-graphic {
+            width: 180px;
+            height: 180px;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .section-title span {
+            display: inline-block;
+            width: 4px;
+            height: 24px;
+            background: var(--accent-cyan);
+            border-radius: 2px;
+        }
+
+        /* 2nd Year Academic Spectrum Banner Graphic */
+        .analytics-graphic {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .svg-chart {
+            width: 100%;
+            max-height: 180px;
+            margin-top: 1rem;
+        }
+
+        /* Branches Grid Layout */
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Card Styling */
+        .branch-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .branch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-hover);
+            box-shadow: 0 12px 25px rgba(0, 242, 254, 0.15);
+        }
+
+        .branch-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .branch-code {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .branch-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .branch-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .branch-tag {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-graphic {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Canvas Particle Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="wrapper">
+        <!-- Hero Header Section -->
+        <header>
+            <div class="hero-text">
+                <span class="badge">Academic Year • Semester 3 & 4</span>
+                <h1>B.Tech 2nd Year Branch Portal</h1>
+                <p>Complete hub for 2nd-year undergraduate engineering programs covering fundamental core subjects, specialization tracks, and department structures.</p>
+            </div>
+            
+            <!-- Animated SVG Graphic Visual -->
+            <div class="hero-graphic">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00f2fe;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#4facfe;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Outer Rotating Ring -->
+                    <circle cx="100" cy="100" r="75" fill="none" stroke="url(#grad2)" stroke-width="3" stroke-dasharray="12,6">
+                        <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="16s" repeatCount="indefinite"/>
+                    </circle>
+                    <!-- Rotating Square -->
+                    <rect x="65" y="65" width="70" height="70" fill="none" stroke="#00f2fe" stroke-width="2.5" rx="10">
+                        <animateTransform attributeName="transform" type="rotate" from="360 100 100" to="0 100 100" dur="10s" repeatCount="indefinite"/>
+                    </rect>
+                    <!-- Center Graphic Dot -->
+                    <circle cx="100" cy="100" r="14" fill="url(#grad2)">
+                        <animate attributeName="r" values="10;16;10" dur="2.5s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+            </div>
+        </header>
+
+        <!-- 2nd Year Academic Curve Banner Graphic -->
+        <div class="analytics-graphic">
+            <h3 style="color: var(--text-main); font-size: 1.2rem;">📊 2nd Year Learning & Foundation Pathway</h3>
+            <svg class="svg-chart" viewBox="0 0 600 120">
+                <path d="M 20 100 Q 150 40, 300 65 T 580 20" fill="none" stroke="url(#grad2)" stroke-width="4" />
+                <circle cx="20" cy="100" r="6" fill="#00f2fe"/>
+                <circle cx="160" cy="55" r="6" fill="#00f2fe"/>
+                <circle cx="300" cy="65" r="6" fill="#00f2fe"/>
+                <circle cx="440" cy="38" r="6" fill="#00f2fe"/>
+                <circle cx="580" cy="20" r="6" fill="#00f2fe"/>
+                <text x="5" y="118" fill="#94a3b8" font-size="11">1st Year Math/Physics</text>
+                <text x="135" y="118" fill="#94a3b8" font-size="11">Sem 3 Core Labs</text>
+                <text x="270" y="118" fill="#94a3b8" font-size="11">Data Structures & Algo</text>
+                <text x="410" y="118" fill="#00f2fe" font-size="11" font-weight="bold">Sem 4 Core</text>
+                <text x="530" y="118" fill="#94a3b8" font-size="11">3rd Year Prep</text>
+            </svg>
+        </div>
+
+        <!-- Section Title -->
+        <h2 class="section-title"><span></span> B.Tech 2nd Year Branches</h2>
+
+        <!-- Branch Grid Container -->
+        <div class="branches-grid">
+
+            <!-- 1. CSE -->
+            <a href="cse 2nd year subject of cse .html" class="branch-card" style="text-decoration:none;color:inherit;">
+                <div>
+                    <div class="card-top">
+                        <span class="branch-code">CSE</span>
+                        <div class="branch-icon">💻</div>
+                    </div>
+                    <div class="branch-name">Computer Science & Engineering</div>
+                </div>
+                <span class="branch-tag">2nd Year • Core Stream →</span>
+            </a>
+
+            <!-- 2. CSE (AIML) -->
+            <a href="cse (aiml)  2nd year subject.html" class="branch-card" style="text-decoration:none;color:inherit;">
+                <div>
+                    <div class="card-top">
+                        <span class="branch-code">CSE (AIML)</span>
+                        <div class="branch-icon">🤖</div>
+                    </div>
+                    <div class="branch-name">Artificial Intelligence & Machine Learning</div>
+                </div>
+                <span class="branch-tag">2nd Year • Specialization →</span>
+            </a>
+
+            <!-- 3. CSE (DS) -->
+            <a href="CSE (DS) 2ND YEAR SUBJECT.HTML" class="branch-card" style="text-decoration:none;color:inherit;">
+                <div>
+                    <div class="card-top">
+                        <span class="branch-code">CSE (DS)</span>
+                        <div class="branch-icon">📊</div>
+                    </div>
+                    <div class="branch-name">Data Science</div>
+                </div>
+                <span class="branch-tag">2nd Year • Specialization →</span>
+            </a>
+
+            <!-- 4. CS -->
+            <a href="CS 2ND YEAR SUBJECT.HTML" class="branch-card" style="text-decoration:none;color:inherit;">
+                <div>
+                    <div class="card-top">
+                        <span class="branch-code">CS</span>
+                        <div class="branch-icon">🖥️</div>
+                    </div>
+                    <div class="branch-name">Computer Science</div>
+                </div>
+                <span class="branch-tag">2nd Year • Software Systems →</span>
+            </a>
+
+            <!-- 5. CSE (IoT) -->
+            <a href="CSE(IOT) 2ND YEAR SUBECT.HTML" class="branch-card" style="text-decoration:none;color:inherit;">
+                <div>
+                    <div class="card-top">
+                        <span class="branch-code">CSE (IoT)</span>
+                        <div class="branch-icon">🌐</div>
+                    </div>
+                    <div class="branch-name">Internet of Things</div>
+                </div>
+                <span class="branch-tag">2nd Year • Specialization →</span>
+            </a>
+
+            <!-- 6. IT -->
+            <a href="IT 2ND YEAR SUBJECT.HTML" class="branch-card" style="text-decoration:none;color:inherit;">
+                <div>
+                    <div class="card-top">
+                        <span class="branch-code">IT</span>
+                        <div class="branch-icon">📡</div>
+                    </div>
+                    <div class="branch-name">Information Technology</div>
+                </div>
+                <span class="branch-tag">2nd Year • Networks & Web →</span>
+            </a>
+
+            <!-- 7. ECE -->
+            <a href="ECE 2ND YEAR SUBJECT.HTML" class="branch-card" style="text-decoration:none;color:inherit;">
+                <div>
+                    <div class="card-top">
+                        <span class="branch-code">ECE</span>
+                        <div class="branch-icon">⚡</div>
+                    </div>
+                    <div class="branch-name">Electronics & Communication Engineering</div>
+                </div>
+                <span class="branch-tag">2nd Year • Circuits & Signals →</span>
+            </a>
+
+            <!-- 8. EEE -->
+            <a href="ECE 2ND YEAR SUBJECT.HTML" class="branch-card" style="text-decoration:none;color:inherit;">
+                <div>
+                    <div class="card-top">
+                        <span class="branch-code">EEE</span>
+                        <div class="branch-icon">🔋</div>
+                    </div>
+                    <div class="branch-name">Electrical & Electronics Engineering</div>
+                </div>
+                <span class="branch-tag">2nd Year • Machines & Power →</span>
+            </a>
+
+            <!-- 9. Mechanical -->
+            <a href="mechanical branch subject2nd year.html" class="branch-card" style="text-decoration:none;color:inherit;">
+                <div>
+                    <div class="card-top">
+                        <span class="branch-code">Mechanical</span>
+                        <div class="branch-icon">⚙️</div>
+                    </div>
+                    <div class="branch-name">Mechanical Engineering</div>
+                </div>
+                <span class="branch-tag">2nd Year • Thermodynamics & Mechanics →</span>
+            </a>
+
+            <!-- 10. Civil -->
+            <a href="civil  2nd year.html" class="branch-card" style="text-decoration:none;color:inherit;">
+                <div>
+                    <div class="card-top">
+                        <span class="branch-code">Civil</span>
+                        <div class="branch-icon">🏗️</div>
+                    </div>
+                    <div class="branch-name">Civil Engineering</div>
+                </div>
+                <span class="branch-tag">2nd Year • Surveying & Materials →</span>
+            </a>
+
+        </div>
+        <footer>
+            <p>B.Tech 2nd Year Branch Directory • Interactive Particle Mesh & SVG Vector Graphics</p>
+        </footer>
+    </div>
+
+    <!-- Script for Dynamic Background Node Mesh Canvas Graphic -->
+    <script>
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const particles = [];
+        const particleCount = 48;
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.7,
+                vy: (Math.random() - 0.5) * 0.7,
+                radius: Math.random() * 2 + 1
+            });
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particleCount; i++) {
+                let p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#00f2fe';
+                ctx.fill();
+
+                for (let j = i + 1; j < particleCount; j++) {
+                    let p2 = particles[j];
+                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(0, 242, 254, ${1 - dist / 130})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+    </script>
+     <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="cse 2nd year subject of cse .html" target="_top">cse 2nd year subject</a></div>
+</body>
+</html>

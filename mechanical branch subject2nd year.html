@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU Mechanical Engineering Portal</title>
+    <style>
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #f4f4f9;
+            --accent-color: #ff9900;
+            --danger-color: #cc0000;
+            --success-color: #28a745;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary-color);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .alert-box {
+            background-color: #ffe6e6;
+            border-left: 5px solid var(--danger-color);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: var(--danger-color);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .lab-row {
+            background-color: #eef7ff;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .link-btn {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 2px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .link-btn:hover {
+            background-color: #002244;
+        }
+
+        .upload-section {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        input[type="file"] {
+            font-size: 12px;
+        }
+
+        .upload-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .upload-btn:hover {
+            background-color: #218838;
+        }
+
+        .report-btn {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .report-btn:hover {
+            background-color: #990000;
+        }
+        
+        .type-badge {
+            font-size: 12px;
+            padding: 3px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .type-theory { background-color: #e0d4ff; color: #4b0082; }
+        .type-lab { background-color: #d4f0ff; color: #005580; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AKTU Mechanical Engineering Academic Portal</h1>
+        <p>Manage Subjects, Lectures, Notes, and Faculty Uploads</p>
+    </header>
+
+    <div class="alert-box">
+        ⚠️ <strong>Notice regarding 3rd and 4th Semester YouTube Links:</strong> Some lecture playlists are currently experiencing playback issues. If a lecture is not opening, it means there is a problem with the playlist. Please use the "Report Playlist Issue" button so admins can fix it!
+    </div>
+
+    <!-- 3RD SEMESTER SECTION -->
+    <h2>Semester 3 - Subjects & Labs</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Subject Name & Code</th>
+                <th>Type</th>
+                <th>Assigned Teacher (Fill Manually)</th>
+                <th>Student Access (Notes & Lecs)</th>
+                <th>Teacher Upload Zone</th>
+                <th>Status / Issues</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Thermodynamics</strong> (KME301)</td>
+                <td><span class="type-badge type-theory">Theory</span></td>
+                <td><input type="text" placeholder="Enter Teacher Name..."></td>
+                <td>
+                    <a href="#" class="link-btn">PDF Notes</a>
+                    <a href="#" class="link-btn">YouTube Playlist</a>
+                </td>
+                <td>
+                    <div class="upload-section">
+                        <select>
+                            <option value="">Select Unit...</option>
+                            <option value="unit1">Unit 1</option>
+                            <option value="unit2">Unit 2</option>
+                            <option value="unit3">Unit 3</option>
+                            <option value="unit4">Unit 4</option>
+                            <option value="unit5">Unit 5</option>
+                            <option value="all">All Units (Zip)</option>
+                        </select>
+                        <input type="file" title="Upload Material">
+                        <button class="upload-btn" onclick="alert('File uploaded successfully!')">Upload</button>
+                    </div>
+                </td>
+                <td><button class="report-btn" onclick="reportIssue(this)">Report Playlist Issue</button></td>
+            </tr>
+            <tr>
+                <td><strong>Fluid Mechanics & Fluid Machines</strong> (KME302)</td>
+                <td><span class="type-badge type-theory">Theory</span></td>
+                <td><input type="text" placeholder="Enter Teacher Name..."></td>
+                <td>
+                    <a href="#" class="link-btn">PDF Notes</a>
+                    <a href="#" class="link-btn">YouTube Playlist</a>
+                </td>
+                <td>
+                    <div class="upload-section">
+                        <select><option value="unit1">Unit 1</option><option value="all">All Units</option></select>
+                        <input type="file">
+                        <button class="upload-btn" onclick="alert('File uploaded successfully!')">Upload</button>
+                    </div>
+                </td>
+                <td><button class="report-btn" onclick="reportIssue(this)">Report Playlist Issue</button></td>
+            </tr>
+            <tr>
+                <td><strong>Materials Engineering</strong> (KME303)</td>
+                <td><span class="type-badge type-theory">Theory</span></td>
+                <td><input type="text" placeholder="Enter Teacher Name..."></td>
+                <td>
+                    <a href="#" class="link-btn">PDF Notes</a>
+                    <a href="#" class="link-btn">YouTube Playlist</a>
+                </td>
+                <td>
+                    <div class="upload-section">
+                        <select><option value="unit1">Unit 1</option><option value="all">All Units</option></select>
+                        <input type="file">
+                        <button class="upload-btn" onclick="alert('File uploaded successfully!')">Upload</button>
+                    </div>
+                </td>
+                <td><button class="report-btn" onclick="reportIssue(this)">Report Playlist Issue</button></td>
+            </tr>
+            <!-- Labs for 3rd Sem -->
+            <tr class="lab-row">
+                <td><strong>Fluid Mechanics Lab</strong> (KME351)</td>
+                <td><span class="type-badge type-lab">Lab</span></td>
+                <td><input type="text" placeholder="Enter Lab Instructor..."></td>
+                <td><a href="#" class="link-btn">Lab Manual</a></td>
+                <td>
+                    <div class="upload-section">
+                        <select><option value="manual">Upload Updated Manual</option></select>
+                        <input type="file">
+                        <button class="upload-btn" onclick="alert('File uploaded successfully!')">Upload</button>
+                    </div>
+                </td>
+                <td>-</td>
+            </tr>
+            <tr class="lab-row">
+                <td><strong>Material Testing Lab</strong> (KME352)</td>
+                <td><span class="type-badge type-lab">Lab</span></td>
+                <td><input type="text" placeholder="Enter Lab Instructor..."></td>
+                <td><a href="#" class="link-btn">Lab Manual</a></td>
+                <td>
+                    <div class="upload-section">
+                        <select><option value="manual">Upload Updated Manual</option></select>
+                        <input type="file">
+                        <button class="upload-btn" onclick="alert('File uploaded successfully!')">Upload</button>
+                    </div>
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 4TH SEMESTER SECTION -->
+    <h2>Semester 4 - Subjects & Labs</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Subject Name & Code</th>
+                <th>Type</th>
+                <th>Assigned Teacher (Fill Manually)</th>
+                <th>Student Access (Notes & Lecs)</th>
+                <th>Teacher Upload Zone</th>
+                <th>Status / Issues</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Applied Thermodynamics</strong> (KME401)</td>
+                <td><span class="type-badge type-theory">Theory</span></td>
+                <td><input type="text" placeholder="Enter Teacher Name..."></td>
+                <td>
+                    <a href="#" class="link-btn">PDF Notes</a>
+                    <a href="#" class="link-btn">YouTube Playlist</a>
+                </td>
+                <td>
+                    <div class="upload-section">
+                        <select>
+                            <option value="">Select Unit...</option>
+                            <option value="unit1">Unit 1</option>
+                            <option value="unit2">Unit 2</option>
+                            <option value="unit3">Unit 3</option>
+                            <option value="unit4">Unit 4</option>
+                            <option value="unit5">Unit 5</option>
+                            <option value="all">All Units (Zip)</option>
+                        </select>
+                        <input type="file">
+                        <button class="upload-btn" onclick="alert('File uploaded successfully!')">Upload</button>
+                    </div>
+                </td>
+                <td><button class="report-btn" onclick="reportIssue(this)">Report Playlist Issue</button></td>
+            </tr>
+            <tr>
+                <td><strong>Engineering Mechanics</strong> (KME402)</td>
+                <td><span class="type-badge type-theory">Theory</span></td>
+                <td><input type="text" placeholder="Enter Teacher Name..."></td>
+                <td>
+                    <a href="#" class="link-btn">PDF Notes</a>
+                    <a href="#" class="link-btn">YouTube Playlist</a>
+                </td>
+                <td>
+                    <div class="upload-section">
+                        <select><option value="unit1">Unit 1</option><option value="all">All Units</option></select>
+                        <input type="file">
+                        <button class="upload-btn" onclick="alert('File uploaded successfully!')">Upload</button>
+                    </div>
+                </td>
+                <td><button class="report-btn" onclick="reportIssue(this)">Report Playlist Issue</button></td>
+            </tr>
+            <tr>
+                <td><strong>Manufacturing Processes</strong> (KME403)</td>
+                <td><span class="type-badge type-theory">Theory</span></td>
+                <td><input type="text" placeholder="Enter Teacher Name..."></td>
+                <td>
+                    <a href="#" class="link-btn">PDF Notes</a>
+                    <a href="#" class="link-btn">YouTube Playlist</a>
+                </td>
+                <td>
+                    <div class="upload-section">
+                        <select><option value="unit1">Unit 1</option><option value="all">All Units</option></select>
+                        <input type="file">
+                        <button class="upload-btn" onclick="alert('File uploaded successfully!')">Upload</button>
+                    </div>
+                </td>
+                <td><button class="report-btn" onclick="reportIssue(this)">Report Playlist Issue</button></td>
+            </tr>
+            <!-- Labs for 4th Sem -->
+            <tr class="lab-row">
+                <td><strong>Applied Thermodynamics Lab</strong> (KME451)</td>
+                <td><span class="type-badge type-lab">Lab</span></td>
+                <td><input type="text" placeholder="Enter Lab Instructor..."></td>
+                <td><a href="#" class="link-btn">Lab Manual</a></td>
+                <td>
+                    <div class="upload-section">
+                        <select><option value="manual">Upload Updated Manual</option></select>
+                        <input type="file">
+                        <button class="upload-btn" onclick="alert('File uploaded successfully!')">Upload</button>
+                    </div>
+                </td>
+                <td>-</td>
+            </tr>
+            <tr class="lab-row">
+                <td><strong>Manufacturing Processes Lab</strong> (KME452)</td>
+                <td><span class="type-badge type-lab">Lab</span></td>
+                <td><input type="text" placeholder="Enter Lab Instructor..."></td>
+                <td><a href="#" class="link-btn">Lab Manual</a></td>
+                <td>
+                    <div class="upload-section">
+                        <select><option value="manual">Upload Updated Manual</option></select>
+                        <input type="file">
+                        <button class="upload-btn" onclick="alert('File uploaded successfully!')">Upload</button>
+                    </div>
+                </td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        // Simple JavaScript to handle the reporting feature
+        function reportIssue(button) {
+            alert("Issue reported to Admin! We will update the broken playlist link shortly.");
+            button.innerText = "Issue Reported";
+            button.style.backgroundColor = "gray";
+            button.disabled = true;
+        }
+    </script>
+    <button><a href="CS 2ND YEAR SUBJECT.html" target="_top">CS 2ND YEAR SUBJECT</a>  </button></div>
+</body>
+</html>

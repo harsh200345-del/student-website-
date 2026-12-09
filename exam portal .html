@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU Online Exam & Assessment Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-indigo-900 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold tracking-wide">📝 AKTU Examination & Assessment Portal</h1>
+                <p class="text-xs text-indigo-200 mt-0.5">Dr. A.P.J. Abdul Kalam Technical University, Lucknow</p>
+            </div>
+            <div class="mt-3 sm:mt-0 flex space-x-2">
+                <button onclick="switchTab('student')" id="btn-student" class="px-4 py-2 bg-indigo-700 rounded-lg text-sm font-semibold transition shadow">Student Exam Hub</button>
+                <button onclick="switchTab('admin')" id="btn-admin" class="px-4 py-2 bg-indigo-800 hover:bg-indigo-600 rounded-lg text-sm font-semibold transition">Faculty / Admin Panel</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+        <!-- ================= STUDENT EXAM HUB ================= -->
+        <section id="section-student" class="space-y-6">
+            <!-- Filter Box -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-semibold mb-4 text-indigo-700">🔍 Subject & Semester Exam Filter</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Select Course</label>
+                        <select id="student-course" onchange="updateStudentSemesters()" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <option value="B.Tech">B.Tech (Bachelor of Technology)</option>
+                            <option value="M.Tech">M.Tech (Master of Technology)</option>
+                            <option value="MBA">MBA (Master of Business Admin.)</option>
+                            <option value="BBA">BBA (Bachelor of Business Admin.)</option>
+                            <option value="BCA">BCA (Bachelor of Computer App.)</option>
+                            <option value="B.Pharm">B.Pharm (Bachelor of Pharmacy)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Select Semester</label>
+                        <select id="student-semester" onchange="updateStudentSubjects()" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <!-- Dynamically loaded -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Select Subject</label>
+                        <select id="student-subject" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <!-- Dynamically loaded -->
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-4 flex justify-end">
+                    <button onclick="filterExams()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 px-6 rounded-lg transition shadow">Search Exams & Papers</button>
+                </div>
+            </div>
+
+            <!-- Exam Feed Tabs -->
+            <div class="flex space-x-2 border-b border-slate-200 pb-2">
+                <button onclick="switchExamTab('ALL')" id="tab-all" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium transition">All Assessments</button>
+                <button onclick="switchExamTab('Quiz')" id="tab-quiz" class="px-4 py-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-medium transition">⏱️ Online Quizzes / Tests</button>
+                <button onclick="switchExamTab('PYQ')" id="tab-pyq" class="px-4 py-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-medium transition">📄 Question Papers & Notes</button>
+            </div>
+
+            <!-- Exam Feed Container -->
+            <div id="exam-container" class="space-y-4">
+                <!-- Dynamic Exams will load here -->
+            </div>
+        </section>
+
+        <!-- ================= ADMIN / FACULTY PANEL ================= -->
+        <section id="section-admin" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-semibold mb-4 text-indigo-700">📤 Upload Exam Paper, Quiz or Schedule</h2>
+                <form id="exam-form" onsubmit="handleExamSubmit(event)" class="space-y-4">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Assessment / Paper Title</label>
+                            <input type="text" id="exam-title" required placeholder="e.g. Data Structures Mid-Term Sessional Paper" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Assessment Type</label>
+                            <select id="exam-type" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <option value="PYQ">Question Paper / Notes (PDF)</option>
+                                <option value="Quiz">Online Timed Quiz / Test</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Target Course</label>
+                            <select id="admin-course" onchange="updateAdminSemesters()" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <option value="B.Tech">B.Tech</option>
+                                <option value="M.Tech">M.Tech</option>
+                                <option value="MBA">MBA</option>
+                                <option value="BBA">BBA</option>
+                                <option value="BCA">BCA</option>
+                                <option value="B.Pharm">B.Pharm</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Target Semester</label>
+                            <select id="admin-semester" onchange="updateAdminSubjects()" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <!-- Dynamically loaded -->
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Target Subject</label>
+                            <select id="admin-subject" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <!-- Dynamically loaded -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Attach Question Paper / Document (PDF, Word, Image)</label>
+                        <input type="file" id="exam-file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" class="w-full border border-slate-300 rounded-lg p-2 text-sm bg-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Exam / Paper Description & Instructions</label>
+                        <textarea id="exam-desc" rows="4" required placeholder="Write exam syllabus covered, total marks, time duration, guidelines..." class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 px-6 rounded-lg transition shadow">Publish Assessment</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Comprehensive AKTU Curriculum Data Structure (Course -> Semester -> Subjects)
+        const aktuCurriculum = {
+            "B.Tech": {
+                semesters: ["Semester 1", "Semester 2", "Semester 3", "Semester 4", "Semester 5", "Semester 6", "Semester 7", "Semester 8"],
+                subjects: {
+                    "Semester 1": ["Engineering Mathematics-I", "Engineering Physics", "Programming for Problem Solving", "Basic Electrical Engineering"],
+                    "Semester 2": ["Engineering Mathematics-II", "Engineering Chemistry", "Python Programming", "Professional Communication"],
+                    "Semester 3": ["Data Structures", "Computer Organization & Architecture", "Discrete Structures & Theory of Logic", "Digital Logic Design"],
+                    "Semester 4": ["Operating Systems", "Database Management Systems", "Software Engineering", "Theory of Automata & Formal Languages"],
+                    "Semester 5": ["Design and Analysis of Algorithms", "Web Technology", "Compiler Design", "Artificial Intelligence"],
+                    "Semester 6": ["Computer Networks", "Cloud Computing", "Machine Learning", "Information Security"],
+                    "Semester 7": ["Big Data Analytics", "Cyber Security", "Elective-I (IoT)", "Project Phase-I"],
+                    "Semester 8": ["Industrial Internship", "Project Phase-II", "Elective-II (Blockchain)"]
+                }
+            },
+            "M.Tech": {
+                semesters: ["Semester 1", "Semester 2", "Semester 3", "Semester 4"],
+                subjects: {
+                    "Semester 1": ["Advanced Data Structures", "Mathematical Foundations of Computer Science", "Advanced Operating Systems"],
+                    "Semester 2": ["Machine Learning & Deep Learning", "Advanced Computer Networks", "Research Methodology"],
+                    "Semester 3": ["Dissertation Phase-I", "Elective-I"],
+                    "Semester 4": ["Dissertation Phase-II / Thesis"]
+                }
+            },
+            "MBA": {
+                semesters: ["Semester 1", "Semester 2", "Semester 3", "Semester 4"],
+                subjects: {
+                    "Semester 1": ["Management Principles & Practices", "Business Economics", "Financial Accounting", "Organizational Behavior"],
+                    "Semester 2": ["Marketing Management", "Financial Management", "Human Resource Management", "Business Research Methods"],
+                    "Semester 3": ["Strategic Management", "Operations Management", "Specialization Elective-I", "Specialization Elective-II"],
+                    "Semester 4": ["Entrepreneurship Development", "Summer Internship Project", "Elective-III", "Elective-IV"]
+                }
+            },
+            "BBA": {
+                semesters: ["Semester 1", "Semester 2", "Semester 3", "Semester 4", "Semester 5", "Semester 6"],
+                subjects: {
+                    "Semester 1": ["Principles of Management", "Business Mathematics", "Financial Accounting", "Micro Economics"],
+                    "Semester 2": ["Macro Economics", "Cost Accounting", "Marketing Management", "Computer Applications in Business"],
+                    "Semester 3": ["Management Accounting", "Business Statistics", "Organizational Behavior", "Advertising Management"],
+                    "Semester 4": ["Research Methodology", "Human Resource Management", "Financial Management", "Consumer Behavior"],
+                    "Semester 5": ["Strategic Management", "Entrepreneurship", "Operations Research", "Project Management"],
+                    "Semester 6": ["Digital Marketing", "International Business", "Comprehensive Project"]
+                }
+            },
+            "BCA": {
+                semesters: ["Semester 1", "Semester 2", "Semester 3", "Semester 4", "Semester 5", "Semester 6"],
+                subjects: {
+                    "Semester 1": ["C Programming", "Computer Fundamentals", "Digital Electronics", "Basic Mathematics"],
+                    "Semester 2": ["Data Structures using C", "Object Oriented Programming using C++", "Computer Organization", "Discrete Mathematics"],
+                    "Semester 3": ["Operating Systems", "Database Management Systems", "Web Technology (HTML/CSS/JS)", "Software Engineering"],
+                    "Semester 4": ["Java Programming", "Computer Networks", "Computer Graphics", "Numerical Methods"],
+                    "Semester 5": ["Python Programming", "Information Security", "Cloud Computing", "Minor Project"],
+                    "Semester 6": ["Artificial Intelligence", "Mobile Application Development", "Major Project & Internship"]
+                }
+            },
+            "B.Pharm": {
+                semesters: ["Semester 1", "Semester 2", "Semester 3", "Semester 4", "Semester 5", "Semester 6", "Semester 7", "Semester 8"],
+                subjects: {
+                    "Semester 1": ["Human Anatomy and Physiology-I", "Pharmaceutical Analysis-I", "Pharmaceutics-I", "Pharmaceutical Inorganic Chemistry"],
+                    "Semester 2": ["Human Anatomy and Physiology-II", "Pharmaceutical Organic Chemistry-I", "Biochemistry", "Pathophysiology"],
+                    "Semester 3": ["Pharmaceutical Organic Chemistry-II", "Physical Pharmaceutics-I", "Pharmaceutical Microbiology", "Pharmaceutical Engineering"],
+                    "Semester 4": ["Pharmaceutical Organic Chemistry-III", "Medicinal Chemistry-I", "Physical Pharmaceutics-II", "Pharmacology-I"],
+                    "Semester 5": ["Medicinal Chemistry-II", "Industrial Pharmacy-I", "Pharmacology-II", "Pharmacognosy and Phytochemistry-II"],
+                    "Semester 6": ["Medicinal Chemistry-III", "Pharmacology-III", "Herbal Drug Technology", "Biopharmaceutics and Pharmacokinetics"],
+                    "Semester 7": ["Instrumental Methods of Analysis", "Industrial Pharmacy-II", "Pharmacy Practice", "Novel Drug Delivery Systems"],
+                    "Semester 8": ["Biostatistics and Research Methodology", "Social and Preventive Pharmacy", "Pharma Marketing Management", "Project Work"]
+                }
+            }
+        };
+
+        // Initialize Student Semesters & Subjects
+        function updateStudentSemesters() {
+            const course = document.getElementById('student-course').value;
+            const semSelect = document.getElementById('student-semester');
+            semSelect.innerHTML = '';
+            
+            const sems = aktuCurriculum[course].semesters;
+            sems.forEach(sem => {
+                const opt = document.createElement('option');
+                opt.value = sem;
+                opt.textContent = sem;
+                semSelect.appendChild(opt);
+            });
+            updateStudentSubjects();
+        }
+
+        function updateStudentSubjects() {
+            const course = document.getElementById('student-course').value;
+            const sem = document.getElementById('student-semester').value;
+            const subSelect = document.getElementById('student-subject');
+            subSelect.innerHTML = '<option value="ALL">All Subjects in Semester</option>';
+            
+            const subs = aktuCurriculum[course].subjects[sem] || [];
+            subs.forEach(sub => {
+                const opt = document.createElement('option');
+                opt.value = sub;
+                opt.textContent = sub;
+                subSelect.appendChild(opt);
+            });
+            filterExams();
+        }
+
+        // Initialize Admin Semesters & Subjects
+        function updateAdminSemesters() {
+            const course = document.getElementById('admin-course').value;
+            const semSelect = document.getElementById('admin-semester');
+            semSelect.innerHTML = '';
+            
+            const sems = aktuCurriculum[course].semesters;
+            sems.forEach(sem => {
+                const opt = document.createElement('option');
+                opt.value = sem;
+                opt.textContent = sem;
+                semSelect.appendChild(opt);
+            });
+            updateAdminSubjects();
+        }
+
+        function updateAdminSubjects() {
+            const course = document.getElementById('admin-course').value;
+            const sem = document.getElementById('admin-semester').value;
+            const subSelect = document.getElementById('admin-subject');
+            subSelect.innerHTML = '';
+            
+            const subs = aktuCurriculum[course].subjects[sem] || [];
+            subs.forEach(sub => {
+                const opt = document.createElement('option');
+                opt.value = sub;
+                opt.textContent = sub;
+                subSelect.appendChild(opt);
+            });
+        }
+
+        // LocalStorage Data Initialization
+        let examsList = [];
+        try {
+            const stored = localStorage.getItem('aktu_exam_portal_data_v1');
+            examsList = stored ? JSON.parse(stored) : null;
+        } catch(e) {
+            examsList = null;
+        }
+
+        if (!examsList || !Array.isArray(examsList)) {
+            examsList = [
+                {
+                    id: 1,
+                    title: "Data Structures Previous Year Question Paper (2024-25)",
+                    type: "PYQ",
+                    course: "B.Tech",
+                    semester: "Semester 3",
+                    subject: "Data Structures",
+                    date: "2026-08-18",
+                    fileName: "",
+                    fileData: "",
+                    desc: "Official AKTU end-semester question paper covering Trees, Graphs, Sorting, and Dynamic Programming."
+                },
+                {
+                    id: 2,
+                    title: "Operating Systems Online Sessional Quiz",
+                    type: "Quiz",
+                    course: "B.Tech",
+                    semester: "Semester 4",
+                    subject: "Operating Systems",
+                    date: "2026-08-17",
+                    fileName: "",
+                    fileData: "",
+                    desc: "Timed online quiz covering CPU scheduling algorithms (FCFS, SJF, Round Robin) and Deadlocks."
+                }
+            ];
+            localStorage.setItem('aktu_exam_portal_data_v1', JSON.stringify(examsList));
+        }
+
+        let activeTypeFilter = 'ALL';
+
+        function switchTab(role) {
+            const studentSec = document.getElementById('section-student');
+            const adminSec = document.getElementById('section-admin');
+            const btnStudent = document.getElementById('btn-student');
+            const btnAdmin = document.getElementById('btn-admin');
+
+            if (role === 'student') {
+                studentSec.classList.remove('hidden');
+                adminSec.classList.add('hidden');
+                btnStudent.className = "px-4 py-2 bg-indigo-700 rounded-lg text-sm font-semibold transition shadow";
+                btnAdmin.className = "px-4 py-2 bg-indigo-800 hover:bg-indigo-600 rounded-lg text-sm font-semibold transition";
+                filterExams();
+            } else {
+                adminSec.classList.remove('hidden');
+                studentSec.classList.add('hidden');
+                btnAdmin.className = "px-4 py-2 bg-indigo-700 rounded-lg text-sm font-semibold transition shadow";
+                btnStudent.className = "px-4 py-2 bg-indigo-800 hover:bg-indigo-600 rounded-lg text-sm font-semibold transition";
+                updateAdminSemesters();
+            }
+        }
+
+        function switchExamTab(type) {
+            activeTypeFilter = type;
+            ['ALL', 'Quiz', 'PYQ'].forEach(t => {
+                const btnId = t === 'ALL' ? 'tab-all' : `tab-${t.toLowerCase()}`;
+                const btn = document.getElementById(btnId);
+                if (btn) btn.className = "px-4 py-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-medium transition";
+            });
+
+            const activeBtnId = type === 'ALL' ? 'tab-all' : `tab-${type.toLowerCase()}`;
+            const activeBtn = document.getElementById(activeBtnId);
+            if (activeBtn) activeBtn.className = "px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium transition";
+
+            filterExams();
+        }
+
+        function handleExamSubmit(event) {
+            event.preventDefault();
+            const title = document.getElementById('exam-title').value;
+            const type = document.getElementById('exam-type').value;
+            const course = document.getElementById('admin-course').value;
+            const semester = document.getElementById('admin-semester').value;
+            const subject = document.getElementById('admin-subject').value;
+            const desc = document.getElementById('exam-desc').value;
+            const fileInput = document.getElementById('exam-file');
+            const date = new Date().toISOString().split('T')[0];
+
+            if (fileInput.files && fileInput.files[0]) {
+                const file = fileInput.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    saveNewExam({
+                        id: Date.now(),
+                        title,
+                        type,
+                        course,
+                        semester,
+                        subject,
+                        date,
+                        fileName: file.name,
+                        fileData: e.target.result,
+                        desc
+                    });
+                };
+                reader.readAsDataURL(file);
+            } else {
+                saveNewExam({
+                    id: Date.now(),
+                    title,
+                    type,
+                    course,
+                    semester,
+                    subject,
+                    date,
+                    fileName: "",
+                    fileData: "",
+                    desc
+                });
+            }
+        }
+
+        async function loadExamsFromServer() {
+            try {
+                const res = await fetch('/api/exams');
+                const data = await res.json();
+                if (data.success && Array.isArray(data.exams)) {
+                    examsList = data.exams;
+                    filterExams();
+                }
+            } catch (e) {}
+        }
+
+        async function saveNewExam(examObj) {
+            try {
+                const res = await fetch('/api/exams', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(examObj)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    alert(data.message || "Access Denied: Please log in as a Teacher to publish exams.");
+                    return;
+                }
+                examsList.unshift(data.exam || examObj);
+            } catch (e) {
+                alert("Unable to reach server. Please try again.");
+                return;
+            }
+            localStorage.setItem('aktu_exam_portal_data_v1', JSON.stringify(examsList));
+            alert("Assessment / Question paper published successfully!");
+            document.getElementById('exam-form').reset();
+            updateAdminSemesters();
+            switchTab('student');
+        }
+
+        function filterExams() {
+            const course = document.getElementById('student-course').value;
+            const semester = document.getElementById('student-semester').value;
+            const subject = document.getElementById('student-subject').value;
+
+            const filtered = examsList.filter(item => {
+                const typeMatch = (activeTypeFilter === 'ALL' || item.type === activeTypeFilter);
+                const courseMatch = (item.course === course);
+                const semMatch = (item.semester === semester);
+                const subMatch = (subject === 'ALL' || item.subject === subject);
+
+                return typeMatch && courseMatch && semMatch && subMatch;
+            });
+
+            renderExams(filtered);
+        }
+
+        function renderExams(list) {
+            const container = document.getElementById('exam-container');
+            container.innerHTML = '';
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="bg-white p-8 rounded-xl text-center text-slate-500 border border-slate-200">No exams, quizzes or question papers found for this course, semester, and subject. Try selecting "All Subjects".</div>`;
+                return;
+            }
+
+            list.forEach(item => {
+                const isQuiz = item.type === 'Quiz';
+                const badgeColor = isQuiz ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200';
+                
+                const card = document.createElement('div');
+                card.className = "bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition space-y-3";
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full border ${badgeColor}">
+                                ${isQuiz ? '⏱️ Online Quiz / Assessment' : '📄 Question Paper / Notes'}
+                            </span>
+                            <span class="text-xs font-medium px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md">
+                                ${item.course} | ${item.semester} | ${item.subject}
+                            </span>
+                        </div>
+                        <span class="text-xs text-slate-400">📅 ${item.date}</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-slate-800">${item.title}</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">${item.desc}</p>
+
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        ${item.fileData ? `
+                            <a href="${item.fileData}" download="${item.fileName}" class="inline-flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-4 py-2 rounded-lg border border-indigo-200 transition">
+                                📎 Download Paper (${item.fileName})
+                            </a>
+                        ` : ''}
+                        ${isQuiz ? `
+                            <button onclick="alert('Starting interactive test session for ${item.subject}...')\" class="inline-flex items-center text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-lg transition shadow">
+                                ▶ Start Online Exam
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Initialize on page load
+        updateStudentSemesters();
+        loadExamsFromServer();
+    </script>
+</body>
+</html>

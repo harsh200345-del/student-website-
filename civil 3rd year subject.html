@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civil Engineering 3rd Year Study & Lab Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 35px;
+      background: linear-gradient(135deg, #0f172a, #334155);
+      color: #ffffff;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+
+    .header p {
+      font-size: 15px;
+      color: #94a3b8;
+    }
+
+    .section-title {
+      font-size: 20px;
+      color: #0f172a;
+      margin: 35px 0 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 22px;
+      background-color: #2563eb;
+      border-radius: 3px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      margin-bottom: 25px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 850px;
+    }
+
+    thead {
+      background-color: #f8fafc;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    th {
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #475569;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .tr-lab-header td {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 10px 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 4px;
+    }
+
+    .badge-core {
+      background-color: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-elective {
+      background-color: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge-lab {
+      background-color: #f3e8ff;
+      color: #7e22ce;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-notes {
+      background-color: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-notes:hover {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-lecture {
+      background-color: #f0fdf4;
+      color: #16a34a;
+      border: 1px solid #bbf7d0;
+    }
+
+    .btn-lecture:hover {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-lab {
+      background-color: #faf5ff;
+      color: #9333ea;
+      border: 1px solid #e9d5ff;
+    }
+
+    .btn-lab:hover {
+      background-color: #9333ea;
+      color: #ffffff;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Header Section -->
+    <div class="header">
+      <h1>Department of Civil Engineering</h1>
+      <p>Third Year Academic Resource Portal (Semesters V & VI)</p>
+    </div>
+
+    <!-- Semester 5 Section -->
+    <h2 class="section-title">Semester V - Theory & Lab Subjects</h2>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Subject / Lab Name</th>
+            <th>Type</th>
+            <th>Notes / Lab Manual (PDF)</th>
+            <th>Video Lectures / Demos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Theory Subjects -->
+          <tr>
+            <td><strong>CE501</strong></td>
+            <td>Structural Analysis - II</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Structural+Analysis+2+Civil+Engineering+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Structural+Analysis+2+Civil+Engineering+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE502</strong></td>
+            <td>Design of Concrete Structures (RCC)</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Design+of+Concrete+Structures+RCC+Civil+Engineering+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Design+of+Concrete+Structures+RCC+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE503</strong></td>
+            <td>Geotechnical Engineering - I (Soil Mechanics)</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Soil+Mechanics+Geotechnical+Engineering+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Soil+Mechanics+Geotechnical+Engineering+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE504</strong></td>
+            <td>Environmental Engineering - I</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Environmental+Engineering+1+Civil+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Environmental+Engineering+1+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE505</strong></td>
+            <td>Transportation Engineering - I (Highways)</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Transportation+Engineering+Highway+Engineering+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Transportation+Engineering+Highway+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE506</strong></td>
+            <td>Hydrology & Water Resources Engineering</td>
+            <td><span class="badge badge-elective">Elective</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Hydrology+and+Water+Resources+Engineering+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Hydrology+and+Water+Resources+Engineering+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+
+          <!-- Practical Labs Header -->
+          <tr class="tr-lab-header">
+            <td colspan="5">🧪 Practical Laboratories (Semester V)</td>
+          </tr>
+
+          <tr>
+            <td><strong>CE507L</strong></td>
+            <td>Geotechnical Engineering Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Geotechnical+Engineering+Soil+Mechanics+Lab+Manual+PDF" target="_blank" class="btn btn-lab">🧪 Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Soil+Mechanics+Lab+Experiments+Civil" target="_blank" class="btn btn-lecture">▶ Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE508L</strong></td>
+            <td>Transportation Engineering Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Highway+Transportation+Engineering+Lab+Manual+PDF" target="_blank" class="btn btn-lab">🧪 Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Transportation+Engineering+Lab+Experiments" target="_blank" class="btn btn-lecture">▶ Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE509L</strong></td>
+            <td>Structural Detailing & CAD Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=RCC+Structural+Detailing+AutoCAD+Lab+Manual+PDF" target="_blank" class="btn btn-lab">🧪 Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=RCC+Structural+Detailing+AutoCAD+Tutorial" target="_blank" class="btn btn-lecture">▶ Watch Lab Demos</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Semester 6 Section -->
+    <h2 class="section-title">Semester VI - Theory & Lab Subjects</h2>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Subject / Lab Name</th>
+            <th>Type</th>
+            <th>Notes / Lab Manual (PDF)</th>
+            <th>Video Lectures / Demos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Theory Subjects -->
+          <tr>
+            <td><strong>CE601</strong></td>
+            <td>Design of Steel Structures</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Design+of+Steel+Structures+Civil+Engineering+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Design+of+Steel+Structures+Civil+Engineering+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE602</strong></td>
+            <td>Geotechnical Engineering - II (Foundation Engg)</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Foundation+Engineering+Geotechnical+2+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Foundation+Engineering+Geotechnical+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE603</strong></td>
+            <td>Environmental Engineering - II (Wastewater)</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Environmental+Engineering+2+Wastewater+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Wastewater+Environmental+Engineering+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE604</strong></td>
+            <td>Estimation, Costing & Valuation</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Estimation+Costing+and+Valuation+Civil+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Estimation+Costing+and+Valuation+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE605</strong></td>
+            <td>Construction Planning & Management (CPM/PERT)</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Construction+Planning+Management+CPM+PERT+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Construction+Planning+Management+CPM+PERT+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE606</strong></td>
+            <td>Remote Sensing & GIS Applications</td>
+            <td><span class="badge badge-elective">Elective</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Remote+Sensing+and+GIS+Civil+Engineering+Notes+PDF" target="_blank" class="btn btn-notes">📄 Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Remote+Sensing+GIS+Civil+Engineering+Lectures" target="_blank" class="btn btn-lecture">▶ Watch Lectures</a>
+            </td>
+          </tr>
+
+          <!-- Practical Labs Header -->
+          <tr class="tr-lab-header">
+            <td colspan="5">🧪 Practical Laboratories (Semester VI)</td>
+          </tr>
+
+          <tr>
+            <td><strong>CE607L</strong></td>
+            <td>Environmental Engineering Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Environmental+Engineering+Wastewater+Lab+Manual+PDF" target="_blank" class="btn btn-lab">🧪 Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Environmental+Engineering+Lab+Experiments+Water+Testing" target="_blank" class="btn btn-lecture">▶ Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE608L</strong></td>
+            <td>Computer-Aided Structural Design Lab (STAAD Pro)</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=STAAD+Pro+Structural+Design+Lab+Manual+PDF" target="_blank" class="btn btn-lab">🧪 Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=STAAD+Pro+Civil+Engineering+Tutorial+Lab" target="_blank" class="btn btn-lecture">▶ Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CE609L</strong></td>
+            <td>GIS & Surveying Software Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=QGIS+ArcGIS+Civil+Engineering+Lab+Manual+PDF" target="_blank" class="btn btn-lab">🧪 Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=QGIS+ArcGIS+Civil+Engineering+Practical+Tutorial" target="_blank" class="btn btn-lecture">▶ Watch Lab Demos</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      <p>© 2026 Department of Civil Engineering Academic Portal | All Rights Reserved</p>
+    </div>
+
+  </div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU 3rd Year Portal - Mechanical & Civil Engineering</title>
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #f8f9fa;
+            --border-color: #dee2e6;
+            --text-main: #333;
+            --theory-bg: #e3f2fd;
+            --theory-text: #0d47a1;
+            --lab-bg: #e8f5e9;
+            --lab-text: #1b5e20;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 1350px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #111;
+            font-size: 26px;
+        }
+
+        header p {
+            color: #666;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        /* Semester / Branch Tabs */
+        .tab-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: var(--secondary-color);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .sem-section {
+            display: none;
+        }
+
+        .sem-section.active {
+            display: block;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: #fff;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            font-weight: 600;
+            color: #444;
+        }
+
+        .subject-title {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .subject-code {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .subject-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 11px;
+            border-radius: 4px;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .subject-tag.theory {
+            background-color: var(--theory-bg);
+            color: var(--theory-text);
+        }
+
+        .subject-tag.lab {
+            background-color: var(--lab-bg);
+            color: var(--lab-text);
+        }
+
+        /* Inputs & Controls */
+        input[type="text"], input[type="url"] {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 13px;
+        }
+
+        input[type="file"] {
+            font-size: 12px;
+            color: #444;
+            width: 100%;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .upload-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Action Buttons */
+        .btn-open {
+            background-color: #e8f0fe;
+            color: var(--primary-color);
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-open:hover {
+            background-color: #d2e3fc;
+        }
+
+        .btn-action {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 7px 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .btn-action:hover {
+            background-color: #1557b0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>AKTU B.Tech - 3rd Year Faculty Portal</h1>
+        <p>Civil Engineering: Upload Theory Notes, Lab Manuals & Lecture Materials</p>
+    </header>
+
+    <!-- Branch & Semester Switcher Tabs -->
+    <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchSemester('mech5', this)">Mechanical - 5th Sem</button>
+        <button class="tab-btn" onclick="switchSemester('mech6', this)">Mechanical - 6th Sem</button>
+        <button class="tab-btn" onclick="switchSemester('civil5', this)">Civil - 5th Sem</button>
+        <button class="tab-btn" onclick="switchSemester('civil6', this)">Civil - 6th Sem</button>
+    </div>
+
+    <!-- MECHANICAL 5TH SEMESTER -->
+    <div id="mech5" class="sem-section active">
+        <h2>Mechanical Engineering - 5th Semester Subjects & Labs</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Subject Name</th>
+                    <th style="width: 15%;">Faculty Name</th>
+                    <th style="width: 32%;">Teacher File Upload (Notes / Labs / Videos)</th>
+                    <th style="width: 25%;">External Link Option (URL)</th>
+                    <th style="width: 8%;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="subject-title">Heat and Mass Transfer</div>
+                        <div class="subject-code">KME-501</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. R. K. Sharma"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">Design of Machine Elements-I</div>
+                        <div class="subject-code">KME-502</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Prof. A. Verma"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">Manufacturing Science & Tech-II</div>
+                        <div class="subject-code">KME-503</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. S. Kumar"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">Kinematics & Dynamics of Machines</div>
+                        <div class="subject-code">KME-504</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. M. P. Singh"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">Heat and Mass Transfer Lab</div>
+                        <div class="subject-code">KME-551</div>
+                        <span class="subject-tag lab">Practical Lab</span>
+                    </td>
+                    <td><input type="text" value="Dr. R. K. Sharma"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- MECHANICAL 6TH SEMESTER -->
+    <div id="mech6" class="sem-section">
+        <h2>Mechanical Engineering - 6th Semester Subjects & Labs</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Subject Name</th>
+                    <th style="width: 15%;">Faculty Name</th>
+                    <th style="width: 32%;">Teacher File Upload (Notes / Labs / Videos)</th>
+                    <th style="width: 25%;">External Link Option (URL)</th>
+                    <th style="width: 8%;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="subject-title">Design of Machine Elements-II</div>
+                        <div class="subject-code">KME-601</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Prof. A. Verma"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">CAD / CAM</div>
+                        <div class="subject-code">KME-602</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. P. Gupta"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">Refrigeration and Air Conditioning</div>
+                        <div class="subject-code">KME-603</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. V. K. Mishra"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">CAD / CAM Lab</div>
+                        <div class="subject-code">KME-651</div>
+                        <span class="subject-tag lab">Practical Lab</span>
+                    </td>
+                    <td><input type="text" value="Dr. P. Gupta"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- CIVIL 5TH SEMESTER -->
+    <div id="civil5" class="sem-section">
+        <h2>Civil Engineering - 5th Semester Subjects & Labs</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Subject Name</th>
+                    <th style="width: 15%;">Faculty Name</th>
+                    <th style="width: 32%;">Teacher File Upload (Notes / Labs / Videos)</th>
+                    <th style="width: 25%;">External Link Option (URL)</th>
+                    <th style="width: 8%;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="subject-title">Design of Concrete Structures-I</div>
+                        <div class="subject-code">KCE-501</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. R. P. Singh"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">Geotechnical Engineering</div>
+                        <div class="subject-code">KCE-502</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. A. K. Mishra"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">Hydrology & Water Resources Engg</div>
+                        <div class="subject-code">KCE-503</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Prof. S. Tyagi"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">Foundation Engineering</div>
+                        <div class="subject-code">KCE-504</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. A. K. Mishra"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">Geotechnical Engineering Lab</div>
+                        <div class="subject-code">KCE-551</div>
+                        <span class="subject-tag lab">Practical Lab</span>
+                    </td>
+                    <td><input type="text" value="Dr. A. K. Mishra"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- CIVIL 6TH SEMESTER -->
+    <div id="civil6" class="sem-section">
+        <h2>Civil Engineering - 6th Semester Subjects & Labs</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Subject Name</th>
+                    <th style="width: 15%;">Faculty Name</th>
+                    <th style="width: 32%;">Teacher File Upload (Notes / Labs / Videos)</th>
+                    <th style="width: 25%;">External Link Option (URL)</th>
+                    <th style="width: 8%;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="subject-title">Design of Steel Structures</div>
+                        <div class="subject-code">KCE-601</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. R. P. Singh"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">Environmental Engineering-I</div>
+                        <div class="subject-code">KCE-602</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Prof. N. Sharma"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">Transportation Engineering-I</div>
+                        <div class="subject-code">KCE-603</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. V. Rastogi"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="subject-title">CAD / Structural Detailing Lab</div>
+                        <div class="subject-code">KCE-651</div>
+                        <span class="subject-tag lab">Practical Lab</span>
+                    </td>
+                    <td><input type="text" value="Dr. R. P. Singh"></td>
+                    <td><div class="input-group"><input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip"></div></td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function switchSemester(semId, btn) {
+        document.querySelectorAll('.sem-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.classList.remove('active');
+        });
+
+        document.getElementById(semId).classList.add('active');
+        if (btn) {
+            btn.classList.add('active');
+        } else {
+            // Fallback if triggered programmatically
+            event.currentTarget.classList.add('active');
+        }
+    }
+
+    // Handles local file uploads by teachers and creates an instant preview button
+    function handleTeacherUpload(input) {
+        const file = input.files[0];
+        const cell = input.closest('td');
+        
+        if (file) {
+            const blobUrl = URL.createObjectURL(file);
+            
+            // Check if preview button already exists inside this cell
+            let previewBtn = cell.querySelector('.btn-preview-uploaded');
+            if (!previewBtn) {
+                previewBtn = document.createElement('button');
+                previewBtn.type = 'button';
+                previewBtn.className = 'btn-open btn-preview-uploaded';
+                previewBtn.style.marginTop = '4px';
+                cell.querySelector('.input-group').appendChild(previewBtn);
+            }
+            previewBtn.innerText = `View: ${file.name}`;
+            previewBtn.onclick = function() {
+                window.open(blobUrl, '_blank');
+            };
+        }
+    }
+
+    function openLink(btn) {
+        const cell = btn.closest('td');
+        const input = cell.querySelector('input[type="url"]');
+        
+        if (input && input.value.trim() !== "") {
+            window.open(input.value.trim(), '_blank');
+        } else {
+            alert('Please enter a valid URL in this field first.');
+        }
+    }
+
+    function saveData(btn) {
+        const row = btn.closest('tr');
+        const subjectName = row.querySelector('.subject-title').innerText;
+        alert(`Successfully saved record and files for: ${subjectName}`);
+    }
+</script> 
+<div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="Attendece 3RD year portal .html" target="_top">Attendece 3RD year portal </a></div>
+</body>
+</html>

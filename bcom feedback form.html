@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Com Student Feedback Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+
+    <!-- Background Graphic Design Elements (Glowing Ambient Blobs) -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Main Card Container -->
+    <div class="max-w-lg w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl overflow-hidden border border-white/20 relative z-10">
+        
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-emerald-800 to-teal-800 p-8 text-center text-white">
+            <div class="inline-flex items-center justify-center w-12 h-12 bg-white/10 rounded-2xl mb-3 text-2xl font-bold backdrop-blur-sm border border-white/20">
+                📊
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">B.Com Feedback Portal</h1>
+            <p class="text-emerald-100 text-xs sm:text-sm mt-1 opacity-90">Share your thoughts to help us enhance the commerce curriculum</p>
+        </div>
+
+        <!-- Form Wrapper -->
+        <div id="formWrapper" class="p-8">
+            <form id="feedbackForm" class="space-y-5">
+                
+                <!-- Student Name Box -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Student Name</label>
+                    <input type="text" id="studentName" required placeholder="Enter your full name" 
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition duration-200 text-sm">
+                </div>
+
+                <!-- Year Box & Branch Box Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Year Box -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Academic Year</label>
+                        <select id="bcomYear" required 
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition duration-200 bg-white text-sm">
+                            <option value="">Select Year...</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                        </select>
+                    </div>
+
+                    <!-- All Branch Box -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Branch / Specialization</label>
+                        <select id="bcomBranch" required 
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition duration-200 bg-white text-sm">
+                            <option value="">Select Branch...</option>
+                            <option value="B.Com (General)">B.Com (General)</option>
+                            <option value="B.Com (Hons)">B.Com (Hons)</option>
+                            <option value="B.Com (Accounting & Finance)">B.Com (Accounting & Finance)</option>
+                            <option value="B.Com (Banking & Insurance)">B.Com (Banking & Insurance)</option>
+                            <option value="B.Com (Computer Applications)">B.Com (Computer Applications)</option>
+                            <option value="B.Com (Financial Markets)">B.Com (Financial Markets)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Suggestion Box -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Suggestion Box</label>
+                    <textarea id="suggestionBox" rows="4" required placeholder="Write your curriculum feedback, suggestions, or comments here..." 
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition duration-200 text-sm resize-none"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" 
+                    class="w-full bg-gradient-to-r from-emerald-800 to-teal-800 hover:from-emerald-900 hover:to-teal-900 active:scale-[0.98] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-900/20 transition-all duration-200 text-sm">
+                    Submit Feedback
+                </button>
+            </form>
+        </div>
+
+        <!-- Thank You Message Container (Hidden by Default) -->
+        <div id="thankYouMessage" class="hidden p-12 text-center fade-in space-y-4">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full text-3xl font-bold mb-1 shadow-inner">
+                ✓
+            </div>
+            <h2 class="text-3xl font-extrabold text-slate-800 tracking-tight">Thank You!</h2>
+            <p class="text-slate-600 text-sm max-w-sm mx-auto leading-relaxed">
+                We appreciate you taking the time to share your feedback. Your response has been successfully recorded.
+            </p>
+            <div class="pt-4">
+                <button onclick="resetForm()" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 rounded-xl transition">
+                    ← Submit Another Response
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Interaction Logic -->
+    <script>
+        const feedbackForm = document.getElementById('feedbackForm');
+        const formWrapper = document.getElementById('formWrapper');
+        const thankYouMessage = document.getElementById('thankYouMessage');
+
+        feedbackForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Capture form values
+            const feedbackData = {
+                studentName: document.getElementById('studentName').value,
+                year: document.getElementById('bcomYear').value,
+                branch: document.getElementById('bcomBranch').value,
+                suggestion: document.getElementById('suggestionBox').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Log data (ready for backend / database integration)
+            console.log('B.Com Feedback Submitted:', feedbackData);
+
+            // Transition UI views
+            formWrapper.classList.add('hidden');
+            thankYouMessage.classList.remove('hidden');
+        });
+
+        function resetForm() {
+            feedbackForm.reset();
+            thankYouMessage.classList.add('hidden');
+            formWrapper.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

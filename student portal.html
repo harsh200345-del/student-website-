@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPortal - Unit-Wise Notes & Video Lectures</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --accent-blue: #38bdf8;
+            --accent-purple: #a855f7;
+            --accent-emerald: #34d399;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background Glows */
+        .glow-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .glow-2 {
+            position: absolute;
+            top: 40%;
+            right: -10%;
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .cta-btn-nav {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #fff;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+        }
+
+        .cta-btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            z-index: 1;
+            padding: 5rem 5% 4rem;
+            text-align: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent-blue);
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-sub);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            max-width: 780px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #fff;
+            padding: 0.85rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 0.85rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: #475569;
+        }
+
+        /* Purpose Highlight Section */
+        .purpose-section {
+            position: relative;
+            z-index: 1;
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-sub);
+            font-size: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 16px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        /* Interactive Course Explorer */
+        .courses-section {
+            position: relative;
+            z-index: 1;
+            padding: 2rem 5% 5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .course-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-sub);
+            padding: 0.6rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .course-display-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .course-display-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .course-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .course-info p {
+            color: var(--text-sub);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .unit-preview-list {
+            list-style: none;
+        }
+
+        .unit-item {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .unit-item span {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .unit-badges {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .badge-tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .badge-notes {
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--accent-emerald);
+        }
+
+        .badge-lectures {
+            background: rgba(168, 85, 247, 0.15);
+            color: var(--accent-purple);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: rgba(30, 41, 59, 0.5);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 2.5rem 5%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .stat-item h4 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+        }
+
+        .stat-item p {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 5% 2rem;
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">
+            <span>🎓</span> EduSphere
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About Portal</a></li>
+            <li><a href="#courses">Supported Courses</a></li>
+            <li><a href="#features">Features</a></li>
+        </ul>
+        <a href="#courses" class="cta-btn-nav">Access Notes</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="badge-pill">
+            <span>✨</span> Dedicated Student Resource Hub
+        </div>
+        <h1>Unit-Wise <span>Notes & Video Lectures</span> for College Higher Education</h1>
+        <p>
+            This portal is specially designed to empower students across <strong>B.Tech, M.Tech, BCA, BBA, MBA, B.Com, and B.Pharma</strong>. Access structured, unit-by-unit study materials and expert lectures for every semester in one clean place.
+        </p>
+        <div class="hero-actions">
+            <a href="#courses" class="btn-primary">
+                Select Your Degree <span>→</span>
+            </a>
+            <a href="#features" class="btn-secondary">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Stats Counter Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <h4>7+</h4>
+            <p>Degree Programs</p>
+        </div>
+        <div class="stat-item">
+            <h4>100%</h4>
+            <p>Unit-Wise Coverage</p>
+        </div>
+        <div class="stat-item">
+            <h4>1,000+</h4>
+            <p>PDF Notes & Videos</p>
+        </div>
+        <div class="stat-item">
+            <h4>Free</h4>
+            <p>Open Access for All</p>
+        </div>
+    </div>
+
+    <!-- Purpose & Core Features -->
+    <section class="purpose-section" id="features">
+        <div class="section-header">
+            <h2>Why This Portal Was Built</h2>
+            <p>Everything you need to master your university syllabus without searching multiple websites.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📑</div>
+                <h3>Unit-Wise PDF Notes</h3>
+                <p>Crisp, well-organized hand-written and digital notes broken down strictly by Unit 1 through Unit 5 for easy exam preparation.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎥</div>
+                <h3>Curated Video Lectures</h3>
+                <p>Hand-picked, high-quality video tutorials mapped directly to each unit topic so you never get stuck on complex theory.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Tailored for 7 Streams</h3>
+                <p>Exclusively catered to undergraduate and postgraduate curricula: Engineering, Management, Computer Applications, Commerce, and Pharmacy.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Course Explorer -->
+    <section class="courses-section" id="courses">
+        <div class="section-header">
+            <h2>Supported Degrees & Branches</h2>
+            <p>Click on your course to preview available unit materials and lecture series.</p>
+        </div>
+
+        <!-- Interactive Degree Selector Tabs -->
+        <div class="course-tabs">
+            <button class="tab-btn active" onclick="switchCourse('btech', this)">B.Tech</button>
+            <button class="tab-btn" onclick="switchCourse('mtech', this)">M.Tech</button>
+            <button class="tab-btn" onclick="switchCourse('bca', this)">BCA</button>
+            <button class="tab-btn" onclick="switchCourse('bba', this)">BBA</button>
+            <button class="tab-btn" onclick="switchCourse('mba', this)">MBA</button>
+            <button class="tab-btn" onclick="switchCourse('bcom', this)">B.Com</button>
+            <button class="tab-btn" onclick="switchCourse('bpharma', this)">B.Pharma</button>
+        </div>
+
+        <!-- Dynamic Content Display -->
+        <div class="course-display-card" id="courseDisplayCard">
+            <div class="course-info">
+                <h3 id="courseTitle">Bachelor of Technology (B.Tech)</h3>
+                <p id="courseDesc">Complete unit-wise syllabus coverage for Computer Science, Electrical, Mechanical, Civil, and Electronics branches.</p>
+                <a href="courses.html" class="btn-primary">Explore All Subjects</a>
+            </div>
+
+            <div class="unit-preview-container">
+                <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-sub); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">
+                    Live Unit Module Sample
+                </div>
+                <div class="unit-preview-list" id="unitPreviewList">
+                    <!-- Populated via Javascript -->
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.25rem;">
+                    <a href="student.html" class="btn-primary" style="padding:0.55rem 1rem;font-size:0.85rem;">Student Login</a>
+                    <a href="teacher-login.html" class="btn-secondary" style="padding:0.55rem 1rem;font-size:0.85rem;">Teacher Portal</a>
+                    <a href="attendance.html" class="btn-secondary" style="padding:0.55rem 1rem;font-size:0.85rem;">Attendance Portal</a>
+                    <a href="notice portal .html" class="btn-secondary" style="padding:0.55rem 1rem;font-size:0.85rem;">Notice Portal</a>
+                    <a href="exam portal .html" class="btn-secondary" style="padding:0.55rem 1rem;font-size:0.85rem;">Exam Portal</a>
+                    <a href="student report card.html" class="btn-secondary" style="padding:0.55rem 1rem;font-size:0.85rem;">Report Card</a>
+                    <a href="HELP DESK.HTML" class="btn-secondary" style="padding:0.55rem 1rem;font-size:0.85rem;">Help Desk</a>
+                    <a href="final feedback and thank you page.html" class="btn-secondary" style="padding:0.55rem 1rem;font-size:0.85rem;">Feedback</a>
+                    <a href="B PHARAMA COURSE.HTML" class="btn-secondary" style="padding:0.55rem 1rem;font-size:0.85rem;">B.Pharma</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>EduSphere Student Learning Portal</strong></p>
+        <p>Designed specifically to assist BTech, MTech, BCA, BBA, MBA, BCom, and BPharma students with structured unit notes and video lectures.</p>
+        <p style="margin-top: 1.5rem; font-size: 0.8rem; color: #64748b;">© 2026 Academic Student Portal. All rights reserved.</p>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        // Data structure for the supported courses
+        const courseData = {
+            btech: {
+                title: "Bachelor of Technology (B.Tech)",
+                desc: "Complete syllabus breakdown across CSE, Electrical (EE), Mechanical (ME), Electronics (ECE), and Civil Engineering.",
+                units: [
+                    { name: "Unit 1: Data Structures & Core Theory", notes: true, lectures: true },
+                    { name: "Unit 2: Circuit Analysis & Systems", notes: true, lectures: true },
+                    { name: "Unit 3: Applied Mathematics & Algorithms", notes: true, lectures: true },
+                    { name: "Unit 4: Advanced Domain Electives", notes: true, lectures: true }
+                ]
+            },
+            mtech: {
+                title: "Master of Technology (M.Tech)",
+                desc: "Advanced specialization notes, research methodology guides, dissertation frameworks, and technical lectures.",
+                units: [
+                    { name: "Unit 1: Advanced Specialization Core", notes: true, lectures: true },
+                    { name: "Unit 2: Research Methodology & Modeling", notes: true, lectures: true },
+                    { name: "Unit 3: Elective Specialization Modules", notes: true, lectures: true },
+                    { name: "Unit 4: Dissertation & Thesis Defense", notes: true, lectures: true }
+                ]
+            },
+            bca: {
+                title: "Bachelor of Computer Applications (BCA)",
+                desc: "Focused on Software Development, Database Management, Web Technologies, Programming Languages, and Networking.",
+                units: [
+                    { name: "Unit 1: Database Management Systems", notes: true, lectures: true },
+                    { name: "Unit 2: Web Development & JavaScript", notes: true, lectures: true },
+                    { name: "Unit 3: Object-Oriented Programming", notes: true, lectures: true },
+                    { name: "Unit 4: Computer Networks & Security", notes: true, lectures: true }
+                ]
+            },
+            bba: {
+                title: "Bachelor of Business Administration (BBA)",
+                desc: "Unit-wise notes for Principles of Management, Business Economics, Financial Accounting, and Organizational Behavior.",
+                units: [
+                    { name: "Unit 1: Principles of Management", notes: true, lectures: true },
+                    { name: "Unit 2: Financial Accounting Fundamentals", notes: true, lectures: true },
+                    { name: "Unit 3: Marketing Strategy & Planning", notes: true, lectures: true },
+                    { name: "Unit 4: Business Laws & Environment", notes: true, lectures: true }
+                ]
+            },
+            mba: {
+                title: "Master of Business Administration (MBA)",
+                desc: "Strategic management frameworks, corporate finance, human resource management, and digital marketing units.",
+                units: [
+                    { name: "Unit 1: Strategic Management & Leadership", notes: true, lectures: true },
+                    { name: "Unit 2: Corporate Finance & Valuation", notes: true, lectures: true },
+                    { name: "Unit 3: Marketing Analytics & Consumer Behavior", notes: true, lectures: true },
+                    { name: "Unit 4: Operations & Supply Chain", notes: true, lectures: true }
+                ]
+            },
+            bcom: {
+                title: "Bachelor of Commerce (B.Com)",
+                desc: "Structured material covering Financial Accounting, Auditing, Corporate Tax Planning, Costing, and Business Law.",
+                units: [
+                    { name: "Unit 1: Corporate & Financial Accounting", notes: true, lectures: true },
+                    { name: "Unit 2: Income Tax Law & Practice", notes: true, lectures: true },
+                    { name: "Unit 3: Cost & Management Accounting", notes: true, lectures: true },
+                    { name: "Unit 4: Business Statistics & Economics", notes: true, lectures: true }
+                ]
+            },
+            bpharma: {
+                title: "Bachelor of Pharmacy (B.Pharma)",
+                desc: "Detailed unit diagrams, notes, and lectures for Pharmaceutics, Human Anatomy, Medicinal Chemistry, and Pharmacology.",
+                units: [
+                    { name: "Unit 1: Human Anatomy & Physiology", notes: true, lectures: true },
+                    { name: "Unit 2: Pharmaceutical Analysis & Chemistry", notes: true, lectures: true },
+                    { name: "Unit 3: Pharmacognosy & Phytochemistry", notes: true, lectures: true },
+                    { name: "Unit 4: Pharmacology & Toxicology", notes: true, lectures: true }
+                ]
+            }
+        };
+
+        function switchCourse(key, element) {
+            // Update active tab styling
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+
+            // Get selected data
+            const data = courseData[key];
+
+            // Update DOM text
+            document.getElementById('courseTitle').innerText = data.title;
+            document.getElementById('courseDesc').innerText = data.desc;
+
+            // Render unit preview items
+            const unitList = document.getElementById('unitPreviewList');
+            unitList.innerHTML = '';
+
+            data.units.forEach(unit => {
+                const item = document.createElement('div');
+                item.className = 'unit-item';
+                item.innerHTML = `
+                    <span>${unit.name}</span>
+                    <div class="unit-badges">
+                        <span class="badge-tag badge-notes">📄 PDF Notes</span>
+                        <span class="badge-tag badge-lectures">▶ Video Lecture</span>
+                    </div>
+                `;
+                unitList.appendChild(item);
+            });
+        }
+
+        // Initialize default view (B.Tech)
+        document.addEventListener('DOMContentLoaded', () => {
+            switchCourse('btech', document.querySelector('.tab-btn.active'));
+        });
+    </script>
+</body>
+</html>

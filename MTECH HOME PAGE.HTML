@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Tech Academic & Portal Gateway</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #10b981;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        /* Branch Grid Cards */
+        .branch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 25px;
+        }
+
+        .branch-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--secondary);
+        }
+
+        .branch-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .branch-card h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .branch-card p {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        .branch-card strong {
+            color: var(--text-main);
+        }
+
+        /* Portal Login Section */
+        .portal-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--accent);
+        }
+
+        .login-card.teacher-portal {
+            border-top-color: #8b5cf6;
+        }
+
+        .login-card h3 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"], 
+        input[type="password"], 
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            opacity: 0.92;
+        }
+
+        .btn.teacher-btn {
+            background-color: #8b5cf6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+
+        @media(max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Master of Technology (M.Tech) Portal</h1>
+        <p>Advanced Engineering Education, Specialization Insights & Access Hub</p>
+    </header>
+
+    <nav>
+        <a href="#branches">M.Tech Branches & Details</a>
+        <a href="#portals">Student & Teacher Logins</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- BRANCH DETAILS SECTION -->
+        <section id="branches">
+            <h2 class="section-title">M.Tech Specialization Branches</h2>
+            <p class="section-subtitle">Comprehensive breakdown of advanced engineering domains, eligibility, and career pathways.</p>
+            
+            <div class="branch-grid">
+                
+                <!-- CSE -->
+                <div class="branch-card">
+                    <h3>Computer Science & Engineering (CSE)</h3>
+                    <p><strong>Core Focus:</strong> Advanced algorithms, Artificial Intelligence, Machine Learning, Deep Learning, Cloud Computing, and Cyber Security architectures.</p>
+                    <p><strong>Eligibility:</strong> B.E. / B.Tech in CSE, IT, or MCA with a valid GATE score or institution entrance test.</p>
+                    <p><strong>Career Scope:</strong> AI Research Scientist, Senior Software Architect, Cloud Solution Expert, Data Scientist.</p>
+                </div>
+
+                <!-- VLSI Design -->
+                <div class="branch-card">
+                    <h3>VLSI Design & Embedded Systems</h3>
+                    <p><strong>Core Focus:</strong> Semiconductor chip design, Verilog/VHDL hardware description, System-on-Chip (SoC) architectures, and IoT hardware.</p>
+                    <p><strong>Eligibility:</strong> B.E. / B.Tech in Electronics & Communication (ECE) or Electrical Engineering.</p>
+                    <p><strong>Career Scope:</strong> VLSI Design Engineer, Physical Verification Specialist, ASIC Engineer at top tech firms.</p>
+                </div>
+
+                <!-- Thermal Engineering -->
+                <div class="branch-card">
+                    <h3>Thermal Engineering (Mechanical)</h3>
+                    <p><strong>Core Focus:</strong> Advanced thermodynamics, fluid dynamics, Computational Fluid Dynamics (CFD), heat transfer, and renewable energy systems.</p>
+                    <p><strong>Eligibility:</strong> B.E. / B.Tech in Mechanical or Automobile Engineering.</p>
+                    <p><strong>Career Scope:</strong> Thermal Design Consultant, CFD Analyst, Energy Systems R&D Specialist, Power Plant Engineer.</p>
+                </div>
+
+                <!-- Structural Engineering -->
+                <div class="branch-card">
+                    <h3>Structural Engineering (Civil)</h3>
+                    <p><strong>Core Focus:</strong> Earthquake-resistant structure design, advanced concrete technology, finite element analysis (FEA), and bridge engineering.</p>
+                    <p><strong>Eligibility:</strong> B.E. / B.Tech in Civil Engineering.</p>
+                    <p><strong>Career Scope:</strong> Senior Structural Consultant, Design Engineer for mega infrastructure, Geotechnical Specialist.</p>
+                </div>
+
+                <!-- Power Systems -->
+                <div class="branch-card">
+                    <h3>Power Systems & Drives</h3>
+                    <p><strong>Core Focus:</strong> Smart grids, electrical machine drives, high voltage engineering, protection systems, and renewable integration.</p>
+                    <p><strong>Eligibility:</strong> B.E. / B.Tech in Electrical or Electrical & Electronics Engineering.</p>
+                    <p><strong>Career Scope:</strong> Power System Planning Engineer, Smart Grid Consultant, Electrical R&D Engineer.</p>
+                </div>
+
+                <!-- Data Analytics -->
+                <div class="branch-card">
+                    <h3>Data Analytics & Information Security</h3>
+                    <p><strong>Core Focus:</strong> Big data ecosystems, predictive modeling, statistical learning, network security, cryptography, and digital forensics.</p>
+                    <p><strong>Eligibility:</strong> B.E. / B.Tech in any engineering stream, MCA, or M.Sc in Mathematics/Statistics.</p>
+                    <p><strong>Career Scope:</strong> Big Data Architect, Information Security Analyst, Cyber Defense Specialist.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- LOGIN PORTALS SECTION -->
+        <section id="portals">
+            <h2 class="section-title">Portal Access Gateways</h2>
+            <p class="section-subtitle">Secure authentication portals for registered students and faculty members.</p>
+            
+            <div class="portal-wrapper">
+                
+                <!-- Student Login -->
+                <div class="login-card">
+                    <h3>Student Portal Login</h3>
+                    <form onsubmit="event.preventDefault(); alert('Student Login Successful! Redirecting to dashboard...');">
+                        <div class="form-group">
+                            <label for="studentId">Enrollment / Roll Number</label>
+                            <input type="text" id="studentId" placeholder="Enter your university roll number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentBranch">Select Specialization</label>
+                            <select id="studentBranch" required>
+                                <option value="" disabled selected>-- Choose Branch --</option>
+                                <option value="cse">Computer Science & Engineering</option>
+                                <option value="vlsi">VLSI Design & Embedded Systems</option>
+                                <option value="thermal">Thermal Engineering</option>
+                                <option value="structural">Structural Engineering</option>
+                                <option value="power">Power Systems & Drives</option>
+                                <option value="data">Data Analytics & Information Security</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentPass">Password</label>
+                            <input type="password" id="studentPass" placeholder="Enter your secure password" required>
+                        </div>
+                        <button type="submit" class="btn">Login as Student</button>
+                    </form>
+                </div>
+
+                <!-- Teacher Login -->
+                <div class="login-card teacher-portal">
+                    <h3>Faculty Portal Login</h3>
+                    <form onsubmit="event.preventDefault(); alert('Faculty Login Successful! Redirecting to panel...');">
+                        <div class="form-group">
+                            <label for="teacherId">Faculty Email / ID</label>
+                            <input type="text" id="teacherId" placeholder="Enter official faculty email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherDept">Department</label>
+                            <select id="teacherDept" required>
+                                <option value="" disabled selected>-- Choose Department --</option>
+                                <option value="cse">Department of Computer Science & Engineering</option>
+                                <option value="ece">Department of Electronics & Communication</option>
+                                <option value="mech">Department of Mechanical Engineering</option>
+                                <option value="civil">Department of Civil Engineering</option>
+                                <option value="ee">Department of Electrical Engineering</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherPass">Password</label>
+                            <input type="password" id="teacherPass" placeholder="Enter your faculty password" required>
+                        </div>
+                        <button type="submit" class="btn teacher-btn">Login as Faculty</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 M.Tech Academic Portal System. All Rights Reserved.</p>
+    </footer>
+<script></script>
+<div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="mtech.html" target="_top"> MTECH PAGE</a></div>
+</body>
+</html>

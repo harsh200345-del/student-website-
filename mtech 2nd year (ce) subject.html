@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Tech Civil Engineering (CE) - 1st Year Curriculum Sheet</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --primary-light: #3b82f6;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            
+            --badge-theory-bg: #dbeafe;
+            --badge-theory-text: #1e40af;
+            --badge-practical-bg: #dcfce7;
+            --badge-practical-text: #166534;
+            --badge-spec-bg: #f3e8ff;
+            --badge-spec-text: #6b21a8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color:rgb(5, 5, 135);
+            color: var(--text-color);
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .table-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        tr.sem-header td {
+            background-color: #f8fafc;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        tbody tr:hover:not(.sem-header) {
+            background-color: #f8fafc;
+        }
+
+        .subject-title {
+            font-weight: 600;
+            display: block;
+            color: var(--text-color);
+        }
+
+        .subject-code {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-theory {
+            background-color: var(--badge-theory-bg);
+            color: var(--badge-theory-text);
+        }
+
+        .badge-practical {
+            background-color: var(--badge-practical-bg);
+            color: var(--badge-practical-text);
+        }
+
+        .badge-spec {
+            background-color: var(--badge-spec-bg);
+            color: var(--badge-spec-text);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-lecture {
+            background-color: var(--primary-light);
+            color: #ffffff;
+        }
+
+        .btn-lecture:hover {
+            background-color: var(--primary-color);
+        }
+
+        .btn-notes {
+            background-color: #ffffff;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-notes:hover {
+            background-color: #f1f5f9;
+        }
+
+       
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.1rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .resource-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .resource-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .resource-list a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .resource-list a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>M.Tech Civil Engineering (CE) — 1st Year Curriculum</h1>
+        <p>Comprehensive subject breakdown across specializations including lecture resources, study notes, and laboratory practicals.</p>
+    </header>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Semester</th>
+                        <th style="width: 30%;">Subject & Code</th>
+                        <th style="width: 13%;">Type</th>
+                        <th style="width: 20%;">Specialization Track</th>
+                        <th style="width: 125px;">Lectures</th>
+                        <th style="width: 125px;">Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="sem-header">
+                        <td colspan="6">Semester I</td>
+                    </tr>
+                    <tr>
+                        <td>Sem 1</td>
+                        <td>
+                            <span class="subject-title">Advanced Structural Analysis & Dynamics</span>
+                            <span class="subject-code">CE-501</span>
+                        </td>
+                        <td><span class="badge badge-theory">Theory</span></td>
+                        <td><span class="badge badge-spec">Structural Eng.</span></td>
+                        <td><button class="btn btn-lecture" onclick="showResources('Advanced Structural Analysis', 'lectures')"> Lectures</button></td>
+                        <td><button class="btn btn-notes" onclick="showResources('Advanced Structural Analysis', 'notes')"> Notes</button></td>
+                    </tr>
+                    <tr>
+                        <td>Sem 1</td>
+                        <td>
+                            <span class="subject-title">Advanced Soil Mechanics & Foundation Design</span>
+                            <span class="subject-code">CE-503</span>
+                        </td>
+                        <td><span class="badge badge-theory">Theory</span></td>
+                        <td><span class="badge badge-spec">Geotechnical Eng.</span></td>
+                        <td><button class="btn btn-lecture" onclick="showResources('Advanced Soil Mechanics', 'lectures')"> Lectures</button></td>
+                        <td><button class="btn btn-notes" onclick="showResources('Advanced Soil Mechanics', 'notes')">Notes</button></td>
+                    </tr>
+                    <tr>
+                        <td>Sem 1</td>
+                        <td>
+                            <span class="subject-title">Highway Materials & Pavement Design</span>
+                            <span class="subject-code">CE-505</span>
+                        </td>
+                        <td><span class="badge badge-theory">Theory</span></td>
+                        <td><span class="badge badge-spec">Transportation Eng.</span></td>
+                        <td><button class="btn btn-lecture" onclick="showResources('Highway Materials & Pavement Design', 'lectures')"> Lectures</button></td>
+                        <td><button class="btn btn-notes" onclick="showResources('Highway Materials & Pavement Design', 'notes')"> Notes</button></td>
+                    </tr>
+                    <tr>
+                        <td>Sem 1</td>
+                        <td>
+                            <span class="subject-title">Advanced Concrete Testing & NDT Lab</span>
+                            <span class="subject-code">CE-507L</span>
+                        </td>
+                        <td><span class="badge badge-practical">Practical</span></td>
+                        <td><span class="badge badge-spec">Structural / Materials</span></td>
+                        <td><button class="btn btn-lecture" onclick="showResources('Advanced Concrete Lab', 'lectures')"> Demos</button></td>
+                        <td><button class="btn btn-notes" onclick="showResources('Advanced Concrete Lab', 'notes')"> Manuals</button></td>
+                    </tr>
+                    <tr>
+                        <td>Sem 1</td>
+                        <td>
+                            <span class="subject-title">Computational Methods & CAD Lab</span>
+                            <span class="subject-code">CE-509L</span>
+                        </td>
+                        <td><span class="badge badge-practical">Practical</span></td>
+                        <td><span class="badge badge-spec">Computational Track</span></td>
+                        <td><button class="btn btn-lecture" onclick="showResources('Computational Methods Lab', 'lectures')"> Demos</button></td>
+                        <td><button class="btn btn-notes" onclick="showResources('Computational Methods Lab', 'notes')"> Manuals</button></td>
+                    </tr>
+
+
+                    <tr class="sem-header">
+                        <td colspan="6">Semester II</td>
+                    </tr>
+                    <tr>
+                        <td>Sem 2</td>
+                        <td>
+                            <span class="subject-title">Finite Element Method in Civil Engineering</span>
+                            <span class="subject-code">CE-502</span>
+                        </td>
+                        <td><span class="badge badge-theory">Theory</span></td>
+                        <td><span class="badge badge-spec">Structural / Computational</span></td>
+                        <td><button class="btn btn-lecture" onclick="showResources('Finite Element Method', 'lectures')"> Lectures</button></td>
+                        <td><button class="btn btn-notes" onclick="showResources('Finite Element Method', 'notes')"> Notes</button></td>
+                    </tr>
+                    <tr>
+                        <td>Sem 2</td>
+                        <td>
+                            <span class="subject-title">Environmental Impact Assessment & Waste Management</span>
+                            <span class="subject-code">CE-504</span>
+                        </td>
+                        <td><span class="badge badge-theory">Theory</span></td>
+                        <td><span class="badge badge-spec">Environmental Eng.</span></td>
+                        <td><button class="btn btn-lecture" onclick="showResources('EIA & Waste Management', 'lectures')"> Lectures</button></td>
+                        <td><button class="btn btn-notes" onclick="showResources('EIA & Waste Management', 'notes')"> Notes</button></td>
+                    </tr>
+                    <tr>
+                        <td>Sem 2</td>
+                        <td>
+                            <span class="subject-title">Construction Planning, Management & BIM</span>
+                            <span class="subject-code">CE-506</span>
+                        </td>
+                        <td><span class="badge badge-theory">Theory</span></td>
+                        <td><span class="badge badge-spec">Construction Management</span></td>
+                        <td><button class="btn btn-lecture" onclick="showResources('Construction Planning & BIM', 'lectures')"> Lectures</button></td>
+                        <td><button class="btn btn-notes" onclick="showResources('Construction Planning & BIM', 'notes')"> Notes</button></td>
+                    </tr>
+                    <tr>
+                        <td>Sem 2</td>
+                        <td>
+                            <span class="subject-title">Advanced Geotechnical & Environmental Lab</span>
+                            <span class="subject-code">CE-508L</span>
+                        </td>
+                        <td><span class="badge badge-practical">Practical</span></td>
+                        <td><span class="badge badge-spec">Geotechnical / Environmental</span></td>
+                        <td><button class="btn btn-lecture" onclick="showResources('Geotech & Environmental Lab', 'lectures')"> Demos</button></td>
+                        <td><button class="btn btn-notes" onclick="showResources('Geotech & Environmental Lab', 'notes')"> Manuals</button></td>
+                    </tr>
+                    <tr>
+                        <td>Sem 2</td>
+                        <td>
+                            <span class="subject-title">GIS, Remote Sensing & Transportation Simulation Lab</span>
+                            <span class="subject-code">CE-510L</span>
+                        </td>
+                        <td><span class="badge badge-practical">Practical</span></td>
+                        <td><span class="badge badge-spec">Transportation / GIS</span></td>
+                        <td><button class="btn btn-lecture" onclick="showResources('GIS & Traffic Lab', 'lectures')"> Demos</button></td>
+                        <td><button class="btn btn-notes" onclick="showResources('GIS & Traffic Lab', 'notes')"> Manuals</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal" id="resourceModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Resources</h3>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div id="modalBody">
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function showResources(subject, type) {
+        const modal = document.getElementById('resourceModal');
+        const title = document.getElementById('modalTitle');
+        const body = document.getElementById('modalBody');
+
+        title.innerText = `${subject} (${type.toUpperCase()})`;
+        
+        let content = '';
+        if (type === 'lectures') {
+            content = `
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 0.5rem;">Access recorded lectures and video tutorials:</p>
+                <ul class="resource-list">
+                    <li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(subject + ' NPTEL lectures')}" target="_blank"> Watch NPTEL Video Playlist</a></li>
+                    <li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(subject + ' Civil Engineering lectures')}" target="_blank"> Video Tutorials & Problem Solving</a></li>
+                </ul>
+            `;
+        } else {
+            content = `
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 0.5rem;">Download reference materials, codes, and lecture notes:</p>
+                <ul class="resource-list">
+                    <li><a href="https://www.google.com/search?q=${encodeURIComponent(subject + ' lecture notes pdf civil engineering')}" target="_blank"> Download Lecture Notes (PDF)</a></li>
+                    <li><a href="https://www.google.com/search?q=${encodeURIComponent(subject + ' syllabus formula sheet')}" target="_blank"> View Formula Sheet & Key Terms</a></li>
+                </ul>
+            `;
+        }
+
+        body.innerHTML = content;
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('resourceModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('resourceModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    };
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Tech 2nd Year (CE) - Teacher Notes Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, #3f2b96, #111827, #030712);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .portal-container {
+            width: 100%;
+            max-width: 980px;
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Login Section Styling --- */
+        #login-section {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .login-header-icon {
+            font-size: 3rem;
+            color: #a855f7;
+            margin-bottom: 15px;
+            background: rgba(168, 85, 247, 0.1);
+            padding: 22px;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
+        }
+
+        #login-section h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: #f1f5f9;
+        }
+
+        #login-section p {
+            color: #94a3b8;
+            margin-bottom: 35px;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 16px;
+            top: 43px;
+            color: #64748b;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #a855f7, #7e22ce);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6);
+        }
+
+        /* --- Dashboard Section Styling --- */
+        #dashboard-section {
+            display: none;
+            padding: 35px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 1.4rem;
+            color: #f1f5f9;
+        }
+
+        .user-tag {
+            font-size: 0.8rem;
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 i {
+            color: #a855f7;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Modern Drag & Drop File Upload Box */
+        .file-upload-container {
+            border: 2px dashed #475569;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            background: rgba(15, 23, 42, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-container:hover {
+            border-color: #a855f7;
+            background: rgba(168, 85, 247, 0.05);
+        }
+
+        .file-upload-container i {
+            font-size: 2.2rem;
+            color: #a855f7;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-container input {
+            display: none;
+        }
+
+        /* Notes Table Layout */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.8);
+            color: #c084fc;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .unit-badge {
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .download-link {
+            color: #38bdf8;
+            text-decoration: none;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .download-link:hover {
+            background: rgba(56, 189, 248, 0.2);
+        }
+
+        @media(max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .portal-container {
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        <!-- LOGIN SECTION -->
+        <div id="login-section">
+            <div class="login-header-icon">
+                <i class="fas fa-bridge"></i>
+            </div>
+            <h2>M.Tech 2nd Year (CE) Portal</h2>
+            <p>Faculty Notes & Research Material Sharing System</p>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Faculty Email / ID</label>
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="teacherEmail" placeholder="e.g. professor.ce@college.edu" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="teacherPassword" placeholder="Enter secure password" required>
+                </div>
+                <button type="submit" class="btn"><i class="fas fa-sign-in-alt"></i> Login to Portal</button>
+            </form>
+        </div>
+
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboard-section">
+            <div class="dashboard-header">
+                <div>
+                    <h2>M.Tech 2nd Year (CE) Dashboard</h2>
+                    <span class="user-tag" id="welcomeTeacher"><i class="fas fa-user-tie"></i> Faculty Upload Panel</span>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()"><i class="fas fa-power-off"></i> Logout</button>
+            </div>
+
+            <!-- Upload Card -->
+            <div class="card">
+                <h3><i class="fas fa-cloud-arrow-up"></i> Upload Study Material & Notes</h3>
+                <form id="uploadForm" onsubmit="handleUpload(event)">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Name of Teacher</label>
+                            <i class="fas fa-user-pen"></i>
+                            <input type="text" id="uploadTeacherName" placeholder="e.g. Dr. S. K. Verma" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Select Unit</label>
+                            <i class="fas fa-layer-group"></i>
+                            <select id="uploadUnit" required>
+                                <option value="" disabled selected>Choose Course Unit</option>
+                                <option value="Unit I">Unit I</option>
+                                <option value="Unit II">Unit II</option>
+                                <option value="Unit III">Unit III</option>
+                                <option value="Unit IV">Unit IV</option>
+                                <option value="Unit V">Unit V</option>
+                                <option value="Dissertation Phase">Dissertation / Thesis Phase</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label>Subject Name (M.Tech 2nd Year CE)</label>
+                            <i class="fas fa-book-bookmark"></i>
+                            <input type="text" id="uploadSubject" placeholder="e.g. Advanced Earthquake Engineering / Dissertation Guidelines" required>
+                        </div>
+
+                        <div class="full-width">
+                            <label style="display:block; margin-bottom:8px; font-size:0.85rem; color:#cbd5e1; font-weight:500;">Upload Section (PDF, DOCX, PPT)</label>
+                            <label class="file-upload-container" for="noteFile">
+                                <i class="fas fa-file-arrow-up"></i>
+                                <p id="fileNameDisplay" style="color:#94a3b8; font-size:0.9rem;">Drag & drop notes file here or <span style="color:#a855f7; font-weight:500;">Browse Files</span></p>
+                                <input type="file" id="noteFile" accept=".pdf,.doc,.docx,.ppt,.pptx" required onchange="updateFileName(this)">
+                            </label>
+                        </div>
+
+                        <div class="full-width">
+                            <button type="submit" class="btn"><i class="fas fa-upload"></i> Publish Notes to CE Students</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Uploaded Notes Table Card -->
+            <div class="card" style="margin-bottom: 0;">
+                <h3><i class="fas fa-folder-open"></i> Shared Notes Repository</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Unit</th>
+                                <th>Teacher Name</th>
+                                <th>File Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notesTableBody">
+                            <tr>
+                                <td>Advanced Structural Dynamics</td>
+                                <td><span class="unit-badge">Unit I</span></td>
+                                <td>Dr. Ramesh Chandra</td>
+                                <td>ASD_Unit1_Notes.pdf</td>
+                                <td><a href="#" class="download-link"><i class="fas fa-download"></i> Download</a></td>
+                            </tr>
+                            <tr>
+                                <td>M.Tech Dissertation Guidelines & Formats</td>
+                                <td><span class="unit-badge">Dissertation Phase</span></td>
+                                <td>Dr. Anita Saxena</td>
+                                <td>CE_MTech_Thesis_Guidelines.docx</td>
+                                <td><a href="#" class="download-link"><i class="fas fa-download"></i> Download</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('teacherEmail').value;
+            
+            document.getElementById('welcomeTeacher').innerHTML = `<i class="fas fa-user-tie"></i> Logged in as: ${email}`;
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('dashboard-section').style.display = 'block';
+        }
+
+        function handleLogout() {
+            document.getElementById('dashboard-section').style.display = 'none';
+            document.getElementById('login-section').style.display = 'block';
+            document.getElementById('loginForm').reset();
+        }
+
+        function updateFileName(input) {
+            const display = document.getElementById('fileNameDisplay');
+            if(input.files && input.files[0]) {
+                display.innerHTML = `<b style="color:#a855f7;">Selected File:</b> ${input.files[0].name}`;
+            }
+        }
+
+        function handleUpload(event) {
+            event.preventDefault();
+            
+            const teacherName = document.getElementById('uploadTeacherName').value;
+            const unit = document.getElementById('uploadUnit').value;
+            const subject = document.getElementById('uploadSubject').value;
+            const fileInput = document.getElementById('noteFile');
+            const fileName = fileInput.files[0] ? fileInput.files[0].name : "document.pdf";
+
+            const tbody = document.getElementById('notesTableBody');
+            const newRow = document.createElement('tr');
+            
+            newRow.innerHTML = `
+                <td>${subject}</td>
+                <td><span class="unit-badge">${unit}</span></td>
+                <td>${teacherName}</td>
+                <td>${fileName}</td>
+                <td><a href="#" class="download-link"><i class="fas fa-download"></i> Download</a></td>
+            `;
+            
+            tbody.prepend(newRow);
+            alert("Notes successfully uploaded and shared for M.Tech 2nd Year (CE)!");
+            
+            document.getElementById('uploadForm').reset();
+            document.getElementById('fileNameDisplay').innerHTML = `Drag & drop notes file here or <span style="color:#a855f7; font-weight:500;">Browse Files</span>`;
+        }
+    </script>
+             <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="attendence sheet mtech.html" target="_top">attendence sheet mtech</a></div>  
+</body>
+</html>

@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Com 1st Year Subject & Resource Dashboard</title>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #059669;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #e2e8f0;
+            
+            /* Badge Colors */
+            --tag-theory-bg: #e0f2fe;
+            --tag-theory-text: #0369a1;
+            --tag-practical-bg: #fef3c7;
+            --tag-practical-text: #b45309;
+            --tag-hybrid-bg: #f3e8ff;
+            --tag-hybrid-text: #6b21a8;
+            --tag-project-bg: #dcfce7;
+            --tag-project-text: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Search Bar & Filters */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        .semester-title {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .table-wrapper {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            min-width: 920px;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        tr.completed-row {
+            background-color: #f1f5f9;
+            opacity: 0.65;
+        }
+
+        tr.completed-row td strong {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-theory {
+            background-color: var(--tag-theory-bg);
+            color: var(--tag-theory-text);
+        }
+
+        .badge-practical {
+            background-color: var(--tag-practical-bg);
+            color: var(--tag-practical-text);
+        }
+
+        .badge-hybrid {
+            background-color: var(--tag-hybrid-bg);
+            color: var(--tag-hybrid-text);
+        }
+
+        .badge-project {
+            background-color: var(--tag-project-bg);
+            color: var(--tag-project-text);
+        }
+
+        .spec-tag {
+            color: #475569;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.45rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-lecture {
+            background-color: #ecfdf5;
+            color: var(--accent-color);
+            border: 1px solid #a7f3d0;
+        }
+
+        .btn-lecture:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .btn-notes {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        .btn-notes:hover {
+            background-color: #1d4ed8;
+            color: #ffffff;
+        }
+
+        /* Checkbox for Status */
+        .status-check {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--accent-color);
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 550px;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: modalSlide 0.25s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            background: var(--primary-color);
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-body p {
+            margin-bottom: 1rem;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .resource-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-box h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn-external {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: block;
+        }
+
+        .btn-primary-ext {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary-ext:hover {
+            background: #047857;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>B.Com First Year (1st Year) Subject & Resource Dashboard</h1>
+        <p class="subtitle">Curriculum roadmap for Semester 1 and Semester 2 including Core Financial Subjects, Economics, Laws, Practical Labs, and Study Resources.</p>
+    </header>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="filterDashboard()" placeholder="🔍 Search B.Com 1st year subject, code or specialization...">
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="applyFilter('all', this)">All Subjects</button>
+            <button class="filter-btn" onclick="applyFilter('Theory', this)">Theory</button>
+            <button class="filter-btn" onclick="applyFilter('Practical', this)">Practical Lab</button>
+            <button class="filter-btn" onclick="applyFilter('Hybrid', this)">Hybrid (Theory+Numerical)</button>
+            <button class="filter-btn" onclick="applyFilter('Ability', this)">Ability / Skill</button>
+        </div>
+    </div>
+
+    <!-- SEMESTER 1 -->
+    <h2 class="semester-title">Semester 1 (Accounting, Business Foundations & Computer Labs)</h2>
+    <div class="table-wrapper">
+        <table id="sem1Table">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Done</th>
+                    <th style="width: 10%;">Code</th>
+                    <th style="width: 25%;">Subject Name</th>
+                    <th style="width: 20%;">Specialization Track</th>
+                    <th style="width: 12%;">Type</th>
+                    <th style="width: 14%;">Lectures</th>
+                    <th style="width: 14%;">Notes & Materials</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-type="Hybrid">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BC101</td>
+                    <td><strong>Financial Accounting</strong></td>
+                    <td><span class="spec-tag">Accounting & Finance</span></td>
+                    <td><span class="badge badge-hybrid">Hybrid</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Financial Accounting', 'lecture', 'https://www.youtube.com/results?search_query=Financial+Accounting+BCom+1st+year+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Financial Accounting', 'notes', 'https://www.google.com/search?q=Financial+Accounting+BCom+1st+year+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BC102</td>
+                    <td><strong>Business Organization & Management</strong></td>
+                    <td><span class="spec-tag">Core Management</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Business Organization & Management', 'lecture', 'https://www.youtube.com/results?search_query=Business+Organization+and+Management+BCom+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Business Organization & Management', 'notes', 'https://www.google.com/search?q=Business+Organization+and+Management+BCom+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BC103</td>
+                    <td><strong>Microeconomics / Business Economics</strong></td>
+                    <td><span class="spec-tag">Applied Economics</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Microeconomics / Business Economics', 'lecture', 'https://www.youtube.com/results?search_query=Business+Economics+Microeconomics+BCom+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Microeconomics / Business Economics', 'notes', 'https://www.google.com/search?q=Business+Economics+BCom+1st+year+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BC104</td>
+                    <td><strong>Business Law</strong></td>
+                    <td><span class="spec-tag">Mercantile & Corporate Law</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Business Law', 'lecture', 'https://www.youtube.com/results?search_query=Business+Law+BCom+1st+year+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Business Law', 'notes', 'https://www.google.com/search?q=Business+Law+BCom+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Practical">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BC105</td>
+                    <td><strong>Computer Applications in Business (Lab)</strong></td>
+                    <td><span class="spec-tag">IT & Business Analytics</span></td>
+                    <td><span class="badge badge-practical">Practical Lab</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Computer Applications in Business (Lab)', 'lecture', 'https://www.youtube.com/results?search_query=Computer+Applications+in+Business+BCom+practical+Excel')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Computer Applications in Business (Lab)', 'notes', 'https://www.google.com/search?q=Computer+Applications+in+Business+BCom+lab+manual+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Ability">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BC106</td>
+                    <td><strong>Environmental Studies (AEC)</strong></td>
+                    <td><span class="spec-tag">Ability Enhancement</span></td>
+                    <td><span class="badge badge-project">Skill / AEC</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Environmental Studies (AEC)', 'lecture', 'https://www.youtube.com/results?search_query=Environmental+Studies+EVS+BCom+1st+year+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Environmental Studies (AEC)', 'notes', 'https://www.google.com/search?q=Environmental+Studies+BCom+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SEMESTER 2 -->
+    <h2 class="semester-title">Semester 2 (Corporate Accounting, Statistics & Tally Practical)</h2>
+    <div class="table-wrapper">
+        <table id="sem2Table">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Done</th>
+                    <th style="width: 10%;">Code</th>
+                    <th style="width: 25%;">Subject Name</th>
+                    <th style="width: 20%;">Specialization Track</th>
+                    <th style="width: 12%;">Type</th>
+                    <th style="width: 14%;">Lectures</th>
+                    <th style="width: 14%;">Notes & Materials</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-type="Hybrid">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BC201</td>
+                    <td><strong>Corporate Accounting</strong></td>
+                    <td><span class="spec-tag">Advanced Accounting</span></td>
+                    <td><span class="badge badge-hybrid">Hybrid</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Corporate Accounting', 'lecture', 'https://www.youtube.com/results?search_query=Corporate+Accounting+BCom+1st+year+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Corporate Accounting', 'notes', 'https://www.google.com/search?q=Corporate+Accounting+BCom+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Hybrid">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BC202</td>
+                    <td><strong>Business Mathematics & Statistics</strong></td>
+                    <td><span class="spec-tag">Quantitative Methods</span></td>
+                    <td><span class="badge badge-hybrid">Hybrid</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Business Mathematics & Statistics', 'lecture', 'https://www.youtube.com/results?search_query=Business+Statistics+and+Mathematics+BCom+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Business Mathematics & Statistics', 'notes', 'https://www.google.com/search?q=Business+Mathematics+and+Statistics+BCom+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BC203</td>
+                    <td><strong>Macroeconomics / Global Economy</strong></td>
+                    <td><span class="spec-tag">Applied Economics</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Macroeconomics / Global Economy', 'lecture', 'https://www.youtube.com/results?search_query=Macroeconomics+BCom+1st+year+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Macroeconomics / Global Economy', 'notes', 'https://www.google.com/search?q=Macroeconomics+BCom+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BC204</td>
+                    <td><strong>Business Communication & Ethics</strong></td>
+                    <td><span class="spec-tag">Soft Skills & Corporate Ethics</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Business Communication & Ethics', 'lecture', 'https://www.youtube.com/results?search_query=Business+Communication+BCom+1st+year+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Business Communication & Ethics', 'notes', 'https://www.google.com/search?q=Business+Communication+BCom+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Practical">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BC205</td>
+                    <td><strong>Accounting Software & Tally (Lab)</strong></td>
+                    <td><span class="spec-tag">Computerized Accounting</span></td>
+                    <td><span class="badge badge-practical">Practical Lab</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Accounting Software & Tally (Lab)', 'lecture', 'https://www.youtube.com/results?search_query=Tally+Prime+practical+course+BCom')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Accounting Software & Tally (Lab)', 'notes', 'https://www.google.com/search?q=Tally+ERP+and+Tally+Prime+lab+manual+BCom+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Ability">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BC206</td>
+                    <td><strong>Business Environment & Entrepreneurship</strong></td>
+                    <td><span class="spec-tag">Entrepreneurship Track</span></td>
+                    <td><span class="badge badge-project">Skill / AEC</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Business Environment & Entrepreneurship', 'lecture', 'https://www.youtube.com/results?search_query=Business+Environment+and+Entrepreneurship+BCom+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Business Environment & Entrepreneurship', 'notes', 'https://www.google.com/search?q=Business+Environment+and+Entrepreneurship+BCom+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Container -->
+<div id="resourceModal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="modalTitle">Subject Resource</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="modalDescription">Loading resource details...</p>
+            <div class="resource-box">
+                <h4>Syllabus Units & Topics</h4>
+                <ul id="modalTopicList" style="padding-left: 1.2rem; color: #334155; font-size: 0.9rem;">
+                    <li>Unit 1: Conceptual Foundations & Accounting Framework</li>
+                    <li>Unit 2: Empirical Methods & Quantitative Problems</li>
+                    <li>Unit 3: Case Studies & Practical Applications</li>
+                    <li>Unit 4: Revision & Exam Prep</li>
+                </ul>
+            </div>
+            <div class="modal-actions">
+                <a id="modalDirectBtn" class="btn-external btn-primary-ext" href="#" target="_blank" rel="noopener noreferrer">Launch External Resource ↗</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let activeFilter = 'all';
+
+    // B.Com 1st Year Detailed Unit Topics Mapping
+    const subjectUnits = {
+        'Financial Accounting': [
+            'Unit 1: Accounting Framework, AS (Accounting Standards) & Ind AS Overview',
+            'Unit 2: Final Accounts of Sole Traders, Depreciation & Inventory Valuation',
+            'Unit 3: Hire Purchase, Instalment Systems & Branch Accounts',
+            'Unit 4: Partnership Accounts (Dissolution, Insolvency of Partners)'
+        ],
+        'Business Organization & Management': [
+            'Unit 1: Business System Foundations & Evolution of Management Thought',
+            'Unit 2: Planning, Strategic Management & Organizational Structures',
+            'Unit 3: Directing, Leadership Styles, Motivation & Team Building',
+            'Unit 4: Managerial Control, Change Management & E-Commerce Models'
+        ],
+        'Microeconomics / Business Economics': [
+            'Unit 1: Demand & Supply Elasticity, Consumer Equilibrium (Indifference Curves)',
+            'Unit 2: Production Functions (Isoquants, Returns to Scale) & Cost Curves',
+            'Unit 3: Market Forms (Perfect Competition, Monopoly, Monopolistic, Oligopoly)',
+            'Unit 4: Factor Pricing (Rent, Wages, Interest & Profit Theories)'
+        ],
+        'Business Law': [
+            'Unit 1: Indian Contract Act (1872): Offer, Acceptance, Consideration & Capacity',
+            'Unit 2: Performance & Breach of Contract, Indemnity, Guarantee & Bailment',
+            'Unit 3: Sale of Goods Act (1930) & Consumer Protection Act (2019)',
+            'Unit 4: Limited Liability Partnership (LLP) Act & Information Technology Act'
+        ],
+        'Computer Applications in Business (Lab)': [
+            'Unit 1: MS Word: Advanced Formatting, Mail Merge & Business Reports',
+            'Unit 2: MS Excel: Financial Functions, VLOOKUP, HLOOKUP & Pivot Tables',
+            'Unit 3: MS PowerPoint: Dynamic Slide Presentations & Visual Media',
+            'Unit 4: Database Management (MS Access Basics) & Online Business Tools'
+        ],
+        'Environmental Studies (AEC)': [
+            'Unit 1: Ecosystems, Biodiversity Conservation & Environmental Degradation',
+            'Unit 2: Air, Water, Noise Pollution & Waste Management Techniques',
+            'Unit 3: Climate Change, Global Warming & Sustainable Development Goals',
+            'Unit 4: Environmental Legislation in India & Fieldwork Case Studies'
+        ],
+        'Corporate Accounting': [
+            'Unit 1: Accounting for Share Capital (Issue, Forfeiture, Reissue & Buyback)',
+            'Unit 2: Issue & Redemption of Debentures & Company Final Accounts (Schedule III)',
+            'Unit 3: Valuation of Goodwill & Shares & Amalgamation of Companies',
+            'Unit 4: Internal Reconstruction & Consolidated Balance Sheet of Holding Companies'
+        ],
+        'Business Mathematics & Statistics': [
+            'Unit 1: Matrices & Determinants, Differential Calculus & Simple/Compound Interest',
+            'Unit 2: Data Representation, Central Tendency (Mean/Median/Mode) & Dispersion',
+            'Unit 3: Karl Pearson & Spearman Correlation & Linear Regression Analysis',
+            'Unit 4: Time Series Analysis, Index Numbers & Probability Fundamentals'
+        ],
+        'Macroeconomics / Global Economy': [
+            'Unit 1: National Income Accounting (GDP, GNP, NNP) & Circular Flow of Income',
+            'Unit 2: Classical & Keynesian Models of Income Determination',
+            'Unit 3: Money Supply Functions, Banking System & Inflation Mechanics',
+            'Unit 4: Monetary & Fiscal Policies, Balance of Payments & Exchange Rates'
+        ],
+        'Business Communication & Ethics': [
+            'Unit 1: Channels of Communication, Barriers & Corporate Correspondence',
+            'Unit 2: Business Letter Writing, Resume Preparation & Report Writing',
+            'Unit 3: Non-Verbal Communication, Group Discussions & Presentation Skills',
+            'Unit 4: Corporate Governance, Business Ethics & Whistleblowing Policies'
+        ],
+        'Accounting Software & Tally (Lab)': [
+            'Unit 1: Creation of Company, Groups, Ledgers & Stock Items in Tally Prime',
+            'Unit 2: Recording Accounting Vouchers (Payment, Receipt, Sales, Purchase)',
+            'Unit 3: GST Setup in Tally, Invoicing, E-Way Bill & Input Tax Credit (ITC)',
+            'Unit 4: Generating Financial Statements, Trial Balance & Bank Reconciliation'
+        ],
+        'Business Environment & Entrepreneurship': [
+            'Unit 1: Micro & Macro Business Environment (PESTEL & Globalization)',
+            'Unit 2: Entrepreneurship Traits, Innovation & Startup Pitching',
+            'Unit 3: Business Plan Preparation, Feasibility Analysis & Funding Sources',
+            'Unit 4: Government Schemes for MSMEs & Intellectual Property Rights (IPR)'
+        ]
+    };
+
+    function openResourceModal(subjectName, type, targetUrl) {
+        const modal = document.getElementById('resourceModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalDirectBtn = document.getElementById('modalDirectBtn');
+        const modalTopicList = document.getElementById('modalTopicList');
+
+        modalDirectBtn.href = targetUrl;
+
+        if (type === 'lecture') {
+            modalTitle.innerText = '▶ ' + subjectName + ' (Video Lectures)';
+            modalDescription.innerText = 'Curated YouTube video playlists and lectures for ' + subjectName + '.';
+            modalDirectBtn.innerText = 'Open YouTube Playlists ↗';
+        } else {
+            modalTitle.innerText = '📄 ' + subjectName + ' (Study Notes & PDFs)';
+            modalDescription.innerText = 'Downloadable PDF notes, study materials, and solved papers for ' + subjectName + '.';
+            modalDirectBtn.innerText = 'Search Notes & PDF Drive ↗';
+        }
+
+        // Render subject-specific units
+        if (subjectUnits[subjectName]) {
+            modalTopicList.innerHTML = subjectUnits[subjectName].map(unit => `<li>${unit}</li>`).join('');
+        } else {
+            modalTopicList.innerHTML = `
+                <li>Unit 1: Core Fundamentals & Principles</li>
+                <li>Unit 2: Analytical & Practical Frameworks</li>
+                <li>Unit 3: Case Studies & Numerical Problems</li>
+                <li>Unit 4: Examination & Practical Review</li>
+            `;
+        }
+
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('resourceModal').style.display = 'none';
+    }
+
+    // Close modal on background click
+    window.onclick = function(event) {
+        const modal = document.getElementById('resourceModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    };
+
+    // Close modal on Escape key
+    window.onkeydown = function(event) {
+        if (event.key === 'Escape') {
+            closeModal();
+        }
+    };
+
+    function filterDashboard() {
+        const query = document.getElementById('searchInput').value.toLowerCase().trim();
+        const rows = document.querySelectorAll('tbody tr');
+
+        rows.forEach(row => {
+            const rowText = row.innerText.toLowerCase();
+            const rowType = row.getAttribute('data-type');
+
+            const matchesSearch = rowText.includes(query);
+            const matchesType = (activeFilter === 'all' || rowType === activeFilter);
+
+            if (matchesSearch && matchesType) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+
+    function applyFilter(type, btnElement) {
+        activeFilter = type;
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+        filterDashboard();
+    }
+
+    // Checkbox completed status toggle
+    document.addEventListener('DOMContentLoaded', function() {
+        const checkboxes = document.querySelectorAll('.status-check');
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const row = this.closest('tr');
+                if (this.checked) {
+                    row.classList.add('completed-row');
+                } else {
+                    row.classList.remove('completed-row');
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Com 1st Year Teacher Portal - AKTU</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-emerald-900 text-white shadow-lg py-6 px-6 mb-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">AKTU B.Com 1st Year Teacher Portal</h1>
+                <p class="text-emerald-200 text-xs sm:text-sm mt-1">Dr. A.P.J. Abdul Kalam Technical University — Faculty Resource Management</p>
+            </div>
+            <span class="bg-emerald-800 text-emerald-100 text-xs px-3 py-1 rounded-full font-medium border border-emerald-700">B.Com 1st Year (Sem I & II)</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-8 pb-12">
+        <!-- Form Section -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 lg:col-span-1">
+            <h2 class="text-xl font-semibold mb-6 text-emerald-900 border-b pb-2">Upload Resources</h2>
+            <form id="resourceForm" class="space-y-4">
+                <!-- Teacher Name Column -->
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Teacher Name</label>
+                    <input type="text" id="teacherName" required placeholder="e.g., Dr. A. Verma" class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+                </div>
+
+                <!-- Subject Column (B.Com 1st Year AKTU) -->
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Subject</label>
+                    <select id="subject" required class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-emerald-500 outline-none bg-white text-sm">
+                        <option value="">Select B.Com 1st Year Subject...</option>
+                        <optgroup label="Semester I">
+                            <option value="BCOM-101: Financial Accounting">BCOM-101: Financial Accounting</option>
+                            <option value="BCOM-102: Business Organization">BCOM-102: Business Organization</option>
+                            <option value="BCOM-103: Business Statistics">BCOM-103: Business Statistics</option>
+                            <option value="BCOM-104: Business Communication">BCOM-104: Business Communication</option>
+                        </optgroup>
+                        <optgroup label="Semester II">
+                            <option value="BCOM-201: Corporate Accounting">BCOM-201: Corporate Accounting</option>
+                            <option value="BCOM-202: Micro Economics">BCOM-202: Micro Economics</option>
+                            <option value="BCOM-203: Business Law">BCOM-203: Business Law</option>
+                            <option value="BCOM-204: Fundamentals of E-Commerce">BCOM-204: Fundamentals of E-Commerce</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Unit Column -->
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Unit</label>
+                    <select id="unit" required class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-emerald-500 outline-none bg-white text-sm">
+                        <option value="">Select Unit...</option>
+                        <option value="Unit I">Unit I</option>
+                        <option value="Unit II">Unit II</option>
+                        <option value="Unit III">Unit III</option>
+                        <option value="Unit IV">Unit IV</option>
+                        <option value="Unit V">Unit V</option>
+                    </select>
+                </div>
+
+                <!-- Notes Column -->
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Notes (PDF/Document URL)</label>
+                    <input type="url" id="notesLink" required placeholder="https://example.com/notes.pdf" class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+                </div>
+
+                <!-- Lecture Column (Optional) -->
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Lecture Video URL <span class="text-gray-400 font-normal">(Optional)</span></label>
+                    <input type="url" id="lectureLink" placeholder="https://youtube.com/watch?v=..." class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-emerald-900 text-white font-bold py-3 rounded-lg hover:bg-emerald-800 transition text-sm shadow-sm">
+                    Publish Resource
+                </button>
+            </form>
+        </section>
+
+        <!-- Repository Section -->
+        <section class="lg:col-span-2 flex flex-col">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 flex-1 flex flex-col">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b pb-2 gap-3">
+                    <h2 class="text-xl font-semibold text-emerald-900">Uploaded Resource Repository</h2>
+                    <!-- Filter -->
+                    <select id="filterSubject" class="text-sm border border-gray-300 rounded-lg p-2 outline-none focus:ring-2 focus:ring-emerald-500 bg-white max-w-xs">
+                        <option value="">All Subjects</option>
+                        <option value="BCOM-101: Financial Accounting">BCOM-101: Financial Accounting</option>
+                        <option value="BCOM-102: Business Organization">BCOM-102: Business Organization</option>
+                        <option value="BCOM-103: Business Statistics">BCOM-103: Business Statistics</option>
+                        <option value="BCOM-104: Business Communication">BCOM-104: Business Communication</option>
+                        <option value="BCOM-201: Corporate Accounting">BCOM-201: Corporate Accounting</option>
+                        <option value="BCOM-202: Micro Economics">BCOM-202: Micro Economics</option>
+                        <option value="BCOM-203: Business Law">BCOM-203: Business Law</option>
+                        <option value="BCOM-204: Fundamentals of E-Commerce">BCOM-204: Fundamentals of E-Commerce</option>
+                    </select>
+                </div>
+                <div id="repo" class="space-y-4 overflow-y-auto max-h-[600px] pr-2">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const form = document.getElementById('resourceForm');
+        const repo = document.getElementById('repo');
+        const filterSubject = document.getElementById('filterSubject');
+        let resources = JSON.parse(localStorage.getItem('bcom_1st_year_resources')) || [];
+
+        function updateRepo() {
+            repo.innerHTML = '';
+            const selectedFilter = filterSubject.value;
+            const filteredResources = selectedFilter ? resources.filter(r => r.subject === selectedFilter) : resources;
+
+            if (filteredResources.length === 0) {
+                repo.innerHTML = `
+                    <div class="text-center py-16 text-gray-400">
+                        <p class="text-base font-medium">No resources uploaded yet.</p>
+                        <p class="text-xs mt-1">Use the form on the left to add unit-wise notes and lectures.</p>
+                    </div>`;
+                return;
+            }
+
+            filteredResources.forEach((r) => {
+                const originalIndex = resources.indexOf(r);
+                const card = document.createElement('div');
+                card.className = 'border border-gray-200 rounded-xl p-4 bg-gray-50 flex justify-between items-start hover:shadow-md transition';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="bg-emerald-100 text-emerald-900 text-xs font-semibold px-2.5 py-0.5 rounded-full">${r.subject}</span>
+                            <span class="bg-teal-100 text-teal-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">${r.unit}</span>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1">Faculty: <span class="font-medium text-gray-700">${r.teacherName}</span> | Date: ${r.date}</div>
+                        <div class="mt-3 flex items-center gap-3 text-xs">
+                            <a href="${r.notesLink}" target="_blank" class="text-emerald-700 font-semibold hover:underline flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">
+                                📄 View Notes
+                            </a>
+                            ${r.lectureLink ? `
+                            <a href="${r.lectureLink}" target="_blank" class="text-teal-700 font-semibold hover:underline flex items-center gap-1 bg-teal-50 px-2.5 py-1 rounded border border-teal-200">
+                                ▶ Watch Lecture
+                            </a>` : ''}
+                        </div>
+                    </div>
+                    <button onclick="remove(${originalIndex})" class="text-gray-400 hover:text-red-600 text-xs font-medium px-2 py-1 rounded transition shrink-0">Delete</button>
+                `;
+                repo.appendChild(card);
+            });
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const resource = {
+                teacherName: document.getElementById('teacherName').value,
+                subject: document.getElementById('subject').value,
+                unit: document.getElementById('unit').value,
+                notesLink: document.getElementById('notesLink').value,
+                lectureLink: document.getElementById('lectureLink').value,
+                date: new Date().toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })
+            };
+            resources.unshift(resource);
+            localStorage.setItem('bcom_1st_year_resources', JSON.stringify(resources));
+            form.reset();
+            updateRepo();
+        });
+
+        function remove(index) {
+            if (confirm('Are you sure you want to delete this resource?')) {
+                resources.splice(index, 1);
+                localStorage.setItem('bcom_1st_year_resources', JSON.stringify(resources));
+                updateRepo();
+            }
+        }
+
+        filterSubject.addEventListener('change', updateRepo);
+
+        updateRepo();
+    </script>
+      <button><a href="bcom 2nd year subject.html" target="_top">bcom 2nd year subject</a>  </button></div>
+</body>
+</html>

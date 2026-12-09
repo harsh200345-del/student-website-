@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Tech Specializations & Engineering Branches</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        /* Responsive Grid for 10 Branches */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Card Layout */
+        .branch-card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid #334155;
+            border-top: 4px solid #0284c7;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.15);
+            border-top-color: #38bdf8;
+        }
+
+        .branch-title {
+            font-size: 1.3rem;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+        }
+
+        .branch-desc {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .skills-header {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #0ea5e9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .skills-list {
+            list-style-type: none;
+            margin-bottom: 25px;
+        }
+
+        .skills-list li {
+            font-size: 0.8rem;
+            background-color: #334155;
+            color: #e2e8f0;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 15px;
+            margin-right: 5px;
+            margin-bottom: 8px;
+        }
+
+        /* Apply Now Button */
+        .apply-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #0284c7;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 12px 0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .apply-btn:hover {
+            background-color: #0369a1;
+        }
+
+        .apply-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>B.Tech Degree Programs</h1>
+        <p>Explore specialized engineering and technology disciplines</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Column 1: CSE -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Computer Science Engineering (CSE)</h2>
+                <p class="branch-desc">Focuses on core software engineering, computer systems architecture, algorithm design, software development, and theoretical computing principles.</p>
+                
+                <div class="skills-header">Key Modules</div>
+                <ul class="skills-list">
+                    <li>Data Structures</li>
+                    <li>OS & Networks</li>
+                    <li>Algorithms</li>
+                    <li>Web Dev</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Tech in CSE')">Apply Now</button>
+        </div>
+
+        <!-- Column 2: CSE (AI & ML) -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">CSE (AI & Machine Learning)</h2>
+                <p class="branch-desc">Specializes in intelligent automation, neural networks, machine learning models, natural language processing, and advanced pattern recognition.</p>
+                
+                <div class="skills-header">Key Modules</div>
+                <ul class="skills-list">
+                    <li>Machine Learning</li>
+                    <li>Deep Learning</li>
+                    <li>Python & AI</li>
+                    <li>NLP</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Tech in CSE (AI & ML)')">Apply Now</button>
+        </div>
+
+        <!-- Column 3: CSE (Data Science) -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">CSE (Data Science)</h2>
+                <p class="branch-desc">Focuses on big data processing, statistical computing, predictive analytics, data visualization, and data-driven decision systems.</p>
+                
+                <div class="skills-header">Key Modules</div>
+                <ul class="skills-list">
+                    <li>Big Data</li>
+                    <li>Data Mining</li>
+                    <li>Statistics</li>
+                    <li>Data Viz</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Tech in CSE (Data Science)')">Apply Now</button>
+        </div>
+
+        <!-- Column 4: Computer Science (CS) -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Computer Science (CS)</h2>
+                <p class="branch-desc">Emphasizes foundational computational theory, system programming, software design paradigms, and hardware-software interaction.</p>
+                
+                <div class="skills-header">Key Modules</div>
+                <ul class="skills-list">
+                    <li>Compilers</li>
+                    <li>System Coding</li>
+                    <li>Computation Theory</li>
+                    <li>DBMS</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Tech in Computer Science')">Apply Now</button>
+        </div>
+
+        <!-- Column 5: CSE (IoT) -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">CSE (Internet of Things - IoT)</h2>
+                <p class="branch-desc">Combines embedded systems, sensor networks, cloud connectivity, and smart hardware integration to create connected devices.</p>
+                
+                <div class="skills-header">Key Modules</div>
+                <ul class="skills-list">
+                    <li>Sensors & Actuators</li>
+                    <li>Embedded Systems</li>
+                    <li>IoT Cloud</li>
+                    <li>Edge Computing</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Tech in CSE (IoT)')">Apply Now</button>
+        </div>
+
+        <!-- Column 6: Information Technology (IT) -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Information Technology (IT)</h2>
+                <p class="branch-desc">Focuses on business application development, network management, cloud infrastructures, enterprise solutions, and database operations.</p>
+                
+                <div class="skills-header">Key Modules</div>
+                <ul class="skills-list">
+                    <li>Cloud Tech</li>
+                    <li>Enterprise Dev</li>
+                    <li>Cyber Security</li>
+                    <li>Web Services</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Tech in IT')">Apply Now</button>
+        </div>
+
+        <!-- Column 7: ECE -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Electronics & Communication (ECE)</h2>
+                <p class="branch-desc">Covers semiconductor microelectronics, signal processing, wireless communication networks, robotics, and VLSI circuit design.</p>
+                
+                <div class="skills-header">Key Modules</div>
+                <ul class="skills-list">
+                    <li>VLSI Design</li>
+                    <li>Signal Processing</li>
+                    <li>Wireless Comms</li>
+                    <li>Microcontrollers</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Tech in ECE')">Apply Now</button>
+        </div>
+
+        <!-- Column 8: EEE -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Electrical & Electronics (EEE)</h2>
+                <p class="branch-desc">Deals with high-voltage electrical generation, power distribution systems, renewable energy, control systems, and power electronics.</p>
+                
+                <div class="skills-header">Key Modules</div>
+                <ul class="skills-list">
+                    <li>Power Systems</li>
+                    <li>Control Engineering</li>
+                    <li>Electric Drives</li>
+                    <li>Renewable Energy</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Tech in EEE')">Apply Now</button>
+        </div>
+
+        <!-- Column 9: Mechanical Engineering -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Mechanical Engineering</h2>
+                <p class="branch-desc">Focuses on thermodynamics, mechanical machine design, CAD/CAM manufacturing, robotics, fluid dynamics, and automotive technology.</p>
+                
+                <div class="skills-header">Key Modules</div>
+                <ul class="skills-list">
+                    <li>Thermodynamics</li>
+                    <li>CAD / CAM</li>
+                    <li>Machine Design</li>
+                    <li>Fluid Mechanics</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Tech in Mechanical Engineering')">Apply Now</button>
+        </div>
+
+        <!-- Column 10: Civil Engineering -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Civil Engineering</h2>
+                <p class="branch-desc">Specializes in designing, building, and managing infrastructure projects like highways, bridges, megastructures, and water resources.</p>
+                
+                <div class="skills-header">Key Modules</div>
+                <ul class="skills-list">
+                    <li>Structural Analysis</li>
+                    <li>Geotechnical Eng</li>
+                    <li>Surveying</li>
+                    <li>Concrete Tech</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for B.Tech in Civil Engineering')">Apply Now</button>
+        </div>
+  <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="notes section of btech first year.html" target="_top">notes section of btech first year page</a></div>
+
+</body>
+</html>

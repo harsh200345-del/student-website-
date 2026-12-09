@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU Campus Notice & Placement Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-indigo-900 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold tracking-wide">🎓 AKTU Notice & Placement Portal</h1>
+                <p class="text-xs text-indigo-200 mt-0.5">Dr. A.P.J. Abdul Kalam Technical University, Lucknow</p>
+            </div>
+            <div class="mt-3 sm:mt-0 flex space-x-2">
+                <button onclick="switchTab('student')" id="btn-student" class="px-4 py-2 bg-indigo-700 rounded-lg text-sm font-semibold transition shadow">Student Portal</button>
+                <button onclick="switchTab('publisher')" id="btn-publisher" class="px-4 py-2 bg-indigo-800 hover:bg-indigo-600 rounded-lg text-sm font-semibold transition">Publisher / Admin Portal</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+        <!-- ================= STUDENT VIEW ================= -->
+        <section id="section-student" class="space-y-6">
+            <!-- Filter Box -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-semibold mb-4 text-indigo-700">🔍 Student Filter & Login</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Select AKTU Course</label>
+                        <select id="student-course" onchange="updateStudentBranches()" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <option value="ALL">All Courses</option>
+                            <option value="B.Tech">B.Tech (Bachelor of Technology)</option>
+                            <option value="M.Tech">M.Tech (Master of Technology)</option>
+                            <option value="MBA">MBA (Master of Business Admin.)</option>
+                            <option value="BBA">BBA (Bachelor of Business Admin.)</option>
+                            <option value="BCA">BCA (Bachelor of Computer App.)</option>
+                            <option value="B.Pharm">B.Pharm (Bachelor of Pharmacy)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Select Branch / Specialization</label>
+                        <select id="student-branch" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <option value="ALL">All Branches</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Select Year</label>
+                        <select id="student-year" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <option value="ALL">All Years</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Roll Number (Optional)</label>
+                        <input type="text" id="student-roll" placeholder="e.g. 230154010001" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                </div>
+                <div class="mt-4 flex justify-end">
+                    <button onclick="filterNotices()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 px-6 rounded-lg transition shadow">Apply Filters</button>
+                </div>
+            </div>
+
+            <!-- Feed Tabs (Academic vs Placements) -->
+            <div class="flex space-x-2 border-b border-slate-200 pb-2">
+                <button onclick="switchCategory('ALL')" id="cat-all" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium transition">All Feeds</button>
+                <button onclick="switchCategory('Academic')" id="cat-academic" class="px-4 py-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-medium transition">📚 Academic Notices</button>
+                <button onclick="switchCategory('Placement')" id="cat-placement" class="px-4 py-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-medium transition">💼 Placement & Jobs</button>
+            </div>
+
+            <!-- Notice Feed Container -->
+            <div>
+                <div id="notice-container" class="space-y-4">
+                    <!-- Dynamic Notices will load here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PUBLISHER / ADMIN VIEW ================= -->
+        <section id="section-publisher" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-semibold mb-4 text-indigo-700">📢 Upload Notice or Placement Drive</h2>
+                <form id="notice-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Notice / Drive Title</label>
+                            <input type="text" id="notice-title" required placeholder="e.g. AKTU End-Sem Schedule / TCS Drive" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Category</label>
+                            <select id="notice-category" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <option value="Academic">Academic Notice</option>
+                                <option value="Placement">Placement & Career Drive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Target Course</label>
+                            <select id="notice-course" onchange="updatePublisherBranches()" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <option value="ALL">All Courses</option>
+                                <option value="B.Tech">B.Tech</option>
+                                <option value="M.Tech">M.Tech</option>
+                                <option value="MBA">MBA</option>
+                                <option value="BBA">BBA</option>
+                                <option value="BCA">BCA</option>
+                                <option value="B.Pharm">B.Pharm</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Target Branch</label>
+                            <select id="notice-branch" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <option value="ALL">All Branches</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Target Year</label>
+                            <select id="notice-year" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <option value="ALL">All Years</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-1">Specific Roll No. (Optional)</label>
+                            <input type="text" id="notice-target-roll" placeholder="Leave blank for broadcast" class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Attach Document / Notice File (PDF, Word, Image)</label>
+                        <input type="file" id="notice-file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" class="w-full border border-slate-300 rounded-lg p-2 text-sm bg-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Notice Description / Details</label>
+                        <textarea id="notice-content" rows="4" required placeholder="Write full details, instructions, eligibility criteria..." class="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 px-6 rounded-lg transition shadow">Publish Notice</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Comprehensive AKTU Course & Branch Mappings
+        const aktuCourseBranches = {
+            "ALL": ["All Branches"],
+            "B.Tech": [
+                "Computer Science & Engineering (CSE)",
+                "Information Technology (IT)",
+                "Computer Science & Engineering (AI & ML)",
+                "Computer Science & Engineering (Data Science)",
+                "Electronics & Communication Engineering (ECE)",
+                "Mechanical Engineering (ME)",
+                "Civil Engineering (CE)",
+                "Electrical Engineering (EE)",
+                "Electrical & Electronics Engineering (EN)",
+                "Chemical Engineering (CHE)",
+                "Biotechnology (BT)"
+            ],
+            "M.Tech": [
+                "Computer Science & Engineering",
+                "Structural Engineering",
+                "VLSI Design",
+                "Thermal Engineering",
+                "Power Systems"
+            ],
+            "MBA": [
+                "General Management",
+                "Financial Management",
+                "Marketing Management",
+                "Human Resource Management",
+                "Business Analytics",
+                "International Business"
+            ],
+            "BBA": [
+                "General Management",
+                "Business Analytics",
+                "Finance & Banking"
+            ],
+            "BCA": [
+                "Computer Applications & Software Development"
+            ],
+            "B.Pharm": [
+                "Pharmacy"
+            ]
+        };
+
+        function updateStudentBranches() {
+            const courseSelect = document.getElementById('student-course');
+            const branchSelect = document.getElementById('student-branch');
+            const selectedCourse = courseSelect.value;
+            
+            branchSelect.innerHTML = '';
+            const branches = aktuCourseBranches[selectedCourse] || ["All Branches"];
+            
+            branches.forEach(branch => {
+                const opt = document.createElement('option');
+                opt.value = branch === "All Branches" ? "ALL" : branch;
+                opt.textContent = branch;
+                branchSelect.appendChild(opt);
+            });
+            filterNotices();
+        }
+
+        function updatePublisherBranches() {
+            const courseSelect = document.getElementById('notice-course');
+            const branchSelect = document.getElementById('notice-branch');
+            const selectedCourse = courseSelect.value;
+            
+            branchSelect.innerHTML = '';
+            const branches = aktuCourseBranches[selectedCourse] || ["All Branches"];
+            
+            branches.forEach(branch => {
+                const opt = document.createElement('option');
+                opt.value = branch === "All Branches" ? "ALL" : branch;
+                opt.textContent = branch;
+                branchSelect.appendChild(opt);
+            });
+        }
+
+        // Initialize LocalStorage Data
+        let notices = [];
+        try {
+            const storedData = localStorage.getItem('aktu_portal_notices_v1');
+            notices = storedData ? JSON.parse(storedData) : null;
+        } catch (e) {
+            notices = null;
+        }
+
+        if (!notices || !Array.isArray(notices)) {
+            notices = [
+                {
+                    id: 1,
+                    title: "AKTU Odd Semester Examination Schedule",
+                    category: "Academic",
+                    course: "ALL",
+                    branch: "ALL",
+                    year: "ALL",
+                    rollNo: "",
+                    date: "2026-08-18",
+                    fileName: "",
+                    fileData: "",
+                    content: "All affiliated college students are informed that the end-semester examinations will begin next month. Check circular for details."
+                },
+                {
+                    id: 2,
+                    title: "TCS & Infosys Campus Drive for B.Tech CSE/IT",
+                    category: "Placement",
+                    course: "B.Tech",
+                    branch: "Computer Science & Engineering (CSE)",
+                    year: "4th Year",
+                    rollNo: "",
+                    date: "2026-08-17",
+                    fileName: "",
+                    fileData: "",
+                    content: "Registration open for 4th-year B.Tech CSE and IT students through ERP login."
+                }
+            ];
+            localStorage.setItem('aktu_portal_notices_v1', JSON.stringify(notices));
+        }
+
+        let activeCategoryFilter = 'ALL';
+
+        function switchTab(role) {
+            const studentSec = document.getElementById('section-student');
+            const publisherSec = document.getElementById('section-publisher');
+            const btnStudent = document.getElementById('btn-student');
+            const btnPublisher = document.getElementById('btn-publisher');
+
+            if (role === 'student') {
+                studentSec.classList.remove('hidden');
+                publisherSec.classList.add('hidden');
+                btnStudent.className = "px-4 py-2 bg-indigo-700 rounded-lg text-sm font-semibold transition shadow";
+                btnPublisher.className = "px-4 py-2 bg-indigo-800 hover:bg-indigo-600 rounded-lg text-sm font-semibold transition";
+                filterNotices();
+            } else {
+                publisherSec.classList.remove('hidden');
+                studentSec.classList.add('hidden');
+                btnPublisher.className = "px-4 py-2 bg-indigo-700 rounded-lg text-sm font-semibold transition shadow";
+                btnStudent.className = "px-4 py-2 bg-indigo-800 hover:bg-indigo-600 rounded-lg text-sm font-semibold transition";
+                updatePublisherBranches();
+            }
+        }
+
+        function switchCategory(category) {
+            activeCategoryFilter = category;
+            
+            ['ALL', 'Academic', 'Placement'].forEach(cat => {
+                const btnId = cat === 'ALL' ? 'cat-all' : `cat-${cat.toLowerCase()}`;
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.className = "px-4 py-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-medium transition";
+                }
+            });
+            
+            const activeBtnId = category === 'ALL' ? 'cat-all' : `cat-${category.toLowerCase()}`;
+            const activeBtn = document.getElementById(activeBtnId);
+            if (activeBtn) {
+                activeBtn.className = "px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium transition";
+            }
+
+            filterNotices();
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const title = document.getElementById('notice-title').value;
+            const category = document.getElementById('notice-category').value;
+            const course = document.getElementById('notice-course').value;
+            const branch = document.getElementById('notice-branch').value;
+            const year = document.getElementById('notice-year').value;
+            const rollNo = document.getElementById('notice-target-roll').value.trim();
+            const content = document.getElementById('notice-content').value;
+            const fileInput = document.getElementById('notice-file');
+            const date = new Date().toISOString().split('T')[0];
+
+            if (fileInput.files && fileInput.files[0]) {
+                const file = fileInput.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    saveNewNotice({
+                        id: Date.now(),
+                        title,
+                        category,
+                        course,
+                        branch,
+                        year,
+                        rollNo,
+                        date,
+                        fileName: file.name,
+                        fileData: e.target.result,
+                        content
+                    });
+                };
+                reader.readAsDataURL(file);
+            } else {
+                saveNewNotice({
+                    id: Date.now(),
+                    title,
+                    category,
+                    course,
+                    branch,
+                    year,
+                    rollNo,
+                    date,
+                    fileName: "",
+                    fileData: "",
+                    content
+                });
+            }
+        }
+
+        async function loadNoticesFromServer() {
+            try {
+                const res = await fetch('/api/notices');
+                const data = await res.json();
+                if (data.success && Array.isArray(data.notices)) {
+                    notices = data.notices;
+                    filterNotices();
+                }
+            } catch (e) {}
+        }
+
+        async function saveNewNotice(noticeObj) {
+            try {
+                const res = await fetch('/api/notices', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(noticeObj)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    alert(data.message || "Access Denied: Please log in as a Teacher to publish notices.");
+                    return;
+                }
+                notices.unshift(data.notice || noticeObj);
+            } catch (e) {
+                alert("Unable to reach server. Please try again.");
+                return;
+            }
+            localStorage.setItem('aktu_portal_notices_v1', JSON.stringify(notices));
+            alert("Notice / Document successfully published!");
+            document.getElementById('notice-form').reset();
+            updatePublisherBranches();
+            switchTab('student');
+        }
+
+        function filterNotices() {
+            const studentCourse = document.getElementById('student-course').value;
+            const studentBranch = document.getElementById('student-branch').value;
+            const studentYear = document.getElementById('student-year').value;
+            const studentRoll = document.getElementById('student-roll').value.trim();
+
+            const filtered = notices.filter(notice => {
+                const categoryMatch = (activeCategoryFilter === 'ALL' || notice.category === activeCategoryFilter);
+                const courseMatch = (notice.course === 'ALL' || notice.course === studentCourse);
+                const branchMatch = (notice.branch === 'ALL' || notice.branch === studentBranch);
+                const yearMatch = (notice.year === 'ALL' || notice.year === studentYear);
+                const rollMatch = (!notice.rollNo || notice.rollNo === studentRoll);
+
+                return categoryMatch && courseMatch && branchMatch && yearMatch && rollMatch;
+            });
+
+            renderNotices(filtered);
+        }
+
+        function renderNotices(list) {
+            const container = document.getElementById('notice-container');
+            container.innerHTML = '';
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="bg-white p-8 rounded-xl text-center text-slate-500 border border-slate-200">No notices or circulars found matching your selected AKTU filters. Try setting Course or Year to "All".</div>`;
+                return;
+            }
+
+            list.forEach(notice => {
+                const isPlacement = notice.category === 'Placement';
+                const badgeColor = isPlacement ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200';
+                
+                const card = document.createElement('div');
+                card.className = "bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition space-y-3";
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full border ${badgeColor}">
+                                ${isPlacement ? '💼 Placement Drive' : '📚 Academic Notice'}
+                            </span>
+                            <span class="text-xs font-medium px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md">
+                                Course: ${notice.course} | Branch: ${notice.branch} | Year: ${notice.year} ${notice.rollNo ? `| Roll: ${notice.rollNo}` : ''}
+                            </span>
+                        </div>
+                        <span class="text-xs text-slate-400">📅 ${notice.date}</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-slate-800">${notice.title}</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">${notice.content}</p>
+
+                    ${notice.fileData ? `
+                        <div class="pt-2">
+                            <a href="${notice.fileData}" download="${notice.fileName}" class="inline-flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-4 py-2 rounded-lg border border-indigo-200 transition">
+                                📎 Download Circular / File (${notice.fileName})
+                            </a>
+                        </div>
+                    ` : ''}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Initial setup on page load
+        updateStudentBranches();
+        loadNoticesFromServer();
+    </script>
+</body>
+</html>

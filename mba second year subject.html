@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBA 2nd Year Specialization & Resource Dashboard</title>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #e2e8f0;
+            
+            /* Badge Colors */
+            --tag-theory-bg: #e0f2fe;
+            --tag-theory-text: #0369a1;
+            --tag-practical-bg: #fef3c7;
+            --tag-practical-text: #b45309;
+            --tag-hybrid-bg: #f3e8ff;
+            --tag-hybrid-text: #6b21a8;
+            --tag-capstone-bg: #dcfce7;
+            --tag-capstone-text: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .semester-title {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .table-wrapper {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-theory {
+            background-color: var(--tag-theory-bg);
+            color: var(--tag-theory-text);
+        }
+
+        .badge-practical {
+            background-color: var(--tag-practical-bg);
+            color: var(--tag-practical-text);
+        }
+
+        .badge-hybrid {
+            background-color: var(--tag-hybrid-bg);
+            color: var(--tag-hybrid-text);
+        }
+
+        .badge-capstone {
+            background-color: var(--tag-capstone-bg);
+            color: var(--tag-capstone-text);
+        }
+
+        .spec-tag {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* Buttons & Links */
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-lecture {
+            background-color: #eff6ff;
+            color: var(--accent-color);
+            border: 1px solid #bfdbfe;
+        }
+
+        .btn-lecture:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .btn-notes {
+            background-color: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .btn-notes:hover {
+            background-color: #166534;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>MBA Second Year Specialization & Resource Dashboard</h1>
+        <p class="subtitle">Curated curriculum for Semesters 3 & 4 covering Core Strategic Modules, Electives by Specialization, and Practical Capstones.</p>
+    </header>
+
+    <!-- SEMESTER 3 -->
+    <h2 class="semester-title">Semester 3 (Specialization & Strategic Management)</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 8%;">Code</th>
+                    <th style="width: 25%;">Subject Name</th>
+                    <th style="width: 20%;">Specialization Track</th>
+                    <th style="width: 13%;">Type</th>
+                    <th style="width: 17%;">Lectures</th>
+                    <th style="width: 17%;">Notes / Materials</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>MBA301</td>
+                    <td><strong>Strategic Management & Business Policy</strong></td>
+                    <td><span class="spec-tag">Core (All Specializations)</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=Strategic+Management+MBA+lectures" target="_blank" class="btn-link btn-lecture">▶ View Playlist</a></td>
+                    <td><a href="https://www.google.com/search?q=Strategic+Management+and+Business+Policy+MBA+notes+pdf" target="_blank" class="btn-link btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td>MKT302</td>
+                    <td><strong>Consumer Behavior & MarTech</strong></td>
+                    <td><span class="spec-tag">Marketing</span></td>
+                    <td><span class="badge badge-practical">Practical / Case Study</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=Consumer+Behavior+MBA+lectures" target="_blank" class="btn-link btn-lecture">▶ View Playlist</a></td>
+                    <td><a href="https://www.google.com/search?q=Consumer+Behavior+MBA+notes+pdf" target="_blank" class="btn-link btn-notes">📄 Case Studies & Notes</a></td>
+                </tr>
+                <tr>
+                    <td>FIN303</td>
+                    <td><strong>Security Analysis & Portfolio Management</strong></td>
+                    <td><span class="spec-tag">Finance</span></td>
+                    <td><span class="badge badge-hybrid">Theory + Excel Modeling</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=Security+Analysis+and+Portfolio+Management+MBA+lectures" target="_blank" class="btn-link btn-lecture">▶ View Playlist</a></td>
+                    <td><a href="https://www.google.com/search?q=Security+Analysis+and+Portfolio+Management+MBA+notes+pdf" target="_blank" class="btn-link btn-notes">📄 Models & Notes</a></td>
+                </tr>
+                <tr>
+                    <td>HRM304</td>
+                    <td><strong>Talent Management & Employee Relations</strong></td>
+                    <td><span class="spec-tag">Human Resources</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=Talent+Management+MBA+lectures" target="_blank" class="btn-link btn-lecture">▶ View Playlist</a></td>
+                    <td><a href="https://www.google.com/search?q=Talent+Management+and+Employee+Relations+MBA+notes+pdf" target="_blank" class="btn-link btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td>BAN305</td>
+                    <td><strong>Predictive Analytics & Data Mining</strong></td>
+                    <td><span class="spec-tag">Business Analytics</span></td>
+                    <td><span class="badge badge-practical">Practical Lab (Python/R)</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=Predictive+Analytics+MBA+lectures" target="_blank" class="btn-link btn-lecture">▶ View Playlist</a></td>
+                    <td><a href="https://www.google.com/search?q=Predictive+Analytics+and+Data+Mining+MBA+notes+pdf" target="_blank" class="btn-link btn-notes">📄 Datasets & Labs</a></td>
+                </tr>
+                <tr>
+                    <td>SCM306</td>
+                    <td><strong>Logistics & Warehouse Management</strong></td>
+                    <td><span class="spec-tag">Operations & SCM</span></td>
+                    <td><span class="badge badge-hybrid">Theory + Site Simulations</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=Logistics+and+Supply+Chain+Management+MBA+lectures" target="_blank" class="btn-link btn-lecture">▶ View Playlist</a></td>
+                    <td><a href="https://www.google.com/search?q=Logistics+and+Warehouse+Management+MBA+notes+pdf" target="_blank" class="btn-link btn-notes">📄 PDF Notes</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SEMESTER 4 -->
+    <h2 class="semester-title">Semester 4 (Advanced Electives & Capstone Projects)</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 8%;">Code</th>
+                    <th style="width: 25%;">Subject Name</th>
+                    <th style="width: 20%;">Specialization Track</th>
+                    <th style="width: 13%;">Type</th>
+                    <th style="width: 17%;">Lectures</th>
+                    <th style="width: 17%;">Notes / Materials</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>MBA401</td>
+                    <td><strong>Entrepreneurship & Venture Creation</strong></td>
+                    <td><span class="spec-tag">Core / General Management</span></td>
+                    <td><span class="badge badge-practical">Practical Workshop</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=Entrepreneurship+Development+MBA+lectures" target="_blank" class="btn-link btn-lecture">▶ View Playlist</a></td>
+                    <td><a href="https://www.google.com/search?q=Entrepreneurship+and+New+Venture+Creation+MBA+notes+pdf" target="_blank" class="btn-link btn-notes">📄 Pitch Templates</a></td>
+                </tr>
+                <tr>
+                    <td>MKT402</td>
+                    <td><strong>Digital Marketing Analytics & SEO</strong></td>
+                    <td><span class="spec-tag">Marketing</span></td>
+                    <td><span class="badge badge-practical">Practical Project</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=Digital+Marketing+Analytics+MBA+lectures" target="_blank" class="btn-link btn-lecture">▶ View Playlist</a></td>
+                    <td><a href="https://www.google.com/search?q=Digital+Marketing+Analytics+MBA+notes+pdf" target="_blank" class="btn-link btn-notes">📄 Project Guide</a></td>
+                </tr>
+                <tr>
+                    <td>FIN403</td>
+                    <td><strong>Financial Derivatives & Risk Management</strong></td>
+                    <td><span class="spec-tag">Finance</span></td>
+                    <td><span class="badge badge-hybrid">Theory + Case Lab</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=Financial+Derivatives+and+Risk+Management+MBA+lectures" target="_blank" class="btn-link btn-lecture">▶ View Playlist</a></td>
+                    <td><a href="https://www.google.com/search?q=Financial+Derivatives+MBA+notes+pdf" target="_blank" class="btn-link btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td>HRM404</td>
+                    <td><strong>Strategic HRM & International HR</strong></td>
+                    <td><span class="spec-tag">Human Resources</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=Strategic+Human+Resource+Management+MBA+lectures" target="_blank" class="btn-link btn-lecture">▶ View Playlist</a></td>
+                    <td><a href="https://www.google.com/search?q=Strategic+HRM+MBA+notes+pdf" target="_blank" class="btn-link btn-notes">📄 PDF Notes</a></td>
+                </tr>
+                <tr>
+                    <td>BAN405</td>
+                    <td><strong>Machine Learning for Business Decision Making</strong></td>
+                    <td><span class="spec-tag">Business Analytics</span></td>
+                    <td><span class="badge badge-practical">Practical Lab</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=Machine+Learning+for+Business+MBA+lectures" target="_blank" class="btn-link btn-lecture">▶ View Playlist</a></td>
+                    <td><a href="https://www.google.com/search?q=Machine+Learning+for+Business+Analytics+MBA+notes+pdf" target="_blank" class="btn-link btn-notes">📄 Jupyter Notebooks</a></td>
+                </tr>
+                <tr>
+                    <td>PRJ406</td>
+                    <td><strong>Major Research Project / Dissertation</strong></td>
+                    <td><span class="spec-tag">All Specializations</span></td>
+                    <td><span class="badge badge-capstone">Practical Capstone</span></td>
+                    <td><a href="https://www.youtube.com/results?search_query=MBA+dissertation+research+methodology" target="_blank" class="btn-link btn-lecture">▶ View Guidance</a></td>
+                    <td><a href="https://www.google.com/search?q=MBA+project+report+format+and+guidelines+pdf" target="_blank" class="btn-link btn-notes">📄 Report Guidelines</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

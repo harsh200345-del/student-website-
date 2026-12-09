@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Tech 1st Year (CSE) Curriculum & Resource Sheet</title>
+    <style>
+        :root {
+            --primary-color: #1e293b;
+            --accent-color: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --border-color: #e2e8f0;
+            --badge-theory: #dbeafe;
+            --badge-theory-text: #1e40af;
+            --badge-practical: #dcfce7;
+            --badge-practical-text: #166534;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0 0 8px 0;
+            font-size: 2rem;
+        }
+
+        p.subtitle {
+            color: #64748b;
+            margin: 0;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        th {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .sem-header {
+            background-color: #e2e8f0;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-spec {
+            background-color: #f3e8ff;
+            color: #6b21a8;
+        }
+
+        .badge-type-theory {
+            background-color: var(--badge-theory);
+            color: var(--badge-theory-text);
+        }
+
+        .badge-type-practical {
+            background-color: var(--badge-practical);
+            color: var(--badge-practical-text);
+        }
+
+        /* Action Buttons */
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid #bfdbfe;
+            background-color: #eff6ff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-link:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        .btn-lecture {
+            color: #d97706;
+            border-color: #fde68a;
+            background-color: #fffbeb;
+        }
+
+        .btn-lecture:hover {
+            background-color: #d97706;
+            color: #ffffff;
+            border-color: #d97706;
+        }
+
+        .practical-box {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.4;
+        }
+
+        /* Modal Popup Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .modal-header {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .modal-subtitle {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+
+        .modal-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .modal-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .modal-btn:hover {
+            background-color: #f1f5f9;
+            color: var(--accent-color);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            border: none;
+            background: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+
+        .close-btn:hover {
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+         <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="mtech 2nd year (cse).html" target="_top"> mtech 2nd year (cse)PAGE</a></div>
+        <h1>M.Tech Computer Science & Engineering (CSE)</h1>
+        <p class="subtitle">1st Year Course Curriculum, Lecture Resources, Notes & Practical Labs</p>
+    </header>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 8%;">Semester</th>
+                    <th style="width: 15%;">Specialization</th>
+                    <th style="width: 22%;">Subject Name</th>
+                    <th style="width: 10%;">Type</th>
+                    <th style="width: 12%;">Notes / PDFs</th>
+                    <th style="width: 13%;">Lectures</th>
+                    <th style="width: 20%;">Practical / Lab Component</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- SEMESTER 1 -->
+                <tr class="sem-header">
+                    <td colspan="7">Semester 1</td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 1</strong></td>
+                    <td><span class="badge badge-spec">Core CSE</span></td>
+                    <td>Advanced Data Structures & Algorithms</td>
+                    <td><span class="badge badge-type-theory">Theory + Lab</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Advanced Data Structures & Algorithms', 'notes')">📄 Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Advanced Data Structures & Algorithms', 'lectures')">▶ Watch Playlist</button></td>
+                    <td class="practical-box">
+                        <strong>Lab 1:</strong> Graph Algorithms, Dynamic Programming & Amortized Analysis in C++/Python.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 1</strong></td>
+                    <td><span class="badge badge-spec">AI & Machine Learning</span></td>
+                    <td>Mathematical Foundations of Machine Learning</td>
+                    <td><span class="badge badge-type-theory">Theory</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Mathematical Foundations of Machine Learning', 'notes')">📄 Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Mathematical Foundations of Machine Learning', 'lectures')">▶ Watch Playlist</button></td>
+                    <td class="practical-box"><em>N/A (Theoretical Course)</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 1</strong></td>
+                    <td><span class="badge badge-spec">Data Science</span></td>
+                    <td>Advanced Data Mining & Analytics</td>
+                    <td><span class="badge badge-type-practical">Integrated Lab</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Advanced Data Mining & Analytics', 'notes')">📄 Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Advanced Data Mining & Analytics', 'lectures')">▶ Watch Playlist</button></td>
+                    <td class="practical-box">
+                        <strong>Lab 2:</strong> Data preprocessing, Clustering, & Mining pipelines using Python (Pandas/Scikit-Learn).
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 1</strong></td>
+                    <td><span class="badge badge-spec">Systems & Networks</span></td>
+                    <td>Advanced Computer Networks & Systems</td>
+                    <td><span class="badge badge-type-theory">Theory</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Advanced Computer Networks & Systems', 'notes')">📄 Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Advanced Computer Networks & Systems', 'lectures')">▶ Watch Playlist</button></td>
+                    <td class="practical-box"><em>Optional Simulation Work</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 1</strong></td>
+                    <td><span class="badge badge-spec">General / Research</span></td>
+                    <td>Research Methodology & IPR</td>
+                    <td><span class="badge badge-type-theory">Theory</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Research Methodology & IPR', 'notes')">📄 Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Research Methodology & IPR', 'lectures')">▶ Watch Playlist</button></td>
+                    <td class="practical-box"><em>Paper writing & Patent drafting exercises</em></td>
+                </tr>
+
+                <!-- SEMESTER 2 -->
+                <tr class="sem-header">
+                    <td colspan="7">Semester 2</td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 2</strong></td>
+                    <td><span class="badge badge-spec">AI & Machine Learning</span></td>
+                    <td>Deep Learning & Neural Networks</td>
+                    <td><span class="badge badge-type-practical">Integrated Lab</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Deep Learning & Neural Networks', 'notes')">📄 Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Deep Learning & Neural Networks', 'lectures')">▶ Watch Playlist</button></td>
+                    <td class="practical-box">
+                        <strong>Lab 3:</strong> CNNs, RNNs, and Transformers implementation using PyTorch / TensorFlow.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 2</strong></td>
+                    <td><span class="badge badge-spec">Cyber Security</span></td>
+                    <td>Advanced Cryptography & Network Security</td>
+                    <td><span class="badge badge-type-theory">Theory + Lab</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Advanced Cryptography & Network Security', 'notes')">📄 Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Advanced Cryptography & Network Security', 'lectures')">▶ Watch Playlist</button></td>
+                    <td class="practical-box">
+                        <strong>Lab 4:</strong> Cryptographic protocols, penetration testing tools, and RSA implementation.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 2</strong></td>
+                    <td><span class="badge badge-spec">Cloud Computing</span></td>
+                    <td>Distributed Systems & Cloud Architecture</td>
+                    <td><span class="badge badge-type-theory">Theory</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Distributed Systems & Cloud Architecture', 'notes')">📄 Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Distributed Systems & Cloud Architecture', 'lectures')">▶ Watch Playlist</button></td>
+                    <td class="practical-box"><em>AWS/GCP Cloud Deployment Practicals</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 2</strong></td>
+                    <td><span class="badge badge-spec">Elective - I</span></td>
+                    <td>Natural Language Processing (NLP)</td>
+                    <td><span class="badge badge-type-practical">Integrated Lab</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Natural Language Processing', 'notes')">📄 Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Natural Language Processing', 'lectures')">▶ Watch Playlist</button></td>
+                    <td class="practical-box">
+                        <strong>Lab 5:</strong> Tokenization, Sentiment Analysis, and N-gram Models using NLTK/HuggingFace.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 2</strong></td>
+                    <td><span class="badge badge-spec">Core CSE</span></td>
+                    <td>PG Seminar & Project Work - Phase I</td>
+                    <td><span class="badge badge-type-practical">Practical</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('PG Seminar Guidelines', 'notes')">📄 Download Guidelines</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('PG Seminar Project Guidance', 'lectures')">▶ Orientation Video</button></td>
+                    <td class="practical-box">
+                        <strong>Practical Project:</strong> Literature Survey, Problem Formulation, & Architecture Design Presentation.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Dynamic Resource Modal -->
+<div id="resourceModal" class="modal-overlay">
+    <div class="modal-card">
+        <button class="close-btn" onclick="closeResourceModal()">✖</button>
+        <div id="modalTitle" class="modal-header">Resource Title</div>
+        <div id="modalSubtitle" class="modal-subtitle">Available Links</div>
+        <div id="modalOptions" class="modal-options">
+            <!-- Dynamic Links Inserted Here -->
+        </div>
+    </div>
+</div>
+
+<script>
+    function openResourceModal(subjectName, type) {
+        const modal = document.getElementById('resourceModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSubtitle = document.getElementById('modalSubtitle');
+        const modalOptions = document.getElementById('modalOptions');
+
+        const encodedSubject = encodeURIComponent(subjectName);
+
+        if (type === 'notes') {
+            modalTitle.innerText = `📄 Notes & Materials`;
+            modalSubtitle.innerText = subjectName;
+            modalOptions.innerHTML = `
+                <a class="modal-btn" href="https://www.google.com/search?q=${encodedSubject}+MTech+notes+pdf" target="_blank">
+                    <span>📚 Search PDF Lecture Notes</span> ↗
+                </a>
+                <a class="modal-btn" href="https://github.com/search?q=${encodedSubject}" target="_blank">
+                    <span>💻 GitHub Repositories & Cheatsheets</span> ↗
+                </a>
+                <a class="modal-btn" href="https://archive.org/search.php?query=${encodedSubject}" target="_blank">
+                    <span>🏛 Internet Archive E-Books</span> ↗
+                </a>
+            `;
+        } else if (type === 'lectures') {
+            modalTitle.innerText = `▶ Video Lectures & Tutorials`;
+            modalSubtitle.innerText = subjectName;
+            modalOptions.innerHTML = `
+                <a class="modal-btn" href="https://www.youtube.com/results?search_query=NPTEL+${encodedSubject}" target="_blank">
+                    <span>🎓 NPTEL / IIT Course Playlist</span> ↗
+                </a>
+                <a class="modal-btn" href="https://www.youtube.com/results?search_query=${encodedSubject}+full+course" target="_blank">
+                    <span>📺 YouTube Video Lectures</span> ↗
+                </a>
+                <a class="modal-btn" href="https://ocw.mit.edu/search/?q=${encodedSubject}" target="_blank">
+                    <span>🏛 MIT OpenCourseWare</span> ↗
+                </a>
+            `;
+        }
+
+        modal.style.display = 'flex';
+    }
+
+    function closeResourceModal() {
+        document.getElementById('resourceModal').style.display = 'none';
+    }
+
+    // Close modal on clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('resourceModal');
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    };
+</script>
+ 
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Tech 1st Year (CSE) - Teacher Notes Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Login Section --- */
+        #login-section {
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        #login-section h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #38bdf8;
+        }
+
+        #login-section p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #475569;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 42px;
+            color: #94a3b8;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* --- Dashboard Section --- */
+        #dashboard-section {
+            display: none;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            font-size: 1.5rem;
+            color: #38bdf8;
+        }
+
+        .header span {
+            font-size: 0.85rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+
+        .upload-card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .upload-card h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-grid-full {
+            grid-column: span 2;
+        }
+
+        /* File Upload Styling */
+        .file-upload-box {
+            border: 2px dashed #475569;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(15, 23, 42, 0.3);
+            transition: border-color 0.3s;
+        }
+
+        .file-upload-box:hover {
+            border-color: #38bdf8;
+        }
+
+        .file-upload-box i {
+            font-size: 2rem;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-box input {
+            display: none;
+        }
+
+        /* Table Section */
+        .notes-table-container {
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.7);
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge-unit {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        @media(max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-grid-full {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- LOGIN SECTION -->
+        <div id="login-section">
+            <h2><i class="fas fa-graduation-cap"></i> M.Tech CSE Portal</h2>
+            <p>Faculty Notes Sharing Platform (1st Year)</p>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Teacher Email / ID</label>
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="teacherEmail" placeholder="Enter faculty ID" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="teacherPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn">Login to Portal</button>
+            </form>
+        </div>
+
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboard-section">
+            <div class="header">
+                <div>
+                    <h2><i class="fas fa-chalkboard-teacher"></i> Faculty Upload Dashboard</h2>
+                    <span id="welcomeTeacher">Welcome, Professor</span>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+
+            <!-- Upload Card -->
+            <div class="upload-card">
+                <h3><i class="fas fa-cloud-upload-alt"></i> Upload New Study Material</h3>
+                <form id="uploadForm" onsubmit="handleUpload(event)">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Name of Teacher</label>
+                            <i class="fas fa-user-tie"></i>
+                            <input type="text" id="uploadTeacherName" placeholder="e.g. Dr. Rajesh Sharma" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Select Unit</label>
+                            <i class="fas fa-layer-group"></i>
+                            <select id="uploadUnit" required>
+                                <option value="" disabled selected>Choose Unit</option>
+                                <option value="Unit I">Unit I</option>
+                                <option value="Unit II">Unit II</option>
+                                <option value="Unit III">Unit III</option>
+                                <option value="Unit IV">Unit IV</option>
+                                <option value="Unit V">Unit V</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group form-grid-full">
+                            <label>Subject Name (M.Tech CSE)</label>
+                            <i class="fas fa-book"></i>
+                            <input type="text" id="uploadSubject" placeholder="e.g. Advanced Data Structures & Algorithms" required>
+                        </div>
+
+                        <div class="form-grid-full">
+                            <label style="display:block; margin-bottom:8px; font-size:0.9rem; color:#cbd5e1;">Upload Section (PDF / Notes)</label>
+                            <label class="file-upload-box" for="noteFile">
+                                <i class="fas fa-file-pdf"></i>
+                                <p id="fileNameDisplay">Drag & drop your notes file here or <span style="color:#38bdf8;">Browse</span></p>
+                                <input type="file" id="noteFile" accept=".pdf,.doc,.docx,.ppt,.pptx" required onchange="updateFileName(this)">
+                            </label>
+                        </div>
+
+                        <div class="form-grid-full">
+                            <button type="submit" class="btn">Publish Notes for M.Tech CSE</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Uploaded List Table -->
+            <div class="upload-card">
+                <h3><i class="fas fa-history"></i> Recently Shared Notes</h3>
+                <div class="notes-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Unit</th>
+                                <th>Teacher Name</th>
+                                <th>File Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notesTableBody">
+                            <tr>
+                                <td>Advanced Algorithms</td>
+                                <td><span class="badge-unit">Unit I</span></td>
+                                <td>Dr. Anjali Verma</td>
+                                <td>Unit_1_Notes.pdf</td>
+                                <td><a href="#" style="color:#38bdf8; text-decoration:none;"><i class="fas fa-download"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Machine Learning Paradigms</td>
+                                <td><span class="badge-unit">Unit II</span></td>
+                                <td>Dr. R. K. Gupta</td>
+                                <td>ML_Module2.pdf</td>
+                                <td><a href="#" style="color:#38bdf8; text-decoration:none;"><i class="fas fa-download"></i></a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('teacherEmail').value;
+            
+            // Simple mockup validation & transition
+            document.getElementById('welcomeTeacher').innerText = `Welcome, Faculty ID: ${email}`;
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('dashboard-section').style.display = 'block';
+        }
+
+        function handleLogout() {
+            document.getElementById('dashboard-section').style.display = 'none';
+            document.getElementById('login-section').style.display = 'block';
+            document.getElementById('loginForm').reset();
+        }
+
+        function updateFileName(input) {
+            const display = document.getElementById('fileNameDisplay');
+            if(input.files && input.files[0]) {
+                display.innerHTML = `<b style="color:#38bdf8;">Selected File:</b> ${input.files[0].name}`;
+            }
+        }
+
+        function handleUpload(event) {
+            event.preventDefault();
+            
+            const teacherName = document.getElementById('uploadTeacherName').value;
+            const unit = document.getElementById('uploadUnit').value;
+            const subject = document.getElementById('uploadSubject').value;
+            const fileInput = document.getElementById('noteFile');
+            const fileName = fileInput.files[0] ? fileInput.files[0].name : "document.pdf";
+
+            const tbody = document.getElementById('notesTableBody');
+            const newRow = document.createElement('tr');
+            
+            newRow.innerHTML = `
+                <td>${subject}</td>
+                <td><span class="badge-unit">${unit}</span></td>
+                <td>${teacherName}</td>
+                <td>${fileName}</td>
+                <td><a href="#" style="color:#38bdf8; text-decoration:none;"><i class="fas fa-download"></i></a></td>
+            `;
+            
+            tbody.prepend(newRow);
+            alert("Notes successfully uploaded and shared with M.Tech CSE students!");
+            
+            document.getElementById('uploadForm').reset();
+            document.getElementById('fileNameDisplay').innerHTML = `Drag & drop your notes file here or <span style="color:#38bdf8;">Browse</span>`;
+        }
+    </script>
+         <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="mtech 2nd year (cse).html" target="_top">mtech 2nd year (cse)</a></div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU M.Tech CSE (1st Year) - Teacher Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-blue-900 text-white shadow-md py-4 px-6 mb-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-wide">AKTU M.Tech CSE Portal</h1>
+                <p class="text-xs text-blue-200">Dr. A.P.J. Abdul Kalam Technical University - Faculty Note Repository</p>
+            </div>
+            <span class="bg-blue-800 text-blue-100 text-xs px-3 py-1 rounded-full font-medium border border-blue-700">1st Year Curriculum</span>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6 pb-12">
+        
+        <!-- Left Column: Upload Notes Form -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 md:col-span-1">
+            <h2 class="text-lg font-semibold text-blue-900 mb-4 pb-2 border-b border-slate-100">Upload Unit-Wise Notes</h2>
+            
+            <form id="noteForm" class="space-y-4">
+                <!-- Subject Selection (AKTU M.Tech CSE 1st Year Core) -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Select Subject</label>
+                    <select id="subject" required class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-blue-600 outline-none bg-white">
+                        <option value="">Choose AKTU Subject...</option>
+                        <option value="Advanced Mathematical Foundations of Computer Science">Advanced Mathematical Foundations of CS</option>
+                        <option value="Advanced Data Structures & Algorithms">Advanced Data Structures & Algorithms</option>
+                        <option value="Advanced Computer Networks">Advanced Computer Networks</option>
+                        <option value="Machine Learning & Soft Computing">Machine Learning & Soft Computing</option>
+                        <option value="Research Methodology & IPR">Research Methodology & IPR</option>
+                    </select>
+                </div>
+
+                <!-- Unit Selection (AKTU 5-Unit Pattern) -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Select Unit</label>
+                    <select id="unit" required class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-blue-600 outline-none bg-white">
+                        <option value="">Choose Unit...</option>
+                        <option value="Unit I">Unit I</option>
+                        <option value="Unit II">Unit II</option>
+                        <option value="Unit III">Unit III</option>
+                        <option value="Unit IV">Unit IV</option>
+                        <option value="Unit V">Unit V</option>
+                    </select>
+                </div>
+
+                <!-- Note / Topic Title -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Topic Title</label>
+                    <input type="text" id="title" required placeholder="e.g., Randomized Algorithms & Analysis" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-blue-600 outline-none">
+                </div>
+
+                <!-- Document Link / PDF URL -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">PDF / Document URL</label>
+                    <input type="url" id="fileUrl" required placeholder="https://example.com/unit1-notes.pdf" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-blue-600 outline-none">
+                </div>
+
+                <!-- Remarks / Description -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Syllabus Coverage / Remarks</label>
+                    <textarea id="description" rows="3" placeholder="Mention key topics covered in this unit file..." class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-blue-600 outline-none"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-medium py-2.5 rounded-lg transition duration-200 text-sm shadow-sm">
+                    Publish Notes
+                </button>
+            </form>
+        </section>
+
+        <!-- Right Column: Subject & Unit Repository View -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 md:col-span-2 flex flex-col">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-2 border-b border-slate-100 gap-3">
+                <h2 class="text-lg font-semibold text-blue-900">Published Notes Repository</h2>
+                <!-- Filter by Subject -->
+                <select id="filterSubject" class="text-sm border border-slate-300 rounded-lg p-2 outline-none focus:ring-2 focus:ring-blue-600 bg-white max-w-xs">
+                    <option value="">All Subjects</option>
+                    <option value="Advanced Mathematical Foundations of Computer Science">Advanced Mathematical Foundations of CS</option>
+                    <option value="Advanced Data Structures & Algorithms">Advanced Data Structures & Algorithms</option>
+                    <option value="Advanced Computer Networks">Advanced Computer Networks</option>
+                    <option value="Machine Learning & Soft Computing">Machine Learning & Soft Computing</option>
+                    <option value="Research Methodology & IPR">Research Methodology & IPR</option>
+                </select>
+            </div>
+
+            <!-- Notes Container -->
+            <div id="notesContainer" class="space-y-4 overflow-y-auto max-h-[600px] pr-2">
+                <!-- Dynamically rendered note cards go here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const noteForm = document.getElementById('noteForm');
+        const notesContainer = document.getElementById('notesContainer');
+        const filterSubject = document.getElementById('filterSubject');
+
+        // Load saved notes from browser storage
+        let notes = JSON.parse(localStorage.getItem('aktu_mtech_cse_notes')) || [];
+
+        function renderNotes() {
+            notesContainer.innerHTML = '';
+            const selectedFilter = filterSubject.value;
+
+            const filteredNotes = selectedFilter 
+                ? notes.filter(n => n.subject === selectedFilter) 
+                : notes;
+
+            if (filteredNotes.length === 0) {
+                notesContainer.innerHTML = `
+                    <div class="text-center py-16 text-slate-400">
+                        <p class="text-base font-medium">No study notes published yet.</p>
+                        <p class="text-xs mt-1">Fill out the form on the left to upload unit-wise materials.</p>
+                    </div>`;
+                return;
+            }
+
+            filteredNotes.forEach((note, index) => {
+                const noteCard = document.createElement('div');
+                noteCard.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 relative hover:shadow-md transition duration-200';
+                noteCard.innerHTML = `
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <span class="inline-block bg-blue-100 text-blue-900 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-2">${note.subject}</span>
+                            <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-2 ml-1">${note.unit}</span>
+                            <h3 class="font-bold text-slate-800 text-base">${note.title}</h3>
+                        </div>
+                        <button onclick="deleteNote(${index})" class="text-slate-400 hover:text-red-600 text-xs font-medium px-2 py-1 rounded transition shrink-0">Delete</button>
+                    </div>
+                    <p class="text-slate-600 text-sm mt-2">${note.description || 'No remarks provided.'}</p>
+                    <div class="mt-4 pt-3 border-t border-slate-200 flex justify-between items-center text-xs">
+                        <span class="text-slate-400">Uploaded: ${note.date}</span>
+                        <a href="${note.fileUrl}" target="_blank" class="text-blue-700 font-semibold hover:underline flex items-center gap-1">
+                            Download / Open PDF &rarr;
+                        </a>
+                    </div>
+                `;
+                notesContainer.appendChild(noteCard);
+            });
+        }
+
+        noteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newNote = {
+                subject: document.getElementById('subject').value,
+                unit: document.getElementById('unit').value,
+                title: document.getElementById('title').value,
+                fileUrl: document.getElementById('fileUrl').value,
+                description: document.getElementById('description').value,
+                date: new Date().toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })
+            };
+
+            notes.unshift(newNote);
+            localStorage.setItem('aktu_mtech_cse_notes', JSON.stringify(notes));
+            noteForm.reset();
+            renderNotes();
+        });
+
+        function deleteNote(index) {
+            if (confirm('Are you sure you want to delete these notes?')) {
+                notes.splice(index, 1);
+                localStorage.setItem('aktu_mtech_cse_notes', JSON.stringify(notes));
+                renderNotes();
+            }
+        }
+
+        filterSubject.addEventListener('change', renderNotes);
+
+        // Initial render on page load
+        renderNotes();
+    </script>
+    <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="mtech 2nd year (cse).html" target="_top"> mtech 2nd year (cse)PAGE</a></div>
+</body>
+</html>

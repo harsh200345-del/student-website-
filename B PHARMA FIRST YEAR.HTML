@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU B.Pharma Portal - 1st Year (Sem 1 & Sem 2)</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --secondary: #0f172a;
+            --accent: #38bdf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0284c7 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #334155;
+            --text-light: #64748b;
+            --border: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Graphic Background Elements */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: rgba(56, 189, 248, 0.15);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: rgba(2, 132, 199, 0.15);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(100px);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 15px rgba(2, 132, 199, 0.4);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1250px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Banner */
+        .banner {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-left: 6px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .banner-text h2 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .banner-text p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .badge {
+            background: #e0f2fe;
+            color: var(--primary-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid #bae6fd;
+        }
+
+        /* Subject Table Styling */
+        .table-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: rgba(241, 245, 249, 0.8);
+        }
+
+        .type-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .type-theory {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .type-practical {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            margin-right: 0.5rem;
+            margin-bottom: 0.25rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-notes {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+
+        .btn-notes:hover {
+            background-color: #0284c7;
+            color: white;
+        }
+
+        .btn-lecture {
+            background-color: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .btn-lecture:hover {
+            background-color: #d97706;
+            color: white;
+        }
+
+        /* Modal Overlay & Box */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            animation: modalPop 0.3s ease-out forwards;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            background: var(--secondary);
+            color: white;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .unit-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .unit-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .unit-item span {
+            font-weight: 500;
+        }
+
+        .google-link {
+            background: #2563eb;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .google-link:hover {
+            background: #1d4ed8;
+        }
+
+        .youtube-link {
+            background: #dc2626;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .youtube-link:hover {
+            background: #b91c1c;
+        }
+
+        /* Login Forms Layout */
+        .login-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .login-card i.main-icon {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .login-card h2 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-card p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            padding-left: 2.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+        }
+
+        .form-group i.input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 2.55rem;
+            color: var(--text-light);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 1rem;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            color: #94a3b8;
+            text-align: center;
+            padding: 1.5rem 5%;
+            margin-top: auto;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            nav ul {
+                justify-content: center;
+            }
+            .banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-capsules"></i>
+            <span>AKTU B.Pharma Portal</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a onclick="switchTab('sem1', this)" class="active"><i class="fa-solid fa-book"></i> Semester 1</a></li>
+                <li><a onclick="switchTab('sem2', this)"><i class="fa-solid fa-book-open"></i> Semester 2</a></li>
+                <li><a onclick="switchTab('student-login', this)"><i class="fa-solid fa-user-graduate"></i> Student Login</a></li>
+                <li><a onclick="switchTab('teacher-login', this)"><i class="fa-solid fa-chalkboard-user"></i> Teacher Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- SEMESTER 1 SECTION -->
+        <div id="sem1" class="section active">
+            <div class="banner">
+                <div class="banner-text">
+                    <h2>B. Pharma - First Year (Semester 1)</h2>
+                    <p>Dr. A.P.J. Abdul Kalam Technical University (AKTU) PCI Curriculum</p>
+                </div>
+                <div class="badge">Session 2026-27</div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject Code</th>
+                                <th>Subject Name</th>
+                                <th>Category</th>
+                                <th>Subject Notes</th>
+                                <th>Lecture Videos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>BP101T</td>
+                                <td>Human Anatomy and Physiology I</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Human Anatomy and Physiology I (BP101T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Human Anatomy and Physiology I (BP101T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP107P</td>
+                                <td>Human Anatomy and Physiology I (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('HAP-1 Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('HAP-1 Practical Lab Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP102T</td>
+                                <td>Pharmaceutical Analysis I</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Pharmaceutical Analysis I (BP102T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Pharmaceutical Analysis I (BP102T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP108P</td>
+                                <td>Pharmaceutical Analysis I (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Analysis Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Analysis Practical Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP103T</td>
+                                <td>Pharmaceutics I</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Pharmaceutics I (BP103T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Pharmaceutics I (BP103T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP109P</td>
+                                <td>Pharmaceutics I (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Pharmaceutics Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Pharmaceutics Practical Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP104T</td>
+                                <td>Pharmaceutical Inorganic Chemistry</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Pharmaceutical Inorganic Chemistry (BP104T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Pharmaceutical Inorganic Chemistry (BP104T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP110P</td>
+                                <td>Pharmaceutical Inorganic Chemistry (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Inorganic Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Inorganic Practical Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP105T</td>
+                                <td>Communication Skills</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Communication Skills (BP105T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Communication Skills (BP105T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP106RBT / BP106RMT</td>
+                                <td>Remedial Biology / Remedial Mathematics</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Remedial Biology & Math', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Remedial Biology & Math', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEMESTER 2 SECTION -->
+        <div id="sem2" class="section">
+            <div class="banner">
+                <div class="banner-text">
+                    <h2>B. Pharma - First Year (Semester 2)</h2>
+                    <p>Dr. A.P.J. Abdul Kalam Technical University (AKTU) PCI Curriculum</p>
+                </div>
+                <div class="badge">Session 2026-27</div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject Code</th>
+                                <th>Subject Name</th>
+                                <th>Category</th>
+                                <th>Subject Notes</th>
+                                <th>Lecture Videos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>BP201T</td>
+                                <td>Human Anatomy and Physiology II</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Human Anatomy and Physiology II (BP201T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Human Anatomy and Physiology II (BP201T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP207P</td>
+                                <td>Human Anatomy and Physiology II (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('HAP-2 Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('HAP-2 Practical Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP202T</td>
+                                <td>Pharmaceutical Organic Chemistry I</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Pharmaceutical Organic Chemistry I (BP202T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Pharmaceutical Organic Chemistry I (BP202T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP208P</td>
+                                <td>Pharmaceutical Organic Chemistry I (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('POC-1 Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('POC-1 Practical Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP203T</td>
+                                <td>Biochemistry</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Biochemistry (BP203T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Biochemistry (BP203T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP209P</td>
+                                <td>Biochemistry (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Biochemistry Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Biochemistry Practical Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP204T</td>
+                                <td>Pathophysiology</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Pathophysiology (BP204T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Pathophysiology (BP204T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP205T</td>
+                                <td>Computer Applications in Pharmacy</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Computer Applications in Pharmacy (BP205T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Computer Applications in Pharmacy (BP205T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP210P</td>
+                                <td>Computer Applications in Pharmacy (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Computer Lab Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Computer Lab Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP206T</td>
+                                <td>Environmental Sciences</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Environmental Sciences (BP206T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Environmental Sciences (BP206T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDENT LOGIN SECTION -->
+        <div id="student-login" class="section">
+            <div class="login-wrapper">
+                <div class="login-card">
+                    <i class="fa-solid fa-user-graduate main-icon"></i>
+                    <h2>Student Portal</h2>
+                    <p>Access your AKTU attendance, internal marks, and e-notes.</p>
+                    <form onsubmit="event.preventDefault(); alert('Student Login Successful!');">
+                        <div class="form-group">
+                            <label for="student-roll">AKTU Roll Number / University ID</label>
+                            <i class="fa-solid fa-id-card input-icon"></i>
+                            <input type="text" id="student-roll" placeholder="e.g. 250183..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-pass">Password</label>
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="student-pass" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Login to Portal</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEACHER LOGIN SECTION -->
+        <div id="teacher-login" class="section">
+            <div class="login-wrapper">
+                <div class="login-card">
+                    <i class="fa-solid fa-chalkboard-user main-icon"></i>
+                    <h2>Faculty Portal</h2>
+                    <p>Manage student records, assignments, and lecture uploads.</p>
+                    <form onsubmit="event.preventDefault(); alert('Teacher Login Successful!');">
+                        <div class="form-group">
+                            <label for="teacher-id">Faculty Email / ID</label>
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="text" id="teacher-id" placeholder="Enter faculty email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacher-pass">Password</label>
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="teacher-pass" placeholder="Enter password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Faculty Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INTERACTIVE RESOURCE MODAL -->
+    <div id="resourceModal" class="modal-overlay" onclick="closeResourceModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modalTitle">Subject Resources</h3>
+                <button class="close-modal" onclick="closeModalDirect()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalSubtitle" style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;"></p>
+                <div id="modalBodyContent">
+                    <!-- Dynamically populated list -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AKTU B.Pharma Academic Cell. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Tab Switching & Google/YouTube Resource Links -->
+    <script>
+        function switchTab(tabId, element) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        function openResourceModal(subjectName, type) {
+            const modal = document.getElementById('resourceModal');
+            const title = document.getElementById('modalTitle');
+            const subtitle = document.getElementById('modalSubtitle');
+            const content = document.getElementById('modalBodyContent');
+
+            const units = [
+                "Unit 1: Introduction & Fundamentals",
+                "Unit 2: Core Principles & Mechanisms",
+                "Unit 3: Advanced Applications",
+                "Unit 4: Methods & Analysis",
+                "Unit 5: Case Studies & Summary"
+            ];
+
+            if (type === 'notes') {
+                title.innerHTML = `<i class="fa-solid fa-book-open"></i> Study Notes: ${subjectName}`;
+                subtitle.textContent = "Click any unit below to search and download PDF notes directly from Google.";
+                
+                let listHtml = '<ul class="unit-list">';
+                units.forEach((unit, index) => {
+                    const googleSearchUrl = "https://www.google.com/search?q=" + encodeURIComponent(subjectName + " " + unit + " notes pdf AKTU b pharma");
+                    listHtml += `
+                        <li class="unit-item">
+                            <span>${unit}</span> 
+                            <a href="${googleSearchUrl}" target="_blank" class="google-link">
+                                <i class="fa-brands fa-google"></i> Search Notes on Google
+                            </a>
+                        </li>`;
+                });
+                listHtml += '</ul>';
+                content.innerHTML = listHtml;
+
+            } else {
+                title.innerHTML = `<i class="fa-solid fa-video"></i> Video Lectures: ${subjectName}`;
+                subtitle.textContent = "Click any unit below to watch video lecture explanations directly on YouTube.";
+                
+                let listHtml = '<ul class="unit-list">';
+                units.forEach((unit, index) => {
+                    const youtubeSearchUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(subjectName + " " + unit + " lecture AKTU b pharma");
+                    listHtml += `
+                        <li class="unit-item">
+                            <span>${unit}</span> 
+                            <a href="${youtubeSearchUrl}" target="_blank" class="youtube-link">
+                                <i class="fa-brands fa-youtube"></i> Watch on YouTube
+                            </a>
+                        </li>`;
+                });
+                listHtml += '</ul>';
+                content.innerHTML = listHtml;
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function closeModalDirect() {
+            document.getElementById('resourceModal').style.display = 'none';
+        }
+
+        function closeResourceModal(event) {
+            if (event.target.id === 'resourceModal') {
+                document.getElementById('resourceModal').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU B.Pharma Portal - 1st Year (Sem 1 & Sem 2)</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --secondary: #0f172a;
+            --accent: #38bdf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0284c7 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #334155;
+            --text-light: #64748b;
+            --border: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Graphic Background Elements */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: rgba(56, 189, 248, 0.15);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: rgba(2, 132, 199, 0.15);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(100px);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 15px rgba(2, 132, 199, 0.4);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1300px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Banner */
+        .banner {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-left: 6px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .banner-text h2 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .banner-text p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .badge {
+            background: #e0f2fe;
+            color: var(--primary-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid #bae6fd;
+        }
+
+        /* Subject Table Styling */
+        .table-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: rgba(241, 245, 249, 0.8);
+        }
+
+        .type-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .type-theory {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .type-practical {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            margin-right: 0.5rem;
+            margin-bottom: 0.25rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-notes {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+
+        .btn-notes:hover {
+            background-color: #0284c7;
+            color: white;
+        }
+
+        .btn-lecture {
+            background-color: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .btn-lecture:hover {
+            background-color: #d97706;
+            color: white;
+        }
+
+        .btn-upload {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .btn-upload:hover {
+            background-color: #059669;
+            color: white;
+        }
+
+        /* Modal Overlay & Box */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            animation: modalPop 0.3s ease-out forwards;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            background: var(--secondary);
+            color: white;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .unit-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .unit-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .unit-item span {
+            font-weight: 500;
+        }
+
+        .google-link {
+            background: #2563eb;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .google-link:hover {
+            background: #1d4ed8;
+        }
+
+        .youtube-link {
+            background: #dc2626;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .youtube-link:hover {
+            background: #b91c1c;
+        }
+
+        /* Login Forms Layout */
+        .login-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .login-card i.main-icon {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .login-card h2 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-card p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+        }
+
+        .form-group i.input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 2.55rem;
+            color: var(--text-light);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 1rem;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            color: #94a3b8;
+            text-align: center;
+            padding: 1.5rem 5%;
+            margin-top: auto;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            nav ul {
+                justify-content: center;
+            }
+            .banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-capsules"></i>
+            <span>AKTU B.Pharma Portal</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a onclick="switchTab('sem1', this)" class="active"><i class="fa-solid fa-book"></i> Semester 1</a></li>
+                <li><a onclick="switchTab('sem2', this)"><i class="fa-solid fa-book-open"></i> Semester 2</a></li>
+                <li><a onclick="switchTab('student-login', this)"><i class="fa-solid fa-user-graduate"></i> Student Login</a></li>
+                <li><a onclick="switchTab('teacher-login', this)"><i class="fa-solid fa-chalkboard-user"></i> Teacher Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- SEMESTER 1 SECTION -->
+        <div id="sem1" class="section active">
+            <div class="banner">
+                <div class="banner-text">
+                    <h2>B. Pharma - First Year (Semester 1)</h2>
+                    <p>Dr. A.P.J. Abdul Kalam Technical University (AKTU) PCI Curriculum</p>
+                </div>
+                <div class="badge">Session 2026-27</div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject Code</th>
+                                <th>Subject Name</th>
+                                <th>Category</th>
+                                <th>Subject Notes</th>
+                                <th>Lecture Videos</th>
+                                <th>Teacher Upload</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>BP101T</td>
+                                <td>Human Anatomy and Physiology I</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Human Anatomy and Physiology I (BP101T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Human Anatomy and Physiology I (BP101T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Human Anatomy and Physiology I (BP101T)')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP107P</td>
+                                <td>Human Anatomy and Physiology I (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('HAP-1 Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('HAP-1 Practical Lab Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('HAP-1 Practical Manual')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP102T</td>
+                                <td>Pharmaceutical Analysis I</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Pharmaceutical Analysis I (BP102T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Pharmaceutical Analysis I (BP102T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Pharmaceutical Analysis I (BP102T)')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP108P</td>
+                                <td>Pharmaceutical Analysis I (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Analysis Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Analysis Practical Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Analysis Practical Manual')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP103T</td>
+                                <td>Pharmaceutics I</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Pharmaceutics I (BP103T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Pharmaceutics I (BP103T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Pharmaceutics I (BP103T)')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP109P</td>
+                                <td>Pharmaceutics I (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Pharmaceutics Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Pharmaceutics Practical Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Pharmaceutics Practical Manual')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP104T</td>
+                                <td>Pharmaceutical Inorganic Chemistry</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Pharmaceutical Inorganic Chemistry (BP104T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Pharmaceutical Inorganic Chemistry (BP104T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Pharmaceutical Inorganic Chemistry (BP104T)')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP110P</td>
+                                <td>Pharmaceutical Inorganic Chemistry (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Inorganic Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Inorganic Practical Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Inorganic Practical Manual')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP105T</td>
+                                <td>Communication Skills</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Communication Skills (BP105T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Communication Skills (BP105T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Communication Skills (BP105T)')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP106RBT / BP106RMT</td>
+                                <td>Remedial Biology / Remedial Mathematics</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Remedial Biology & Math', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Remedial Biology & Math', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Remedial Biology & Math')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEMESTER 2 SECTION -->
+        <div id="sem2" class="section">
+            <div class="banner">
+                <div class="banner-text">
+                    <h2>B. Pharma - First Year (Semester 2)</h2>
+                    <p>Dr. A.P.J. Abdul Kalam Technical University (AKTU) PCI Curriculum</p>
+                </div>
+                <div class="badge">Session 2026-27</div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject Code</th>
+                                <th>Subject Name</th>
+                                <th>Category</th>
+                                <th>Subject Notes</th>
+                                <th>Lecture Videos</th>
+                                <th>Teacher Upload</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>BP201T</td>
+                                <td>Human Anatomy and Physiology II</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Human Anatomy and Physiology II (BP201T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Human Anatomy and Physiology II (BP201T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Human Anatomy and Physiology II (BP201T)')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP207P</td>
+                                <td>Human Anatomy and Physiology II (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('HAP-2 Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('HAP-2 Practical Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('HAP-2 Practical Manual')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP202T</td>
+                                <td>Pharmaceutical Organic Chemistry I</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Pharmaceutical Organic Chemistry I (BP202T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Pharmaceutical Organic Chemistry I (BP202T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Pharmaceutical Organic Chemistry I (BP202T)')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP208P</td>
+                                <td>Pharmaceutical Organic Chemistry I (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('POC-1 Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('POC-1 Practical Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('POC-1 Practical Manual')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP203T</td>
+                                <td>Biochemistry</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Biochemistry (BP203T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Biochemistry (BP203T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Biochemistry (BP203T)')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP209P</td>
+                                <td>Biochemistry (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Biochemistry Practical Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Biochemistry Practical Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Biochemistry Practical Manual')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP204T</td>
+                                <td>Pathophysiology</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Pathophysiology (BP204T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Pathophysiology (BP204T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Pathophysiology (BP204T)')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP205T</td>
+                                <td>Computer Applications in Pharmacy</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Computer Applications in Pharmacy (BP205T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Computer Applications in Pharmacy (BP205T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Computer Applications in Pharmacy (BP205T)')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP210P</td>
+                                <td>Computer Applications in Pharmacy (Practical)</td>
+                                <td><span class="type-badge type-practical">Practical</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Computer Lab Manual', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Manual</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Computer Lab Demos', 'lectures')"><i class="fa-solid fa-video"></i> Demos</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Computer Lab Manual')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                            <tr>
+                                <td>BP206T</td>
+                                <td>Environmental Sciences</td>
+                                <td><span class="type-badge type-theory">Theory</span></td>
+                                <td><button class="action-btn btn-notes" onclick="openResourceModal('Environmental Sciences (BP206T)', 'notes')"><i class="fa-solid fa-file-arrow-down"></i> Notes</button></td>
+                                <td><button class="action-btn btn-lecture" onclick="openResourceModal('Environmental Sciences (BP206T)', 'lectures')"><i class="fa-solid fa-video"></i> Lectures</button></td>
+                                <td><button class="action-btn btn-upload" onclick="openUploadModal('Environmental Sciences (BP206T)')"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDENT LOGIN SECTION -->
+        <div id="student-login" class="section">
+            <div class="login-wrapper">
+                <div class="login-card">
+                    <i class="fa-solid fa-user-graduate main-icon"></i>
+                    <h2>Student Portal</h2>
+                    <p>Access your AKTU attendance, internal marks, and e-notes.</p>
+                    <form onsubmit="event.preventDefault(); alert('Student Login Successful!');">
+                        <div class="form-group">
+                            <label for="student-roll">AKTU Roll Number / University ID</label>
+                            <i class="fa-solid fa-id-card input-icon"></i>
+                            <input type="text" id="student-roll" placeholder="e.g. 250183..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-pass">Password</label>
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="student-pass" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Login to Portal</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEACHER LOGIN SECTION -->
+        <div id="teacher-login" class="section">
+            <div class="login-wrapper">
+                <div class="login-card">
+                    <i class="fa-solid fa-chalkboard-user main-icon"></i>
+                    <h2>Faculty Portal</h2>
+                    <p>Manage student records, assignments, and lecture uploads.</p>
+                    <form onsubmit="event.preventDefault(); alert('Teacher Login Successful!');">
+                        <div class="form-group">
+                            <label for="teacher-id">Faculty Email / ID</label>
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="text" id="teacher-id" placeholder="Enter faculty email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacher-pass">Password</label>
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="teacher-pass" placeholder="Enter password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Faculty Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INTERACTIVE RESOURCE MODAL -->
+    <div id="resourceModal" class="modal-overlay" onclick="closeResourceModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modalTitle">Subject Resources</h3>
+                <button class="close-modal" onclick="closeModalDirect()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalSubtitle" style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;"></p>
+                <div id="modalBodyContent">
+                    <!-- Dynamically populated list -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEACHER UPLOAD MODAL -->
+    <div id="uploadModal" class="modal-overlay" onclick="closeUploadModalOutside(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header" style="background: #065f46;">
+                <h3><i class="fa-solid fa-cloud-arrow-up"></i> Upload Subject Notes</h3>
+                <button class="close-modal" onclick="closeUploadModalDirect()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="handleUploadSubmit(event)">
+                    <p id="uploadModalSubtitle" style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem; font-weight: 500;"></p>
+                    <div class="form-group">
+                        <label for="uploadUnit">Select Unit / Section</label>
+                        <select id="uploadUnit" required>
+                            <option value="">-- Choose Unit --</option>
+                            <option value="Unit 1">Unit 1: Introduction & Fundamentals</option>
+                            <option value="Unit 2">Unit 2: Core Principles & Mechanisms</option>
+                            <option value="Unit 3">Unit 3: Advanced Applications</option>
+                            <option value="Unit 4">Unit 4: Methods & Analysis</option>
+                            <option value="Unit 5">Unit 5: Case Studies & Summary</option>
+                            <option value="Complete Notes">Complete Subject Notes (All Units)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="noteFile">Select Notes File (PDF / Word / PPT)</label>
+                        <input type="file" id="noteFile" accept=".pdf,.doc,.docx,.ppt,.pptx" style="padding: 0.6rem; border: 2px dashed var(--border); background: #f8fafc;" required>
+                    </div>
+                    <button type="submit" class="submit-btn" style="background: #059669; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);">Publish Notes to Portal</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AKTU B.Pharma Academic Cell. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Tabs, Google/YouTube Links & Teacher Upload -->
+    <script>
+        let currentUploadSubject = "";
+
+        function switchTab(tabId, element) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        function openResourceModal(subjectName, type) {
+            const modal = document.getElementById('resourceModal');
+            const title = document.getElementById('modalTitle');
+            const subtitle = document.getElementById('modalSubtitle');
+            const content = document.getElementById('modalBodyContent');
+
+            const units = [
+                "Unit 1: Introduction & Fundamentals",
+                "Unit 2: Core Principles & Mechanisms",
+                "Unit 3: Advanced Applications",
+                "Unit 4: Methods & Analysis",
+                "Unit 5: Case Studies & Summary"
+            ];
+
+            if (type === 'notes') {
+                title.innerHTML = `<i class="fa-solid fa-book-open"></i> Study Notes: ${subjectName}`;
+                subtitle.textContent = "Click any unit below to search and download PDF notes directly from Google.";
+                
+                let listHtml = '<ul class="unit-list">';
+                units.forEach((unit) => {
+                    const googleSearchUrl = "https://www.google.com/search?q=" + encodeURIComponent(subjectName + " " + unit + " notes pdf AKTU b pharma");
+                    listHtml += `
+                        <li class="unit-item">
+                            <span>${unit}</span> 
+                            <a href="${googleSearchUrl}" target="_blank" class="google-link">
+                                <i class="fa-brands fa-google"></i> Search Notes on Google
+                            </a>
+                        </li>`;
+                });
+                listHtml += '</ul>';
+                content.innerHTML = listHtml;
+
+            } else {
+                title.innerHTML = `<i class="fa-solid fa-video"></i> Video Lectures: ${subjectName}`;
+                subtitle.textContent = "Click any unit below to watch video lecture explanations directly on YouTube.";
+                
+                let listHtml = '<ul class="unit-list">';
+                units.forEach((unit) => {
+                    const youtubeSearchUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(subjectName + " " + unit + " lecture AKTU b pharma");
+                    listHtml += `
+                        <li class="unit-item">
+                            <span>${unit}</span> 
+                            <a href="${youtubeSearchUrl}" target="_blank" class="youtube-link">
+                                <i class="fa-brands fa-youtube"></i> Watch on YouTube
+                            </a>
+                        </li>`;
+                });
+                listHtml += '</ul>';
+                content.innerHTML = listHtml;
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function closeModalDirect() {
+            document.getElementById('resourceModal').style.display = 'none';
+        }
+
+        function closeResourceModal(event) {
+            if (event.target.id === 'resourceModal') {
+                document.getElementById('resourceModal').style.display = 'none';
+            }
+        }
+
+        function openUploadModal(subjectName) {
+            currentUploadSubject = subjectName;
+            document.getElementById('uploadModalSubtitle').textContent = "Subject: " + subjectName;
+            document.getElementById('uploadModal').style.display = 'flex';
+        }
+
+        function closeUploadModalDirect() {
+            document.getElementById('uploadModal').style.display = 'none';
+        }
+
+        function closeUploadModalOutside(event) {
+            if (event.target.id === 'uploadModal') {
+                document.getElementById('uploadModal').style.display = 'none';
+            }
+        }
+
+        function handleUploadSubmit(event) {
+            event.preventDefault();
+            const unit = document.getElementById('uploadUnit').value;
+            const fileInput = document.getElementById('noteFile');
+            
+            if (fileInput.files.length > 0) {
+                const fileName = fileInput.files[0].name;
+                alert(`Success! File "${fileName}" for "${currentUploadSubject}" (${unit}) has been uploaded and published.`);
+                closeUploadModalDirect();
+                event.target.reset();
+            }
+        }
+    </script>
+     <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="b pharma 2nd year subject.html" target="_top">b pharma 2nd year subject</a></div>
+</body>
+</html>

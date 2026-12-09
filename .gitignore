@@ -1,0 +1,7 @@
+students.db
+.secret_key
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/

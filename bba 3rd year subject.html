@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBA 3rd Year Subject & Resource Dashboard</title>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #e2e8f0;
+            
+            /* Badge Colors */
+            --tag-theory-bg: #e0f2fe;
+            --tag-theory-text: #0369a1;
+            --tag-practical-bg: #fef3c7;
+            --tag-practical-text: #b45309;
+            --tag-hybrid-bg: #f3e8ff;
+            --tag-hybrid-text: #6b21a8;
+            --tag-project-bg: #dcfce7;
+            --tag-project-text: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Controls / Search Bar */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        .semester-title {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .table-wrapper {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            min-width: 920px;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        tr.completed-row {
+            background-color: #f1f5f9;
+            opacity: 0.65;
+        }
+
+        tr.completed-row td strong {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-theory {
+            background-color: var(--tag-theory-bg);
+            color: var(--tag-theory-text);
+        }
+
+        .badge-practical {
+            background-color: var(--tag-practical-bg);
+            color: var(--tag-practical-text);
+        }
+
+        .badge-hybrid {
+            background-color: var(--tag-hybrid-bg);
+            color: var(--tag-hybrid-text);
+        }
+
+        .badge-project {
+            background-color: var(--tag-project-bg);
+            color: var(--tag-project-text);
+        }
+
+        .spec-tag {
+            color: #475569;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.45rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-lecture {
+            background-color: #eff6ff;
+            color: var(--accent-color);
+            border: 1px solid #bfdbfe;
+        }
+
+        .btn-lecture:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .btn-notes {
+            background-color: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .btn-notes:hover {
+            background-color: #166534;
+            color: #ffffff;
+        }
+
+        /* Checkbox for Status */
+        .status-check {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--accent-color);
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 550px;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: modalSlide 0.25s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            background: var(--primary-color);
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-body p {
+            margin-bottom: 1rem;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .resource-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-box h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn-external {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: block;
+        }
+
+        .btn-primary-ext {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary-ext:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>BBA Final Year (3rd Year) Curriculum & Resource Dashboard</h1>
+        <p class="subtitle">Complete subject roadmap for Semesters 5 and 6 including Core subjects, Specializations, Practical Labs, and Projects.</p>
+    </header>
+
+    <!-- Search & Filter Controls -->
+    <div class="controls-bar">
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="filterDashboard()" placeholder="🔍 Search BBA 3rd year subject or code...">
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="applyFilter('all', this)">All</button>
+            <button class="filter-btn" onclick="applyFilter('Theory', this)">Theory</button>
+            <button class="filter-btn" onclick="applyFilter('Practical', this)">Practical</button>
+            <button class="filter-btn" onclick="applyFilter('Hybrid', this)">Hybrid</button>
+            <button class="filter-btn" onclick="applyFilter('Project', this)">Project / Viva</button>
+        </div>
+    </div>
+
+    <!-- SEMESTER 5 -->
+    <h2 class="semester-title">Semester 5 (Strategic Management & Electives)</h2>
+    <div class="table-wrapper">
+        <table id="sem5Table">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Done</th>
+                    <th style="width: 10%;">Code</th>
+                    <th style="width: 25%;">Subject Name</th>
+                    <th style="width: 20%;">Specialization Track</th>
+                    <th style="width: 12%;">Type</th>
+                    <th style="width: 14%;">Lectures</th>
+                    <th style="width: 14%;">Notes & Materials</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA501</td>
+                    <td><strong>Strategic Management</strong></td>
+                    <td><span class="spec-tag">Core Management</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Strategic Management', 'lecture', 'https://www.youtube.com/results?search_query=Strategic+Management+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Strategic Management', 'notes', 'https://www.google.com/search?q=Strategic+Management+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA502</td>
+                    <td><strong>Business Law & Corporate Governance</strong></td>
+                    <td><span class="spec-tag">Legal & Ethics</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Business Law & Corporate Governance', 'lecture', 'https://www.youtube.com/results?search_query=Business+Law+Corporate+Governance+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Business Law & Corporate Governance', 'notes', 'https://www.google.com/search?q=Business+Law+Corporate+Governance+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Hybrid">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA503</td>
+                    <td><strong>Brand Management & Advertising</strong></td>
+                    <td><span class="spec-tag">Marketing Elective</span></td>
+                    <td><span class="badge badge-hybrid">Hybrid</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Brand Management & Advertising', 'lecture', 'https://www.youtube.com/results?search_query=Brand+Management+and+Advertising+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Brand Management & Advertising', 'notes', 'https://www.google.com/search?q=Brand+Management+and+Advertising+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Hybrid">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA504</td>
+                    <td><strong>Security Analysis & Portfolio Mgmt.</strong></td>
+                    <td><span class="spec-tag">Finance Elective</span></td>
+                    <td><span class="badge badge-hybrid">Hybrid</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Security Analysis & Portfolio Mgmt.', 'lecture', 'https://www.youtube.com/results?search_query=Security+Analysis+and+Portfolio+Management+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Security Analysis & Portfolio Mgmt.', 'notes', 'https://www.google.com/search?q=Security+Analysis+and+Portfolio+Management+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Practical">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA505</td>
+                    <td><strong>E-Commerce & Digital Marketing Lab</strong></td>
+                    <td><span class="spec-tag">IT & Analytics Lab</span></td>
+                    <td><span class="badge badge-practical">Practical Lab</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('E-Commerce & Digital Marketing Lab', 'lecture', 'https://www.youtube.com/results?search_query=Digital+Marketing+and+E-Commerce+practical+tutorial')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('E-Commerce & Digital Marketing Lab', 'notes', 'https://www.google.com/search?q=Digital+Marketing+Lab+manual+BBA+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Project">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA506</td>
+                    <td><strong>Summer Internship Training Report & Viva</strong></td>
+                    <td><span class="spec-tag">Practical Training</span></td>
+                    <td><span class="badge badge-project">Major Project</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Summer Internship Training Report & Viva', 'lecture', 'https://www.youtube.com/results?search_query=BBA+Summer+Internship+Project+Presentation+Viva')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Summer Internship Training Report & Viva', 'notes', 'https://www.google.com/search?q=BBA+summer+internship+report+format+pdf')">📄 View Notes</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SEMESTER 6 -->
+    <h2 class="semester-title">Semester 6 (Global Business & Research Dissertation)</h2>
+    <div class="table-wrapper">
+        <table id="sem6Table">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Done</th>
+                    <th style="width: 10%;">Code</th>
+                    <th style="width: 25%;">Subject Name</th>
+                    <th style="width: 20%;">Specialization Track</th>
+                    <th style="width: 12%;">Type</th>
+                    <th style="width: 14%;">Lectures</th>
+                    <th style="width: 14%;">Notes & Materials</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA601</td>
+                    <td><strong>International Business Management</strong></td>
+                    <td><span class="spec-tag">Global Business</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('International Business Management', 'lecture', 'https://www.youtube.com/results?search_query=International+Business+Management+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('International Business Management', 'notes', 'https://www.google.com/search?q=International+Business+Management+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Theory">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA602</td>
+                    <td><strong>Goods & Services Tax (GST) & Practice</strong></td>
+                    <td><span class="spec-tag">Taxation & Finance</span></td>
+                    <td><span class="badge badge-theory">Theory</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Goods & Services Tax (GST) & Practice', 'lecture', 'https://www.youtube.com/results?search_query=GST+and+Customs+Law+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Goods & Services Tax (GST) & Practice', 'notes', 'https://www.google.com/search?q=GST+Goods+and+Services+Tax+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Hybrid">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA603</td>
+                    <td><strong>Retail Management & Sales Promotion</strong></td>
+                    <td><span class="spec-tag">Marketing Elective</span></td>
+                    <td><span class="badge badge-hybrid">Hybrid</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Retail Management & Sales Promotion', 'lecture', 'https://www.youtube.com/results?search_query=Retail+Management+and+Sales+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Retail Management & Sales Promotion', 'notes', 'https://www.google.com/search?q=Retail+Management+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Hybrid">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA604</td>
+                    <td><strong>Financial Derivatives & Risk Mgmt.</strong></td>
+                    <td><span class="spec-tag">Finance Elective</span></td>
+                    <td><span class="badge badge-hybrid">Hybrid</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Financial Derivatives & Risk Mgmt.', 'lecture', 'https://www.youtube.com/results?search_query=Financial+Derivatives+and+Risk+Management+BBA+lectures')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Financial Derivatives & Risk Mgmt.', 'notes', 'https://www.google.com/search?q=Financial+Derivatives+BBA+notes+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Practical">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA605</td>
+                    <td><strong>Business Analytics & Visualization Lab</strong></td>
+                    <td><span class="spec-tag">Business Analytics</span></td>
+                    <td><span class="badge badge-practical">Practical Lab</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Business Analytics & Visualization Lab', 'lecture', 'https://www.youtube.com/results?search_query=Business+Analytics+Data+Visualization+PowerBI+Tableau+tutorial')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Business Analytics & Visualization Lab', 'notes', 'https://www.google.com/search?q=Business+Analytics+and+Visualization+lab+manual+pdf')">📄 View Notes</button></td>
+                </tr>
+                <tr data-type="Project">
+                    <td><input type="checkbox" class="status-check"></td>
+                    <td>BBA606</td>
+                    <td><strong>Major Research Dissertation & Defense Viva</strong></td>
+                    <td><span class="spec-tag">Academic Research</span></td>
+                    <td><span class="badge badge-project">Major Project</span></td>
+                    <td><button class="btn-action btn-lecture" onclick="openResourceModal('Major Research Dissertation & Defense Viva', 'lecture', 'https://www.youtube.com/results?search_query=How+to+prepare+BBA+Major+Research+Project+dissertation+viva')">▶ View Lectures</button></td>
+                    <td><button class="btn-action btn-notes" onclick="openResourceModal('Major Research Dissertation & Defense Viva', 'notes', 'https://www.google.com/search?q=BBA+major+research+project+dissertation+format+pdf')">📄 View Notes</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Dialog Container -->
+<div id="resourceModal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="modalTitle">Subject Resource</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="modalDescription">Loading resource details...</p>
+            <div class="resource-box">
+                <h4>Syllabus Units & Topics</h4>
+                <ul id="modalTopicList" style="padding-left: 1.2rem; color: #334155; font-size: 0.9rem;">
+                    <li>Unit 1: Advanced Fundamentals & Theoretical Concepts</li>
+                    <li>Unit 2: Empirical Frameworks & Analytical Tools</li>
+                    <li>Unit 3: Applied Case Studies & Industry Practices</li>
+                    <li>Unit 4: Advanced Problem Solving & Final Exam Prep</li>
+                </ul>
+            </div>
+            <div class="modal-actions">
+                <a id="modalDirectBtn" class="btn-external btn-primary-ext" href="#" target="_blank" rel="noopener noreferrer">Launch External Resource ↗</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let activeFilter = 'all';
+
+    // Subject Syllabus Units Mapping (BBA 3rd Year)
+    const subjectUnits = {
+        'Strategic Management': [
+            'Unit 1: Strategic Intent, Vision, Mission & Business Definition',
+            'Unit 2: External Environment (PESTEL, Porter Five Forces) & SWOT Analysis',
+            'Unit 3: Corporate-Level & Business-Level Strategies (BCG Matrix, GE Matrix)',
+            'Unit 4: Strategy Implementation, Evaluation & Organizational Control'
+        ],
+        'Business Law & Corporate Governance': [
+            'Unit 1: Indian Contract Act (1872) & Essential Elements of Contract',
+            'Unit 2: Companies Act (2013): Incorporation, Prospectus & Share Capital',
+            'Unit 3: Negotiable Instruments Act & Consumer Protection Framework',
+            'Unit 4: Corporate Social Responsibility (CSR) & Ethical Board Governance'
+        ],
+        'Brand Management & Advertising': [
+            'Unit 1: Brand Equity Models, Brand Positioning & Personality',
+            'Unit 2: Brand Extension Strategies, Architecture & Re-branding',
+            'Unit 3: Advertising Copywriting, Creative Briefs & Campaign Design',
+            'Unit 4: Media Planning, Ad Budgeting & Campaign Effectiveness Measurement'
+        ],
+        'Security Analysis & Portfolio Mgmt.': [
+            'Unit 1: Financial Investment Environment, Risk & Return Trade-off',
+            'Unit 2: Fundamental Analysis (Economic, Industry, Company) & Valuation',
+            'Unit 3: Technical Analysis (Charts, Indicators, Dow Theory)',
+            'Unit 4: Modern Portfolio Theory (Markowitz Model, CAPM & Sharpe Ratio)'
+        ],
+        'E-Commerce & Digital Marketing Lab': [
+            'Unit 1: Website Architecture, CMS Platforms (WordPress) & UI/UX',
+            'Unit 2: Search Engine Optimization (On-Page, Off-Page SEO) & Google Ads',
+            'Unit 3: Social Media Marketing (Meta Business Manager, LinkedIn Ads)',
+            'Unit 4: Email Marketing Automation & Google Analytics 4 Setup'
+        ],
+        'Summer Internship Training Report & Viva': [
+            'Unit 1: Identification of Industry Problem & Company Profiling',
+            'Unit 2: Data Collection, Primary Survey & Industry Analysis',
+            'Unit 3: Drafting the Project Report as per APA Academic Guidelines',
+            'Unit 4: Executive Pitching & Final Viva Voce Presentation Defense'
+        ],
+        'International Business Management': [
+            'Unit 1: Globalization Drivers, Global Trade Theories (Ricardian, H-O Theory)',
+            'Unit 2: Foreign Direct Investment (FDI) & Market Entry Modes',
+            'Unit 3: Foreign Exchange Market Framework & Balance of Payments (BOP)',
+            'Unit 4: International Institutions (WTO, IMF, World Bank) & Trade Agreements'
+        ],
+        'Goods & Services Tax (GST) & Practice': [
+            'Unit 1: Structure of Indirect Taxes & Constitutional Amendments for GST',
+            'Unit 2: Levy & Collection of CGST, SGST, IGST & Concept of Supply',
+            'Unit 3: Input Tax Credit (ITC) Mechanics, Valuation & Reverse Charge',
+            'Unit 4: GST Registration, E-way Bills, Invoicing & Filing Returns'
+        ],
+        'Retail Management & Sales Promotion': [
+            'Unit 1: Retail Theories, Formats (Omnichannel, Supermarkets, E-tailing)',
+            'Unit 2: Store Location Analysis, Visual Merchandising & Layouts',
+            'Unit 3: Retail Inventory Management, Pricing Strategies & Private Labels',
+            'Unit 4: Sales Force Design, Territory Management & Trade Promotions'
+        ],
+        'Financial Derivatives & Risk Mgmt.': [
+            'Unit 1: Overview of Financial Derivatives (Futures, Forwards, Options, Swaps)',
+            'Unit 2: Futures Pricing Models & Hedging Strategies using Stock Futures',
+            'Unit 3: Option Payoff Structures, Black-Scholes & Binomial Option Models',
+            'Unit 4: Enterprise Risk Management (ERM) & Value at Risk (VaR) Analysis'
+        ],
+        'Business Analytics & Visualization Lab': [
+            'Unit 1: Data Preparation & Cleaning in Excel/PowerBI',
+            'Unit 2: Exploratory Data Analysis (EDA) & Descriptive Statistics Visuals',
+            'Unit 3: Interactive Dashboards in PowerBI / Tableau',
+            'Unit 4: Predictive Regression Models & Business Decision Trees'
+        ],
+        'Major Research Dissertation & Defense Viva': [
+            'Unit 1: Research Problem Formulation & Extensive Literature Review',
+            'Unit 2: Sample Selection, Survey Design & Empirical Fieldwork',
+            'Unit 3: Statistical Hypothesis Testing using SPSS / Excel Software',
+            'Unit 4: Chapterization, Thesis Formatting & Final Oral Defense Presentation'
+        ]
+    };
+
+    function openResourceModal(subjectName, type, targetUrl) {
+        const modal = document.getElementById('resourceModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalDirectBtn = document.getElementById('modalDirectBtn');
+        const modalTopicList = document.getElementById('modalTopicList');
+
+        modalDirectBtn.href = targetUrl;
+
+        if (type === 'lecture') {
+            modalTitle.innerText = '▶ ' + subjectName + ' (Video Lectures)';
+            modalDescription.innerText = 'Curated video playlists, lectures, and topic discussions for ' + subjectName + '.';
+            modalDirectBtn.innerText = 'Open YouTube Playlists ↗';
+        } else {
+            modalTitle.innerText = '📄 ' + subjectName + ' (Study Notes & PDFs)';
+            modalDescription.innerText = 'Downloadable PDF notes, question papers, and revision summaries for ' + subjectName + '.';
+            modalDirectBtn.innerText = 'Search Notes & PDF Drive ↗';
+        }
+
+        // Render subject-specific units
+        if (subjectUnits[subjectName]) {
+            modalTopicList.innerHTML = subjectUnits[subjectName].map(unit => `<li>${unit}</li>`).join('');
+        } else {
+            modalTopicList.innerHTML = `
+                <li>Unit 1: Advanced Theoretical Principles</li>
+                <li>Unit 2: Quantitative Frameworks & Models</li>
+                <li>Unit 3: Case Studies & Practical Applications</li>
+                <li>Unit 4: Revision & Exam/Viva Preparation</li>
+            `;
+        }
+
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('resourceModal').style.display = 'none';
+    }
+
+    // Close modal when clicking on dark backdrop
+    window.onclick = function(event) {
+        const modal = document.getElementById('resourceModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    };
+
+    // Close modal on Escape key press
+    window.onkeydown = function(event) {
+        if (event.key === 'Escape') {
+            closeModal();
+        }
+    };
+
+    function filterDashboard() {
+        const query = document.getElementById('searchInput').value.toLowerCase().trim();
+        const rows = document.querySelectorAll('tbody tr');
+
+        rows.forEach(row => {
+            const rowText = row.innerText.toLowerCase();
+            const rowType = row.getAttribute('data-type');
+
+            const matchesSearch = rowText.includes(query);
+            const matchesType = (activeFilter === 'all' || rowType === activeFilter);
+
+            if (matchesSearch && matchesType) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+
+    function applyFilter(type, btnElement) {
+        activeFilter = type;
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+        filterDashboard();
+    }
+
+    // Initialize "Done" Checkbox Event Listeners on Page Load
+    document.addEventListener('DOMContentLoaded', function() {
+        const checkboxes = document.querySelectorAll('.status-check');
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const row = this.closest('tr');
+                if (this.checked) {
+                    row.classList.add('completed-row');
+                } else {
+                    row.classList.remove('completed-row');
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU BBA 3rd Year - Teacher Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-purple-900 text-white shadow-md py-4 px-6 mb-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-wide">AKTU BBA Teacher Portal</h1>
+                <p class="text-xs text-purple-200">Dr. A.P.J. Abdul Kalam Technical University — 3rd Year Faculty Repository</p>
+            </div>
+            <span class="bg-purple-800 text-purple-100 text-xs px-3 py-1 rounded-full font-medium border border-purple-700">BBA 3rd Year (Sem V & VI)</span>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6 pb-12">
+        
+        <!-- Left Column: Upload Form -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 md:col-span-1">
+            <h2 class="text-lg font-semibold text-purple-900 mb-4 pb-2 border-b border-slate-100">Upload Notes & Lectures</h2>
+            
+            <form id="uploadForm" class="space-y-4">
+                <!-- Column: Teacher Name -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Teacher Name</label>
+                    <input type="text" id="teacherName" required placeholder="e.g., Dr. R. K. Verma" 
+                        class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-purple-600 outline-none">
+                </div>
+
+                <!-- Column: Subject of BBA Third Year (All Subjects) -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">BBA 3rd Year Subject</label>
+                    <select id="subject" required 
+                        class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-purple-600 outline-none bg-white">
+                        <option value="">Select BBA 3rd Year Subject...</option>
+                        <optgroup label="Semester V">
+                            <option value="Investment Analysis & Portfolio Management">Investment Analysis & Portfolio Management</option>
+                            <option value="Financial Derivatives">Financial Derivatives</option>
+                            <option value="Investment Banking & Financial Services">Investment Banking & Financial Services</option>
+                            <option value="Corporate Analysis & Valuation">Corporate Analysis & Valuation</option>
+                            <option value="Business Tax Planning">Business Tax Planning</option>
+                            <option value="Advanced Financial Econometrics">Advanced Financial Econometrics</option>
+                        </optgroup>
+                        <optgroup label="Semester VI">
+                            <option value="Corporate Restructuring">Corporate Restructuring</option>
+                            <option value="International Finance">International Finance</option>
+                            <option value="Strategic Corporate Finance">Strategic Corporate Finance</option>
+                            <option value="Behavioral Finance">Behavioral Finance</option>
+                            <option value="Management of Financial Institutions">Management of Financial Institutions</option>
+                            <option value="International Financial Architecture">International Financial Architecture</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Column: Unit -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Select Unit</label>
+                    <select id="unit" required 
+                        class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-purple-600 outline-none bg-white">
+                        <option value="">Select Unit...</option>
+                        <option value="Unit I">Unit I</option>
+                        <option value="Unit II">Unit II</option>
+                        <option value="Unit III">Unit III</option>
+                        <option value="Unit IV">Unit IV</option>
+                        <option value="Unit V">Unit V</option>
+                    </select>
+                </div>
+
+                <!-- Column: Notes Upload (PDF/URL) -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Upload Notes (PDF URL)</label>
+                    <input type="url" id="notesUrl" required placeholder="https://example.com/bba3-notes.pdf" 
+                        class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-purple-600 outline-none">
+                </div>
+
+                <!-- Column: Optional Lecture Upload (Video URL) -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Upload Lecture Video <span class="text-xs text-slate-400 font-normal">(Optional)</span></label>
+                    <input type="url" id="lectureUrl" placeholder="https://youtube.com/watch?v=..." 
+                        class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-purple-600 outline-none">
+                </div>
+
+                <!-- Topic / Title Description -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Topic Title / Remarks</label>
+                    <input type="text" id="topicTitle" required placeholder="e.g., Options and Types of Trading Strategies" 
+                        class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-purple-600 outline-none">
+                </div>
+
+                <!-- Last Upload Column (AKTU University Submission) -->
+                <button type="submit" 
+                    class="w-full bg-purple-900 hover:bg-purple-800 text-white font-medium py-2.5 rounded-lg transition duration-200 text-sm shadow-sm">
+                    Upload to AKTU University Portal
+                </button>
+            </form>
+        </section>
+
+        <!-- Right Column: Repository View & Filters -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 md:col-span-2 flex flex-col">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-2 border-b border-slate-100 gap-3">
+                <h2 class="text-lg font-semibold text-purple-900">AKTU University Uploaded Repository</h2>
+                <!-- Filter by Subject -->
+                <select id="filterSubject" class="text-sm border border-slate-300 rounded-lg p-2 outline-none focus:ring-2 focus:ring-purple-600 bg-white max-w-xs">
+                    <option value="">All Subjects</option>
+                    <optgroup label="Semester V">
+                        <option value="Investment Analysis & Portfolio Management">Investment Analysis & Portfolio Management</option>
+                        <option value="Financial Derivatives">Financial Derivatives</option>
+                        <option value="Investment Banking & Financial Services">Investment Banking & Financial Services</option>
+                        <option value="Corporate Analysis & Valuation">Corporate Analysis & Valuation</option>
+                        <option value="Business Tax Planning">Business Tax Planning</option>
+                        <option value="Advanced Financial Econometrics">Advanced Financial Econometrics</option>
+                    </optgroup>
+                    <optgroup label="Semester VI">
+                        <option value="Corporate Restructuring">Corporate Restructuring</option>
+                        <option value="International Finance">International Finance</option>
+                        <option value="Strategic Corporate Finance">Strategic Corporate Finance</option>
+                        <option value="Behavioral Finance">Behavioral Finance</option>
+                        <option value="Management of Financial Institutions">Management of Financial Institutions</option>
+                        <option value="International Financial Architecture">International Financial Architecture</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <!-- Uploaded Cards Container -->
+            <div id="repositoryContainer" class="space-y-4 overflow-y-auto max-h-[600px] pr-2">
+                <!-- Dynamically injected items go here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Handling -->
+    <script>
+        const uploadForm = document.getElementById('uploadForm');
+        const repositoryContainer = document.getElementById('repositoryContainer');
+        const filterSubject = document.getElementById('filterSubject');
+
+        // Load saved uploads from browser localStorage
+        let uploads = JSON.parse(localStorage.getItem('aktu_bba_3rd_year_uploads')) || [];
+
+        function renderUploads() {
+            repositoryContainer.innerHTML = '';
+            const selectedFilter = filterSubject.value;
+
+            const filteredUploads = selectedFilter 
+                ? uploads.filter(item => item.subject === selectedFilter) 
+                : uploads;
+
+            if (filteredUploads.length === 0) {
+                repositoryContainer.innerHTML = `
+                    <div class="text-center py-16 text-slate-400">
+                        <p class="text-base font-medium">No materials uploaded to AKTU portal yet.</p>
+                        <p class="text-xs mt-1">Use the form on the left to publish notes or optional lecture videos.</p>
+                    </div>`;
+                return;
+            }
+
+            filteredUploads.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 relative hover:shadow-md transition duration-200';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <span class="inline-block bg-purple-100 text-purple-900 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-1">${item.subject}</span>
+                            <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-1 ml-1">${item.unit}</span>
+                            <h3 class="font-bold text-slate-800 text-base mt-1">${item.topicTitle}</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Faculty: <span class="font-medium text-slate-700">${item.teacherName}</span></p>
+                        </div>
+                        <button onclick="deleteUpload(${index})" class="text-slate-400 hover:text-red-600 text-xs font-medium px-2 py-1 rounded transition shrink-0">Delete</button>
+                    </div>
+                    
+                    <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2 text-xs">
+                        <span class="text-slate-400">AKTU Uploaded: ${item.date}</span>
+                        <div class="flex items-center gap-3">
+                            <a href="${item.notesUrl}" target="_blank" class="text-purple-700 font-semibold hover:underline flex items-center gap-1 bg-purple-50 px-2.5 py-1 rounded border border-purple-200">
+                                📄 View Notes
+                            </a>
+                            ${item.lectureUrl ? `
+                            <a href="${item.lectureUrl}" target="_blank" class="text-emerald-700 font-semibold hover:underline flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">
+                                ▶ Watch Lecture
+                            </a>` : ''}
+                        </div>
+                    </div>
+                `;
+                repositoryContainer.appendChild(card);
+            });
+        }
+
+        uploadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newEntry = {
+                teacherName: document.getElementById('teacherName').value,
+                subject: document.getElementById('subject').value,
+                unit: document.getElementById('unit').value,
+                notesUrl: document.getElementById('notesUrl').value,
+                lectureUrl: document.getElementById('lectureUrl').value,
+                topicTitle: document.getElementById('topicTitle').value,
+                date: new Date().toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })
+            };
+
+            uploads.unshift(newEntry);
+            localStorage.setItem('aktu_bba_3rd_year_uploads', JSON.stringify(uploads));
+            uploadForm.reset();
+            renderUploads();
+        });
+
+        function deleteUpload(index) {
+            if (confirm('Are you sure you want to delete this upload from AKTU portal?')) {
+                uploads.splice(index, 1);
+                localStorage.setItem('aktu_bba_3rd_year_uploads', JSON.stringify(uploads));
+                renderUploads();
+            }
+        }
+
+        filterSubject.addEventListener('change', renderUploads);
+
+        // Initial load
+        renderUploads();
+    </script>
+            <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="attendence tracker of bba.html" target="_top">  attendence tracker of bba</a></div>
+</body>
+</html>

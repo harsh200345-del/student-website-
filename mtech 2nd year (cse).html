@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Tech Computer Science & Engineering (CSE) Resource Portal</title>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --border-color: #e2e8f0;
+            --badge-theory: #dbeafe;
+            --badge-theory-text: #1e40af;
+            --badge-practical: #dcfce7;
+            --badge-practical-text: #166534;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: rgb(4, 4, 188);
+            color: var(--text-color);
+            margin: 0;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0 0 8px 0;
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        p.subtitle {
+            color: #64748b;
+            margin: 0 0 20px 0;
+            font-size: 1rem;
+        }
+
+        /* Controls / Search Bar */
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 280px;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        th {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .year-header {
+            background-color: #1e293b;
+            color: #ffffff;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .sem-header {
+            background-color: #e2e8f0;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-spec {
+            background-color: #f3e8ff;
+            color: #6b21a8;
+        }
+
+        .badge-type-theory {
+            background-color: var(--badge-theory);
+            color: var(--badge-theory-text);
+        }
+
+        .badge-type-practical {
+            background-color: var(--badge-practical);
+            color: var(--badge-practical-text);
+        }
+
+        /* Action Buttons */
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid #bfdbfe;
+            background-color: #eff6ff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-link:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        .btn-lecture {
+            color: #d97706;
+            border-color: #fde68a;
+            background-color: #fffbeb;
+        }
+
+        .btn-lecture:hover {
+            background-color: #d97706;
+            color: #ffffff;
+            border-color: #d97706;
+        }
+
+        .practical-box {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.4;
+        }
+
+        /* Modal Overlay & Card */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .modal-header {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+        }
+
+        .modal-subtitle {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+
+        .modal-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .modal-btn:hover {
+            background-color: #f1f5f9;
+            color: var(--accent-color);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            border: none;
+            background: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+
+        .close-btn:hover {
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>M.Tech Computer Science & Engineering</h1>
+        <p class="subtitle">Complete 2-Year Curriculum (Semesters 1 to 4) with Specializations, Notes, Video Lectures & Practical Labs</p>
+    </header>
+
+    <div class="controls">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search subjects, specializations, or keywords..." onkeyup="filterTable()">
+    </div>
+
+    <div class="table-responsive">
+        <table id="curriculumTable">
+            <thead>
+                <tr>
+                    <th style="width: 8%;">Sem</th>
+                    <th style="width: 16%;">Specialization</th>
+                    <th style="width: 22%;">Subject Name</th>
+                    <th style="width: 10%;">Type</th>
+                    <th style="width: 12%;">Notes / PDFs</th>
+                    <th style="width: 13%;">Lectures</th>
+                    <th style="width: 19%;">Practical / Lab Component</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr class="year-header">
+                    <td colspan="7">Year 1 (Semester 1 & Semester 2)</td>
+                </tr>
+
+               
+                <tr class="sem-header">
+                    <td colspan="7">Semester 1</td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 1</strong></td>
+                    <td><span class="badge badge-spec">Core CSE</span></td>
+                    <td>Advanced Data Structures & Algorithms</td>
+                    <td><span class="badge badge-type-theory">Theory + Lab</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Advanced Data Structures & Algorithms', 'notes')"> Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Advanced Data Structures & Algorithms', 'lectures')"> Watch Playlist</button></td>
+                    <td class="practical-box">
+                        <strong>Lab 1:</strong> Advanced Graph Algorithms, Dynamic Programming & Amortized Analysis in C++/Python.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 1</strong></td>
+                    <td><span class="badge badge-spec">AI & Machine Learning</span></td>
+                    <td>Mathematical Foundations of Machine Learning</td>
+                    <td><span class="badge badge-type-theory">Theory</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Mathematical Foundations of Machine Learning', 'notes')"> Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Mathematical Foundations of Machine Learning', 'lectures')"> Watch Playlist</button></td>
+                    <td class="practical-box"><em>Theoretical Linear Algebra, Probability & Optimization</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 1</strong></td>
+                    <td><span class="badge badge-spec">Data Science</span></td>
+                    <td>Advanced Data Mining & Analytics</td>
+                    <td><span class="badge badge-type-practical">Integrated Lab</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Advanced Data Mining & Analytics', 'notes')"> Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Advanced Data Mining & Analytics', 'lectures')"> Watch Playlist</button></td>
+                    <td class="practical-box">
+                        <strong>Lab 2:</strong> Data preprocessing, Clustering, & Mining pipelines using Python (Pandas/Scikit-Learn).
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 1</strong></td>
+                    <td><span class="badge badge-spec">Systems & Networks</span></td>
+                    <td>Advanced Computer Networks & Systems</td>
+                    <td><span class="badge badge-type-theory">Theory</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Advanced Computer Networks & Systems', 'notes')"> Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Advanced Computer Networks & Systems', 'lectures')"> Watch Playlist</button></td>
+                    <td class="practical-box"><em>Wireshark Packet Analysis & Socket Programming Exercises</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 1</strong></td>
+                    <td><span class="badge badge-spec">General / Research</span></td>
+                    <td>Research Methodology & IPR</td>
+                    <td><span class="badge badge-type-theory">Theory</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Research Methodology & IPR', 'notes')"> Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Research Methodology & IPR', 'lectures')"> Watch Playlist</button></td>
+                    <td class="practical-box"><em>Academic Paper Writing & Patent Drafting Workshops</em></td>
+                </tr>
+
+               
+                <tr class="sem-header">
+                    <td colspan="7">Semester 2</td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 2</strong></td>
+                    <td><span class="badge badge-spec">AI & Machine Learning</span></td>
+                    <td>Deep Learning & Neural Networks</td>
+                    <td><span class="badge badge-type-practical">Integrated Lab</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Deep Learning & Neural Networks', 'notes')"> Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Deep Learning & Neural Networks', 'lectures')"> Watch Playlist</button></td>
+                    <td class="practical-box">
+                        <strong>Lab 3:</strong> CNNs, RNNs, and Transformers implementation using PyTorch / TensorFlow.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 2</strong></td>
+                    <td><span class="badge badge-spec">Cyber Security</span></td>
+                    <td>Advanced Cryptography & Network Security</td>
+                    <td><span class="badge badge-type-theory">Theory + Lab</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Advanced Cryptography & Network Security', 'notes')"> Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Advanced Cryptography & Network Security', 'lectures')"> Watch Playlist</button></td>
+                    <td class="practical-box">
+                        <strong>Lab 4:</strong> Cryptographic protocols, Penetration Testing Tools, and RSA implementation.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 2</strong></td>
+                    <td><span class="badge badge-spec">Cloud Computing</span></td>
+                    <td>Distributed Systems & Cloud Architecture</td>
+                    <td><span class="badge badge-type-theory">Theory</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Distributed Systems & Cloud Architecture', 'notes')"> Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Distributed Systems & Cloud Architecture', 'lectures')"> Watch Playlist</button></td>
+                    <td class="practical-box"><em>AWS / GCP Docker & Kubernetes Container Deployment Practicals</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 2</strong></td>
+                    <td><span class="badge badge-spec">Elective - I</span></td>
+                    <td>Natural Language Processing (NLP)</td>
+                    <td><span class="badge badge-type-practical">Integrated Lab</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Natural Language Processing', 'notes')"> Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Natural Language Processing', 'lectures')"> Watch Playlist</button></td>
+                    <td class="practical-box">
+                        <strong>Lab 5:</strong> Tokenization, Sentiment Analysis, LLM Prompt Engineering & Fine-tuning using HuggingFace.
+                    </td>
+                </tr>
+
+                <!-- YEAR 2 -->
+                <tr class="year-header">
+                    <td colspan="7">Year 2 (Semester 3 & Semester 4)</td>
+                </tr>
+
+                <!-- SEMESTER 3 -->
+                <tr class="sem-header">
+                    <td colspan="7">Semester 3</td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 3</strong></td>
+                    <td><span class="badge badge-spec">Specialized Elective</span></td>
+                    <td>Big Data Analytics & Edge Computing</td>
+                    <td><span class="badge badge-type-practical">Integrated Lab</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Big Data Analytics & Edge Computing', 'notes')"> Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Big Data Analytics & Edge Computing', 'lectures')"> Watch Playlist</button></td>
+                    <td class="practical-box">
+                        <strong>Lab 6:</strong> Hadoop, Apache Spark, and Distributed Stream Processing workflows.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 3</strong></td>
+                    <td><span class="badge badge-spec">Open Elective</span></td>
+                    <td>Quantum Computing & Information</td>
+                    <td><span class="badge badge-type-theory">Theory</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('Quantum Computing & Information', 'notes')"> Download Notes</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Quantum Computing & Information', 'lectures')"> Watch Playlist</button></td>
+                    <td class="practical-box"><em>Simulation with IBM Qiskit Quantum SDK</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 3</strong></td>
+                    <td><span class="badge badge-spec">Research Project</span></td>
+                    <td>Dissertation / Major Project - Phase I</td>
+                    <td><span class="badge badge-type-practical">Practical</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('MTech Thesis Writing Guide', 'notes')">Thesis Guidelines</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('MTech Project Guidance', 'lectures')"> Thesis Seminar</button></td>
+                    <td class="practical-box">
+                        <strong>Major Practical Work:</strong> Literature Survey, Problem Statement Formulation, System Design & Interim Defense.
+                    </td>
+                </tr>
+
+                <!-- SEMESTER 4 -->
+                <tr class="sem-header">
+                    <td colspan="7">Semester 4</td>
+                </tr>
+                <tr>
+                    <td><strong>Sem 4</strong></td>
+                    <td><span class="badge badge-spec">Core Research</span></td>
+                    <td>Dissertation / Major Project - Phase II</td>
+                    <td><span class="badge badge-type-practical">Practical Thesis</span></td>
+                    <td><button class="btn-link" onclick="openResourceModal('MTech Dissertation Final Template', 'notes')"> Report Template</button></td>
+                    <td><button class="btn-link btn-lecture" onclick="openResourceModal('Research Presentation Tips', 'lectures')"> Viva Guidance</button></td>
+                    <td class="practical-box">
+                        <strong>Final Viva & Defense:</strong> System Implementation, Benchmarking, Journal Paper Publication & External Viva.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Resource Popup Modal -->
+<div id="resourceModal" class="modal-overlay">
+    <div class="modal-card">
+        <button class="close-btn" onclick="closeResourceModal()">✖</button>
+        <div id="modalTitle" class="modal-header">Resource Title</div>
+        <div id="modalSubtitle" class="modal-subtitle">Available External Links</div>
+        <div id="modalOptions" class="modal-options">
+            <!-- Dynamic Links Inserted by JavaScript -->
+        </div>
+    </div>
+</div>
+
+<script>
+    function openResourceModal(subjectName, type) {
+        const modal = document.getElementById('resourceModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSubtitle = document.getElementById('modalSubtitle');
+        const modalOptions = document.getElementById('modalOptions');
+
+        const encodedSubject = encodeURIComponent(subjectName);
+
+        if (type === 'notes') {
+            modalTitle.innerText = ` Notes & Lecture Materials`;
+            modalSubtitle.innerText = subjectName;
+            modalOptions.innerHTML = `
+                <a class="modal-btn" href="https://www.google.com/search?q=${encodedSubject}+MTech+CSE+lecture+notes+pdf" target="_blank">
+                    <span> Search PDF Notes (Google)</span> ↗
+                </a>
+                <a class="modal-btn" href="https://github.com/search?q=${encodedSubject}" target="_blank">
+                    <span> GitHub Repositories & Cheatsheets</span> ↗
+                </a>
+                <a class="modal-btn" href="https://archive.org/search.php?query=${encodedSubject}" target="_blank">
+                    <span> Internet Archive Open Textbooks</span> ↗
+                </a>
+            `;
+        } else if (type === 'lectures') {
+            modalTitle.innerText = `▶ Video Lectures & Playlists`;
+            modalSubtitle.innerText = subjectName;
+            modalOptions.innerHTML = `
+                <a class="modal-btn" href="https://www.youtube.com/results?search_query=NPTEL+${encodedSubject}" target="_blank">
+                    <span> NPTEL / IIT Course Playlist</span> ↗
+                </a>
+                <a class="modal-btn" href="https://www.youtube.com/results?search_query=${encodedSubject}+full+course+computer+science" target="_blank">
+                    <span> YouTube Video Lectures</span> ↗
+                </a>
+                <a class="modal-btn" href="https://ocw.mit.edu/search/?q=${encodedSubject}" target="_blank">
+                    <span> MIT OpenCourseWare</span> ↗
+                </a>
+            `;
+        }
+
+        modal.style.display = 'flex';
+    }
+
+    function closeResourceModal() {
+        document.getElementById('resourceModal').style.display = 'none';
+    }
+
+    // Live Table Filtering
+    function filterTable() {
+        const input = document.getElementById("searchInput");
+        const filter = input.value.toUpperCase();
+        const table = document.getElementById("curriculumTable");
+        const trs = table.getElementsByTagName("tr");
+
+        for (let i = 0; i < trs.length; i++) {
+            const tr = trs[i];
+            // Skip section headers from being hidden directly unless searching
+            if (tr.classList.contains("year-header") || tr.classList.contains("sem-header")) {
+                continue;
+            }
+            const textContent = tr.textContent || tr.innerText;
+            if (textContent.toUpperCase().indexOf(filter) > -1) {
+                tr.style.display = "";
+            } else {
+                tr.style.display = "none";
+            }
+        }
+    }
+
+    // Close modal on clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('resourceModal');
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    };
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Tech 2nd Year (CSE) - Teacher Notes Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, #0f172a, #1e1b4b, #090d16);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .portal-container {
+            width: 100%;
+            max-width: 980px;
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Login Section Styling --- */
+        #login-section {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .login-header-icon {
+            font-size: 3rem;
+            color: #38bdf8;
+            margin-bottom: 15px;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 22px;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
+        }
+
+        #login-section h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: #f1f5f9;
+        }
+
+        #login-section p {
+            color: #94a3b8;
+            margin-bottom: 35px;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 16px;
+            top: 43px;
+            color: #64748b;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6);
+        }
+
+        /* --- Dashboard Section Styling --- */
+        #dashboard-section {
+            display: none;
+            padding: 35px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 1.4rem;
+            color: #f1f5f9;
+        }
+
+        .user-tag {
+            font-size: 0.8rem;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 i {
+            color: #38bdf8;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Modern Drag & Drop File Upload Box */
+        .file-upload-container {
+            border: 2px dashed #475569;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            background: rgba(15, 23, 42, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-container:hover {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .file-upload-container i {
+            font-size: 2.2rem;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-container input {
+            display: none;
+        }
+
+        /* Notes Table Layout */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.8);
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .unit-badge {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .download-link {
+            color: #38bdf8;
+            text-decoration: none;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .download-link:hover {
+            background: rgba(56, 189, 248, 0.2);
+        }
+
+        @media(max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .portal-container {
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        <!-- LOGIN SECTION -->
+        <div id="login-section">
+            <div class="login-header-icon">
+                <i class="fas fa-chalkboard-user"></i>
+            </div>
+            <h2>M.Tech 2nd Year (CSE) Portal</h2>
+            <p>Faculty Notes & Research Material Sharing System</p>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Faculty Email / ID</label>
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="teacherEmail" placeholder="e.g. professor@college.edu" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="teacherPassword" placeholder="Enter secure password" required>
+                </div>
+                <button type="submit" class="btn"><i class="fas fa-sign-in-alt"></i> Login to Portal</button>
+            </form>
+        </div>
+
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboard-section">
+            <div class="dashboard-header">
+                <div>
+                    <h2>M.Tech 2nd Year (CSE) Dashboard</h2>
+                    <span class="user-tag" id="welcomeTeacher"><i class="fas fa-user-tie"></i> Faculty Upload Panel</span>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()"><i class="fas fa-power-off"></i> Logout</button>
+            </div>
+
+            <!-- Upload Card -->
+            <div class="card">
+                <h3><i class="fas fa-cloud-arrow-up"></i> Upload Study Material & Notes</h3>
+                <form id="uploadForm" onsubmit="handleUpload(event)">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Name of Teacher</label>
+                            <i class="fas fa-user-pen"></i>
+                            <input type="text" id="uploadTeacherName" placeholder="e.g. Dr. R. K. Sharma" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Select Unit</label>
+                            <i class="fas fa-layer-group"></i>
+                            <select id="uploadUnit" required>
+                                <option value="" disabled selected>Choose Course Unit</option>
+                                <option value="Unit I">Unit I</option>
+                                <option value="Unit II">Unit II</option>
+                                <option value="Unit III">Unit III</option>
+                                <option value="Unit IV">Unit IV</option>
+                                <option value="Unit V">Unit V</option>
+                                <option value="Thesis / Project Phase">Thesis / Project Phase</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label>Subject Name (M.Tech 2nd Year CSE)</label>
+                            <i class="fas fa-book-bookmark"></i>
+                            <input type="text" id="uploadSubject" placeholder="e.g. Advanced Cloud Computing / Dissertation Guidelines" required>
+                        </div>
+
+                        <div class="full-width">
+                            <label style="display:block; margin-bottom:8px; font-size:0.85rem; color:#cbd5e1; font-weight:500;">Upload Section (PDF, DOCX, PPT)</label>
+                            <label class="file-upload-container" for="noteFile">
+                                <i class="fas fa-file-arrow-up"></i>
+                                <p id="fileNameDisplay" style="color:#94a3b8; font-size:0.9rem;">Drag & drop notes file here or <span style="color:#38bdf8; font-weight:500;">Browse Files</span></p>
+                                <input type="file" id="noteFile" accept=".pdf,.doc,.docx,.ppt,.pptx" required onchange="updateFileName(this)">
+                            </label>
+                        </div>
+
+                        <div class="full-width">
+                            <button type="submit" class="btn"><i class="fas fa-upload"></i> Publish Notes to M.Tech 2nd Year Students</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Uploaded Notes Table Card -->
+            <div class="card" style="margin-bottom: 0;">
+                <h3><i class="fas fa-folder-open"></i> Shared Notes Repository</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Unit</th>
+                                <th>Teacher Name</th>
+                                <th>File Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notesTableBody">
+                            <tr>
+                                <td>Cloud Infrastructure & Security</td>
+                                <td><span class="unit-badge">Unit I</span></td>
+                                <td>Dr. Anjali Verma</td>
+                                <td>Cloud_Sec_Unit1.pdf</td>
+                                <td><a href="#" class="download-link"><i class="fas fa-download"></i> Download</a></td>
+                            </tr>
+                            <tr>
+                                <td>Dissertation Phase-I Guidelines</td>
+                                <td><span class="unit-badge">Thesis / Project Phase</span></td>
+                                <td>Dr. Rajesh Kumar</td>
+                                <td>MTech_Thesis_Template.docx</td>
+                                <td><a href="#" class="download-link"><i class="fas fa-download"></i> Download</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('teacherEmail').value;
+            
+            document.getElementById('welcomeTeacher').innerHTML = `<i class="fas fa-user-tie"></i> Logged in as: ${email}`;
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('dashboard-section').style.display = 'block';
+        }
+
+        function handleLogout() {
+            document.getElementById('dashboard-section').style.display = 'none';
+            document.getElementById('login-section').style.display = 'block';
+            document.getElementById('loginForm').reset();
+        }
+
+        function updateFileName(input) {
+            const display = document.getElementById('fileNameDisplay');
+            if(input.files && input.files[0]) {
+                display.innerHTML = `<b style="color:#38bdf8;">Selected File:</b> ${input.files[0].name}`;
+            }
+        }
+
+        function handleUpload(event) {
+            event.preventDefault();
+            
+            const teacherName = document.getElementById('uploadTeacherName').value;
+            const unit = document.getElementById('uploadUnit').value;
+            const subject = document.getElementById('uploadSubject').value;
+            const fileInput = document.getElementById('noteFile');
+            const fileName = fileInput.files[0] ? fileInput.files[0].name : "document.pdf";
+
+            const tbody = document.getElementById('notesTableBody');
+            const newRow = document.createElement('tr');
+            
+            newRow.innerHTML = `
+                <td>${subject}</td>
+                <td><span class="unit-badge">${unit}</span></td>
+                <td>${teacherName}</td>
+                <td>${fileName}</td>
+                <td><a href="#" class="download-link"><i class="fas fa-download"></i> Download</a></td>
+            `;
+            
+            tbody.prepend(newRow);
+            alert("Notes successfully uploaded and shared for M.Tech 2nd Year (CSE)!");
+            
+            document.getElementById('uploadForm').reset();
+            document.getElementById('fileNameDisplay').innerHTML = `Drag & drop notes file here or <span style="color:#38bdf8; font-weight:500;">Browse Files</span>`;
+        }
+    </script>
+<div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="mtech 1st year  (aiml).html" target="_top"> mtech 1st year  (aiml) PAGE</a></div>
+</body>
+</html>

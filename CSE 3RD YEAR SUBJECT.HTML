@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKTU CSE 3rd Year - Subjects, Notes & Lectures</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --notes-bg: #10b981;
+      --notes-hover: #059669;
+      --lecture-bg: #8b5cf6;
+      --lecture-hover: #7c3aed;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    header h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: #ffffff;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .card-header span {
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    .subject-title {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      display: inline-block;
+    }
+
+    .badge-core { background-color: #dbeafe; color: #1e40af; }
+    .badge-elective { background-color: #fef3c7; color: #92400e; }
+    .badge-audit { background-color: #f3e8ff; color: #6b21a8; }
+    .badge-lab { background-color: #e0e7ff; color: #3730a3; }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .btn-notes { background-color: var(--notes-bg); }
+    .btn-notes:hover { background-color: var(--notes-hover); }
+
+    .btn-lectures { background-color: var(--lecture-bg); }
+    .btn-lectures:hover { background-color: var(--lecture-hover); }
+
+    .card-footer {
+      padding: 1.25rem 1.5rem;
+      background-color: #fafafa;
+      border-top: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .btn-apply {
+      display: inline-block;
+      padding: 0.65rem 1.5rem;
+      background-color: var(--primary);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-apply:hover {
+      background-color: var(--primary-hover);
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 1rem 0.5rem; }
+      header h1 { font-size: 1.75rem; }
+      th, td { padding: 0.75rem 0.5rem; }
+      .btn-action { padding: 0.35rem 0.6rem; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>AKTU B.Tech CSE (3rd Year)</h1>
+      <p>Semester V & VI Curriculum with Direct Access to Study Notes & Video Lectures</p>
+    </header>
+
+    <!-- SEMESTER V SECTION -->
+    <div class="section-card">
+      <div class="card-header">
+        <h2>Semester V - Core Architecture & System Foundations</h2>
+        <span>Semester 05</span>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject Code / Name</th>
+              <th>Type</th>
+              <th>Study Notes</th>
+              <th>Video Lectures</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="subject-title">Database Management System (DBMS)</td>
+              <td><span class="badge badge-core">Core</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.geeksforgeeks.org/dbms/" target="_blank">📄 Open Notes</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y" target="_blank">▶ Watch Lectures</a></td>
+            </tr>
+            <tr>
+              <td class="subject-title">Compiler Design</td>
+              <td><span class="badge badge-core">Core</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.geeksforgeeks.org/compiler-design-tutorials/" target="_blank">📄 Open Notes</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/playlist?list=PLxCzCOWd7aiEKtKSIHYusizkESC42diyc" target="_blank">▶ Watch Lectures</a></td>
+            </tr>
+            <tr>
+              <td class="subject-title">Design and Analysis of Algorithms (DAA) / Web Tech</td>
+              <td><span class="badge badge-core">Core</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.geeksforgeeks.org/fundamentals-of-algorithms/" target="_blank">📄 Open Notes</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/playlist?list=PLxCzCOWd7aiHcmFntqmILqdXA_GE6SzAq" target="_blank">▶ Watch Lectures</a></td>
+            </tr>
+            <tr>
+              <td class="subject-title">Machine Learning / Object-Oriented System Design (OOSD)</td>
+              <td><span class="badge badge-elective">Dept. Elective I</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.geeksforgeeks.org/machine-learning/" target="_blank">📄 Open Notes</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/playlist?list=PLxCzCOWd7aiA43fI80XyYq0P4wS843C42" target="_blank">▶ Watch Lectures</a></td>
+            </tr>
+            <tr>
+              <td class="subject-title">Constitution of India / Essence of Indian Traditional Knowledge</td>
+              <td><span class="badge badge-audit">Audit Course</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.india.gov.in/my-government/constitution-india" target="_blank">📄 Open Notes</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/results?search_query=constitution+of+india+aktu+lectures" target="_blank">▶ Watch Lectures</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer">
+        <a class="btn-apply" href="#apply" onclick="alert('Applying for Semester V Courses!')">Apply Now</a>
+      </div>
+    </div>
+
+    <!-- SEMESTER VI SECTION -->
+    <div class="section-card">
+      <div class="card-header">
+        <h2>Semester VI - Advanced Systems & Specializations</h2>
+        <span>Semester 06</span>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject Code / Name</th>
+              <th>Type</th>
+              <th>Study Notes</th>
+              <th>Video Lectures</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="subject-title">Software Engineering</td>
+              <td><span class="badge badge-core">Core</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.geeksforgeeks.org/software-engineering/" target="_blank">📄 Open Notes</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/playlist?list=PLxCzCOWd7aiEed7SKZBnC6ypFDWYLRvB2" target="_blank">▶ Watch Lectures</a></td>
+            </tr>
+            <tr>
+              <td class="subject-title">Computer Networks</td>
+              <td><span class="badge badge-core">Core</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.geeksforgeeks.org/computer-network-tutorials/" target="_blank">📄 Open Notes</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/playlist?list=PLxCzCOWd7aiGFBD2-2joCpWOLUrDLvVV_" target="_blank">▶ Watch Lectures</a></td>
+            </tr>
+            <tr>
+              <td class="subject-title">Web Technology</td>
+              <td><span class="badge badge-core">Core</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.w3schools.com/" target="_blank">📄 Open Notes</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/playlist?list=PLxCzCOWd7aiDR34ThI_Y44Vlh3A7L_oZ9" target="_blank">▶ Watch Lectures</a></td>
+            </tr>
+            <tr>
+              <td class="subject-title">Big Data / Image Analytics / Data Warehouse & Mining</td>
+              <td><span class="badge badge-elective">Dept. Elective II</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.geeksforgeeks.org/data-warehousing-and-data-mining/" target="_blank">📄 Open Notes</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/playlist?list=PLxCzCOWd7aiG9j2G6P_9G6G5yR2K9Iq_-" target="_blank">▶ Watch Lectures</a></td>
+            </tr>
+            <tr>
+              <td class="subject-title">Open Elective - I</td>
+              <td><span class="badge badge-elective">Open Elective</span></td>
+              <td><a class="btn-action btn-notes" href="https://nptel.ac.in/courses" target="_blank">📄 Open Notes</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/c/nptelhrd" target="_blank">▶ Watch Lectures</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer">
+        <a class="btn-apply" href="#apply" onclick="alert('Applying for Semester VI Courses!')">Apply Now</a>
+      </div>
+    </div>
+
+    <!-- PRACTICAL LABS SECTION -->
+    <div class="section-card">
+      <div class="card-header">
+        <h2>Practical & Hands-On Engineering Labs</h2>
+        <span>Sem V & VI Labs</span>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Lab Name</th>
+              <th>Type</th>
+              <th>Lab Manual / Notes</th>
+              <th>Practical Tutorials</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="subject-title">Database Management System Lab</td>
+              <td><span class="badge badge-lab">Practical Lab</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.geeksforgeeks.org/sql-tutorial/" target="_blank">📄 Lab Manual</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/results?search_query=dbms+lab+experiments+sql" target="_blank">▶ View Experiments</a></td>
+            </tr>
+            <tr>
+              <td class="subject-title">Compiler Design Lab</td>
+              <td><span class="badge badge-lab">Practical Lab</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.geeksforgeeks.org/introduction-of-lexical-analysis/" target="_blank">📄 Lab Manual</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/results?search_query=compiler+design+lab+lex+yacc" target="_blank">▶ View Experiments</a></td>
+            </tr>
+            <tr>
+              <td class="subject-title">Software Engineering Lab</td>
+              <td><span class="badge badge-lab">Practical Lab</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.geeksforgeeks.org/unified-modeling-language-uml-introduction/" target="_blank">📄 Lab Manual</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/results?search_query=software+engineering+uml+diagrams+lab" target="_blank">▶ View Experiments</a></td>
+            </tr>
+            <tr>
+              <td class="subject-title">Computer Networks Lab</td>
+              <td><span class="badge badge-lab">Practical Lab</span></td>
+              <td><a class="btn-action btn-notes" href="https://www.geeksforgeeks.org/cisco-packet-tracer-tutorial/" target="_blank">📄 Lab Manual</a></td>
+              <td><a class="btn-action btn-lectures" href="https://www.youtube.com/results?search_query=computer+networks+cisco+packet+tracer+lab" target="_blank">▶ View Experiments</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer">
+        <a class="btn-apply" href="#apply" onclick="alert('Applying for Lab Allocations!')">Apply Now</a>
+      </div>
+    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE 3rd Year - Academic Portal</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --background-color: #f4f7f6;
+            --form-bg: #eef2f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #444;
+            margin-top: 30px;
+        }
+
+        /* Form Styling */
+        .teacher-form {
+            background-color: var(--form-bg);
+            padding: 20px;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        select,
+        input[type="file"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #004494;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 768px) {
+            .teacher-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>CSE 3rd Year - Notes & Lectures Portal</h1>
+
+        <!-- Section 1: Teacher Input Form -->
+        <h2>Teacher Upload Panel</h2>
+        <form class="teacher-form" action="#" method="POST" enctype="multipart/form-data">
+            
+            <div class="form-group">
+                <label for="teacherName">Teacher Name:</label>
+                <input type="text" id="teacherName" name="teacherName" placeholder="e.g. Prof. Smith" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject:</label>
+                <select id="subject" name="subject" required>
+                    <option value="">-- Select Subject --</option>
+                    <option value="Computer Networks">Computer Networks (CN)</option>
+                    <option value="Operating Systems">Operating Systems (OS)</option>
+                    <option value="Database Management">Database Management Systems (DBMS)</option>
+                    <option value="Compiler Design">Compiler Design (CD)</option>
+                    <option value="Design and Analysis of Algorithms">Design and Analysis of Algorithms (DAA)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="notesUpload">Upload Notes (PDF/Word):</label>
+                <input type="file" id="notesUpload" name="notesUpload" accept=".pdf,.doc,.docx">
+            </div>
+
+            <div class="form-group">
+                <label for="lectureLink">Lecture Video Link (YouTube/Drive):</label>
+                <input type="url" id="lectureLink" name="lectureLink" placeholder="https://...">
+            </div>
+
+            <div class="form-group full-width">
+                <button type="submit">Submit Details & Upload Resource</button>
+            </div>
+        </form>
+
+        <!-- Section 2: Student Display Table -->
+        <h2>Available Resources</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Teacher Name</th>
+                    <th>Notes</th>
+                    <th>Lectures</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Example Data Rows -->
+                <tr>
+                    <td>Database Management Systems (DBMS)</td>
+                    <td>Dr. A. Kumar</td>
+                    <td><a href="#">📄 Download Unit 1</a></td>
+                    <td><a href="#">▶️ Watch Lecture 1</a></td>
+                </tr>
+                <tr>
+                    <td>Operating Systems (OS)</td>
+                    <td>Prof. S. Sharma</td>
+                    <td><a href="#">📄 Download Unit 2</a></td>
+                    <td><a href="#">▶️ Watch Playlist</a></td>
+                </tr>
+                <tr>
+                    <td>Design and Analysis of Algorithms (DAA)</td>
+                    <td>Dr. M. Singh</td>
+                    <td><a href="#">📄 Download Full Notes</a></td>
+                    <td><i>No lecture uploaded yet</i></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script></script>
+<div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="cse (aiml) 3rd year subject.html" target="_top">cse (aiml) 3rd year subject </a></div>
+</body>
+</html>
+

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA Specializations</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f9;
+            color: #333;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #1a252f;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* Container grid for separate columns */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Branch Column Card */
+        .branch-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #3498db;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .branch-title {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .branch-desc {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .skills-list {
+            list-style-type: none;
+            margin-bottom: 25px;
+        }
+
+        .skills-list li {
+            font-size: 0.85rem;
+            background-color: #eef2f5;
+            color: #444;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-right: 5px;
+            margin-bottom: 8px;
+        }
+
+        /* Apply Now Button */
+        .apply-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #27ae60;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 12px 0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .apply-btn:hover {
+            background-color: #219150;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BCA Specialization Programs</h1>
+        <p>Choose your pathway to a high-demand tech career</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Column 1: AI & ML -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Artificial Intelligence & Machine Learning</h2>
+                <p class="branch-desc">Focus on building intelligent algorithms, predictive systems, neural networks, and automated problem-solving models.</p>
+                <ul class="skills-list">
+                    <li>Python</li>
+                    <li>TensorFlow</li>
+                    <li>Neural Networks</li>
+                    <li>NLP</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for AI & ML program')">Apply Now</button>
+        </div>
+
+        <!-- Column 2: Data Science -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Data Science</h2>
+                <p class="branch-desc">Learn to analyze large datasets, extract business insights, build statistical models, and visualize data effectively.</p>
+                <ul class="skills-list">
+                    <li>Python & R</li>
+                    <li>SQL</li>
+                    <li>Data Visualization</li>
+                    <li>Statistics</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for Data Science program')">Apply Now</button>
+        </div>
+
+        <!-- Column 3: Cyber Security -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Cyber Security</h2>
+                <p class="branch-desc">Master network security, ethical hacking, cryptography, and defense strategies to protect software and systems.</p>
+                <ul class="skills-list">
+                    <li>Ethical Hacking</li>
+                    <li>Network Security</li>
+                    <li>Cryptography</li>
+                    <li>Compliance</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for Cyber Security program')">Apply Now</button>
+        </div>
+
+        <!-- Column 4: Full Stack Development -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Full Stack Development</h2>
+                <p class="branch-desc">Build complete web applications from frontend user interfaces to backend servers, databases, and APIs.</p>
+                <ul class="skills-list">
+                    <li>HTML/CSS/JS</li>
+                    <li>React / Angular</li>
+                    <li>Node.js</li>
+                    <li>Databases</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for Full Stack Development program')">Apply Now</button>
+        </div>
+
+        <!-- Column 5: Cloud Computing -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Cloud Computing</h2>
+                <p class="branch-desc">Deploy, scale, and manage infrastructure and enterprise systems using modern cloud service architectures.</p>
+                <ul class="skills-list">
+                    <li>AWS / Azure</li>
+                    <li>Docker & Kubernetes</li>
+                    <li>DevOps</li>
+                    <li>Networking</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for Cloud Computing program')">Apply Now</button>
+        </div>
+
+        <!-- Column 6: Mobile Application Development -->
+        <div class="branch-card">
+            <div>
+                <h2 class="branch-title">Mobile Application Development</h2>
+                <p class="branch-desc">Design and build native and cross-platform mobile apps for Android and iOS operating environments.</p>
+                <ul class="skills-list">
+                    <li>Flutter</li>
+                    <li>React Native</li>
+                    <li>Android Studio / Swift</li>
+                    <li>REST APIs</li>
+                </ul>
+            </div>
+            <button class="apply-btn" onclick="alert('Applying for Mobile Application Development program')">Apply Now</button>
+        </div>
+
+    </div>
+<script></script>
+ <button><a href="bca 1st year subject.html" target="_top">bca 1st year subject</a>  </button></div>
+</body>
+</html>

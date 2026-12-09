@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Tech AI - 2nd Year Curriculum & Resource Sheet</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-theory-bg: #dbeafe;
+            --badge-theory-text: #1e40af;
+            --badge-practical-bg: #dcfce7;
+            --badge-practical-text: #166534;
+            --badge-spec-bg: #f3e8ff;
+            --badge-spec-text: #6b21a8;
+            --badge-research-bg: #ffedd5;
+            --badge-research-text: #9a3412;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color:rgb(24, 24, 200);
+            color: var(--text-main);
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-section h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .header-section p {
+            color: #94a3b8;
+            font-size: 1.05rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card .val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        .stat-card .lbl {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .table-card {
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.925rem;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tr.sem-row {
+            background-color: #f8fafc;
+            border-top: 2px solid var(--border);
+        }
+
+        tr.sem-row td {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1rem;
+            padding: 0.85rem 1rem;
+        }
+
+        tbody tr:hover:not(.sem-row) {
+            background-color: #f8fafc;
+        }
+
+        .subject-title {
+            font-weight: 600;
+            color: var(--text-main);
+            display: block;
+            font-size: 0.98rem;
+        }
+
+        .subject-code {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .subject-desc {
+            font-size: 0.825rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-theory {
+            background-color: var(--badge-theory-bg);
+            color: var(--badge-theory-text);
+        }
+
+        .badge-practical {
+            background-color: var(--badge-practical-bg);
+            color: var(--badge-practical-text);
+        }
+
+        .badge-research {
+            background-color: var(--badge-research-bg);
+            color: var(--badge-research-text);
+        }
+
+        .badge-spec {
+            background-color: var(--badge-spec-bg);
+            color: var(--badge-spec-text);
+        }
+
+        .btn-action-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.825rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn-lecture {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-lecture:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-notes {
+            background-color: #ffffff;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-notes:hover {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+            transform: translateY(-1px);
+        }
+
+       
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            animation: modalSlide 0.25s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+        }
+
+        .modal-header h3 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-close {
+            background: #e2e8f0;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .modal-close:hover {
+            background: #cbd5e1;
+            color: var(--text-main);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            font-size: 0.95rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .modal-section-title {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .topic-list {
+            margin-left: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .topic-list li {
+            margin-bottom: 0.4rem;
+        }
+
+        .resource-box {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1rem;
+        }
+
+        .resource-box p {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .resource-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .resource-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            .header-section {
+                padding: 1.25rem;
+            }
+            .header-section h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+  
+    <div class="header-section">
+        <h1>M.Tech AI — 2nd Year Academic Curriculum</h1>
+        <p>Specializations, Practical Labs, Advanced Seminars, and Dissertation Resources (Semesters 3 & 4)</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="val">2nd Year</div>
+                <div class="lbl">Academic Stage</div>
+            </div>
+            <div class="stat-card">
+                <div class="val">Semesters 3 & 4</div>
+                <div class="lbl">Coverage</div>
+            </div>
+            <div class="stat-card">
+                <div class="val">Advanced AI & Thesis</div>
+                <div class="lbl">Focus Tracks</div>
+            </div>
+        </div>
+    </div>
+
+ 
+    <div class="table-card">
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 14%;">Semester</th>
+                        <th style="width: 28%;">Subject Title & Code</th>
+                        <th style="width: 12%;">Type</th>
+                        <th style="width: 18%;">Specialization Track</th>
+                        <th style="width: 14%;">Lectures</th>
+                        <th style="width: 14%;">Notes & Materials</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <!-- SEMESTER 3 -->
+                    <tr class="sem-row">
+                        <td colspan="6">🎓 2nd Year — Semester III (Advanced Specializations & Research Phase I)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2nd Year (Sem 3)</strong></td>
+                        <td>
+                            <span class="subject-title">Generative AI & LLMs</span>
+                            <span class="subject-code">AI-601</span>
+                            <div class="subject-desc">Transformers, Diffusion Models, Prompt Engineering & Fine-tuning</div>
+                        </td>
+                        <td><span class="badge badge-theory">Theory Subject</span></td>
+                        <td><span class="badge badge-spec">Generative Systems Track</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('Generative AI & LLMs (AI-601)', 'lecture')">
+                                 Watch Lectures
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('Generative AI & LLMs (AI-601)', 'notes')">
+                                 Get Notes
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>2nd Year (Sem 3)</strong></td>
+                        <td>
+                            <span class="subject-title">Reinforcement Learning & Multi-Agent AI</span>
+                            <span class="subject-code">AI-603</span>
+                            <div class="subject-desc">Deep Q-Networks, Policy Gradients, MDPs & Multi-Agent Coordination</div>
+                        </td>
+                        <td><span class="badge badge-theory">Theory Subject</span></td>
+                        <td><span class="badge badge-spec">Autonomous AI Track</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('Reinforcement Learning & Multi-Agent AI (AI-603)', 'lecture')">
+                                 Watch Lectures
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('Reinforcement Learning & Multi-Agent AI (AI-603)', 'notes')">
+                                 Get Notes
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>2nd Year (Sem 3)</strong></td>
+                        <td>
+                            <span class="subject-title">AI Ethics, Safety & Explainability (XAI)</span>
+                            <span class="subject-code">AI-605</span>
+                            <div class="subject-desc">Algorithmic Bias, SHAP/LIME Interpretability, Safety Alignment</div>
+                        </td>
+                        <td><span class="badge badge-theory">Theory Subject</span></td>
+                        <td><span class="badge badge-spec">Responsible AI Track</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('AI Ethics & Explainability (AI-605)', 'lecture')">
+                                 Watch Lectures
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('AI Ethics & Explainability (AI-605)', 'notes')">
+                                 Get Notes
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>2nd Year (Sem 3)</strong></td>
+                        <td>
+                            <span class="subject-title">Advanced GenAI & RL Practical Lab</span>
+                            <span class="subject-code">AI-607L</span>
+                            <div class="subject-desc">Hands-on PyTorch, LangChain, HuggingFace & Gymnasium Environment</div>
+                        </td>
+                        <td><span class="badge badge-practical">Practical Subject</span></td>
+                        <td><span class="badge badge-spec">Applied AI Lab Track</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('GenAI & RL Practical Lab (AI-607L)', 'lecture')">
+                                 Lab Demos
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('GenAI & RL Practical Lab (AI-607L)', 'notes')">
+                                 Lab Manuals
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>2nd Year (Sem 3)</strong></td>
+                        <td>
+                            <span class="subject-title">M.Tech Dissertation / Thesis (Phase I)</span>
+                            <span class="subject-code">AI-609P</span>
+                            <div class="subject-desc">Literature Survey, Problem Formulation & Initial Model Architecture</div>
+                        </td>
+                        <td><span class="badge badge-research">Research Project</span></td>
+                        <td><span class="badge badge-spec">Dissertation Track</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('M.Tech Dissertation Phase I (AI-609P)', 'lecture')">
+                                 Research Seminars
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('M.Tech Dissertation Phase I (AI-609P)', 'notes')">
+                                 Thesis Templates
+                            </button>
+                        </td>
+                    </tr>
+
+                    <!-- SEMESTER 4 -->
+                    <tr class="sem-row">
+                        <td colspan="6"> 2nd Year — Semester IV (MLOps & Final Dissertation Defense)</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>2nd Year (Sem 4)</strong></td>
+                        <td>
+                            <span class="subject-title">MLOps & AI Systems Engineering</span>
+                            <span class="subject-code">AI-602</span>
+                            <div class="subject-desc">CI/CD Pipelines, Model Monitoring, Kubernetes, Docker & Triton Server</div>
+                        </td>
+                        <td><span class="badge badge-theory">Theory Subject</span></td>
+                        <td><span class="badge badge-spec">AI Deployment Track</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('MLOps & AI Systems (AI-602)', 'lecture')">
+                                Watch Lectures
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('MLOps & AI Systems (AI-602)', 'notes')">
+                                Get Notes
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>2nd Year (Sem 4)</strong></td>
+                        <td>
+                            <span class="subject-title">Industrial AI Applications Seminar</span>
+                            <span class="subject-code">AI-604</span>
+                            <div class="subject-desc">Domain Specific AI in Healthcare, Finance, Autonomous Driving & Robotics</div>
+                        </td>
+                        <td><span class="badge badge-practical">Practical Subject</span></td>
+                        <td><span class="badge badge-spec">Domain Applications</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('Industrial AI Applications (AI-604)', 'lecture')">
+                                 Watch Seminars
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('Industrial AI Applications (AI-604)', 'notes')">
+                                 Case Studies
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>2nd Year (Sem 4)</strong></td>
+                        <td>
+                            <span class="subject-title">M.Tech Dissertation / Final Defense (Phase II)</span>
+                            <span class="subject-code">AI-606P</span>
+                            <div class="subject-desc">Experimental Results, Model Benchmarking, Paper Publication & Oral Defense</div>
+                        </td>
+                        <td><span class="badge badge-research">Research Project</span></td>
+                        <td><span class="badge badge-spec">Dissertation Track</span></td>
+                        <td>
+                            <button class="btn btn-lecture" onclick="openResource('M.Tech Final Defense (AI-606P)', 'lecture')">
+                                 Viva Guidance
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-notes" onclick="openResource('M.Tech Final Defense (AI-606P)', 'notes')">
+                                 Thesis Format & Checklists
+                            </button>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Dynamic Modal Drawer -->
+<div class="modal-overlay" id="resourceModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="modalTitle">Subject Resource</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modalContent">
+        </div>
+    </div>
+</div>
+
+<script>
+    const resourceData = {
+        'Generative AI & LLMs (AI-601)': {
+            lecture: {
+                title: " Video Lectures & Playlist Modules",
+                topics: [
+                    "Module 1: Transformer Architecture & Attention Mechanism Deep-dive",
+                    "Module 2: Generative Adversarial Networks (GANs) & VAEs",
+                    "Module 3: Latent Diffusion Models & Stable Diffusion Internals",
+                    "Module 4: Large Language Model Fine-Tuning (LoRA, QLoRA, PEFT)",
+                    "Module 5: Retrieval-Augmented Generation (RAG) Architecture"
+                ],
+                searchQuery: "Generative AI Large Language Models full course lectures"
+            },
+            notes: {
+                title: " Handwritten Notes, Slides & Code Repositories",
+                topics: [
+                    "Lecture Slides: Self-Attention Formulas & Position Encodings PDF",
+                    "Summary Notes: Fine-tuning LLaMA & Mistral with HuggingFace PEFT",
+                    "Lab Code: Implementing RAG with LangChain & Vector Databases (ChromaDB)",
+                    "Exam Review: Expected Questions & Mathematical Derivations"
+                ],
+                searchQuery: "Generative AI LLM lecture notes pdf slides"
+            }
+        },
+        'Reinforcement Learning & Multi-Agent AI (AI-603)': {
+            lecture: {
+                title: " Video Lectures & Playlist Modules",
+                topics: [
+                    "Module 1: Markov Decision Processes (MDP) & Bellman Equations",
+                    "Module 2: Value-Iteration, Policy-Iteration & Q-Learning",
+                    "Module 3: Deep Q-Networks (DQN), Experience Replay & Target Networks",
+                    "Module 4: Policy Gradient Methods (PPO, TRPO, SAC)",
+                    "Module 5: Multi-Agent Reinforcement Learning (MARL) & Game Theory"
+                ],
+                searchQuery: "Reinforcement Learning Multi Agent AI lectures"
+            },
+            notes: {
+                title: " Class Notes & Formula Sheets",
+                topics: [
+                    "Notes: Proofs for Bellman Optimality Equations",
+                    "PDF Guide: Implementing PPO in PyTorch with Gym/Gymnasium",
+                    "Formula Sheet: Reinforcement Learning Algorithms Comparison",
+                    "Solutions: Previous Year Semester Examination Papers"
+                ],
+                searchQuery: "Reinforcement Learning lecture notes pdf"
+            }
+        },
+        'AI Ethics & Explainability (AI-605)': {
+            lecture: {
+                title: "Video Lectures & Industry Case Studies",
+                topics: [
+                    "Module 1: Algorithmic Bias, Fairness Metrics & Mitigation",
+                    "Module 2: Model Interpretability: LIME & SHAP Values",
+                    "Module 3: Safety Alignment: RLHF & Direct Preference Optimization (DPO)",
+                    "Module 4: Copyright, Watermarking & Governance Frameworks"
+                ],
+                searchQuery: "Explainable AI XAI and AI Ethics lectures"
+            },
+            notes: {
+                title: " Reading Materials & Case Studies",
+                topics: [
+                    "Case Studies: Biased Algorithms in Healthcare & Hiring",
+                    "Technical Guide: Mathematical Interpretation of SHAP Values",
+                    "Policy PDF: EU AI Act & Global AI Governance Standards",
+                    "Slide Deck: Explainable AI Techniques Overview"
+                ],
+                searchQuery: "AI Ethics and Explainable AI lecture notes pdf"
+            }
+        },
+        'GenAI & RL Practical Lab (AI-607L)': {
+            lecture: {
+                title: " Lab Video Walkthroughs & Demos",
+                topics: [
+                    "Lab Demo 1: Fine-Tuning LLaMA 3 Model on Custom Dataset",
+                    "Lab Demo 2: Building OpenAI Gym Custom Environment from Scratch",
+                    "Lab Demo 3: Training Deep Q-Network on Atari Breakout",
+                    "Lab Demo 4: Deploying Local RAG App using Streamlit & Ollama"
+                ],
+                searchQuery: "PyTorch LangChain Reinforcement Learning lab demos"
+            },
+            notes: {
+                title: " Lab Manuals & Jupyter Notebooks",
+                topics: [
+                    "Lab Manual PDF: Complete Experiment Setup & Directives",
+                    "Jupyter Notebooks (.ipynb): Pre-coded PyTorch Models",
+                    "Dataset Repository Links & Hardware Acceleration Guide (CUDA/GPU)"
+                ],
+                searchQuery: "Deep Learning RL lab manual pyTorch notebooks"
+            }
+        },
+        'M.Tech Dissertation Phase I (AI-609P)': {
+            lecture: {
+                title: "Research Methodology & Proposal Seminars",
+                topics: [
+                    "Seminar 1: How to Perform Academic Literature Review (arXiv & IEEE)",
+                    "Seminar 2: Formulating Research Hypotheses & Methodology",
+                    "Seminar 3: Academic Writing in LaTeX for Conference Papers"
+                ],
+                searchQuery: "MTech Thesis dissertation proposal research methodology"
+            },
+            notes: {
+                title: " Thesis Templates & Guidelines",
+                topics: [
+                    "LaTeX & Word Template: M.Tech Dissertation Phase I Synopsis",
+                    "Checklist: Ethics Approval & Dataset Usage Permissions",
+                    "Sample PPT: Dissertation Phase 1 Defense Presentation"
+                ],
+                searchQuery: "MTech Dissertation synopsis report format PDF template"
+            }
+        },
+        'MLOps & AI Systems (AI-602)': {
+            lecture: {
+                title: " Video Lectures & System Architecture Demos",
+                topics: [
+                    "Module 1: MLOps Lifecycle, Data Versioning (DVC) & MLflow Tracking",
+                    "Module 2: Containerization with Docker & Kubernetes for AI Models",
+                    "Module 3: High-Performance Inference with NVIDIA Triton & ONNX",
+                    "Module 4: Continuous Integration & Model Drift Monitoring"
+                ],
+                searchQuery: "MLOps AI Systems Engineering full course lectures"
+            },
+            notes: {
+                title: " Architecture Diagrams & Cheat Sheets",
+                topics: [
+                    "Diagrams: Industrial MLOps Infrastructure Pipelines",
+                    "Cheat Sheet: Docker, Kubernetes & DVC CLI Commands",
+                    "Notes: Model Optimization (Quantization, TensorRT, Pruning)"
+                ],
+                searchQuery: "MLOps architecture lecture notes pdf"
+            }
+        },
+        'Industrial AI Applications (AI-604)': {
+            lecture: {
+                title: " Industry Expert Webinars & Guest Lectures",
+                topics: [
+                    "Webinar 1: AI in Medical Imaging & Diagnostic Assistants",
+                    "Webinar 2: Algorithmic Trading & Financial Fraud Detection",
+                    "Webinar 3: Computer Vision in Autonomous Driving (Tesla / Waymo)"
+                ],
+                searchQuery: "Industrial Artificial Intelligence domain applications lectures"
+            },
+            notes: {
+                title: " Industry Whitepapers & Analysis",
+                topics: [
+                    "Whitepaper: Deploying Computer Vision in Smart Manufacturing",
+                    "Case Studies: Fraud Detection Models in Real-Time Banking",
+                    "Seminar Summary PDF: Industry Standards & Compliance"
+                ],
+                searchQuery: "Industrial AI applications case studies notes"
+            }
+        },
+        'M.Tech Final Defense (AI-606P)': {
+            lecture: {
+                title: " Viva Defense Preparation & Mock Presentation",
+                topics: [
+                    "Session 1: Common External Examiner Questions in M.Tech Viva",
+                    "Session 2: Presenting Model Benchmarks & Comparison Charts",
+                    "Session 3: Publishing Research Papers in Scopus/IEEE Journals"
+                ],
+                searchQuery: "MTech Thesis defense viva presentation guide"
+            },
+            notes: {
+                title: " Final Dissertation Format & Submission Guide",
+                topics: [
+                    "Final Thesis Template: Official IEEE/University Format",
+                    "Plagiarism Rules: Turnitin Thresholds & Exclusions Guide",
+                    "VIVA Voce Checklist & Approval Form PDF"
+                ],
+                searchQuery: "MTech final thesis dissertation defense guidelines PDF"
+            }
+        }
+    };
+
+    function openResource(subjectKey, type) {
+        const modal = document.getElementById('resourceModal');
+        const title = document.getElementById('modalTitle');
+        const content = document.getElementById('modalContent');
+
+        const subjectInfo = resourceData[subjectKey];
+
+        if (!subjectInfo) {
+            title.innerText = subjectKey;
+            content.innerHTML = `<p>Resource details currently being updated. Please check back shortly.</p>`;
+        } else {
+            const data = subjectInfo[type];
+            title.innerText = subjectKey;
+
+            let topicsHTML = data.topics.map(t => `<li>${t}</li>`).join('');
+
+            content.innerHTML = `
+                <div class="modal-section-title">${data.title}</div>
+                <ul class="topic-list">
+                    ${topicsHTML}
+                </ul>
+                <div class="resource-box">
+                    <p><strong>Direct Search & Access Link:</strong></p>
+                    <a href="https://www.google.com/search?q=${encodeURIComponent(data.searchQuery)}" target="_blank" class="resource-btn">
+                        🔗 Open Relevant Resources & Materials ↗
+                    </a>
+                </div>
+            `;
+        }
+
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('resourceModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('resourceModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Tech 2nd Year (AIML) - Teacher Notes Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #1e1b4b, #0f172a, #030712);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .portal-container {
+            width: 100%;
+            max-width: 980px;
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Login Section Styling --- */
+        #login-section {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .login-header-icon {
+            font-size: 3rem;
+            color: #818cf8;
+            margin-bottom: 15px;
+            background: rgba(129, 140, 248, 0.1);
+            padding: 22px;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 25px rgba(129, 140, 248, 0.25);
+        }
+
+        #login-section h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: #f1f5f9;
+        }
+
+        #login-section p {
+            color: #94a3b8;
+            margin-bottom: 35px;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 15px rgba(129, 140, 248, 0.3);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 16px;
+            top: 43px;
+            color: #64748b;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+        }
+
+        /* --- Dashboard Section Styling --- */
+        #dashboard-section {
+            display: none;
+            padding: 35px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 1.4rem;
+            color: #f1f5f9;
+        }
+
+        .user-tag {
+            font-size: 0.8rem;
+            background: rgba(129, 140, 248, 0.15);
+            color: #818cf8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 i {
+            color: #818cf8;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Modern Drag & Drop File Upload Box */
+        .file-upload-container {
+            border: 2px dashed #475569;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            background: rgba(15, 23, 42, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-container:hover {
+            border-color: #818cf8;
+            background: rgba(129, 140, 248, 0.05);
+        }
+
+        .file-upload-container i {
+            font-size: 2.2rem;
+            color: #818cf8;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-container input {
+            display: none;
+        }
+
+        /* Notes Table Layout */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.8);
+            color: #818cf8;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .unit-badge {
+            background: rgba(129, 140, 248, 0.15);
+            color: #818cf8;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(129, 140, 248, 0.2);
+        }
+
+        .download-link {
+            color: #38bdf8;
+            text-decoration: none;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .download-link:hover {
+            background: rgba(56, 189, 248, 0.2);
+        }
+
+        @media(max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .portal-container {
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        <!-- LOGIN SECTION -->
+        <div id="login-section">
+            <div class="login-header-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h2>M.Tech 2nd Year (AIML) Portal</h2>
+            <p>Faculty Notes & AI/ML Research Material Sharing System</p>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Faculty Email / ID</label>
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="teacherEmail" placeholder="e.g. professor.aiml@college.edu" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="teacherPassword" placeholder="Enter secure password" required>
+                </div>
+                <button type="submit" class="btn"><i class="fas fa-sign-in-alt"></i> Login to Portal</button>
+            </form>
+        </div>
+
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboard-section">
+            <div class="dashboard-header">
+                <div>
+                    <h2>M.Tech 2nd Year (AIML) Dashboard</h2>
+                    <span class="user-tag" id="welcomeTeacher"><i class="fas fa-user-tie"></i> Faculty Upload Panel</span>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()"><i class="fas fa-power-off"></i> Logout</button>
+            </div>
+
+            <!-- Upload Card -->
+            <div class="card">
+                <h3><i class="fas fa-cloud-arrow-up"></i> Upload Study Material & Notes</h3>
+                <form id="uploadForm" onsubmit="handleUpload(event)">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Name of Teacher</label>
+                            <i class="fas fa-user-pen"></i>
+                            <input type="text" id="uploadTeacherName" placeholder="e.g. Dr. Alok Kumar" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Select Unit</label>
+                            <i class="fas fa-layer-group"></i>
+                            <select id="uploadUnit" required>
+                                <option value="" disabled selected>Choose Course Unit</option>
+                                <option value="Unit I">Unit I</option>
+                                <option value="Unit II">Unit II</option>
+                                <option value="Unit III">Unit III</option>
+                                <option value="Unit IV">Unit IV</option>
+                                <option value="Unit V">Unit V</option>
+                                <option value="Dissertation Phase">Dissertation / Thesis Phase</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label>Subject Name (M.Tech 2nd Year AIML)</label>
+                            <i class="fas fa-book-bookmark"></i>
+                            <input type="text" id="uploadSubject" placeholder="e.g. Advanced Generative AI & Large Language Models" required>
+                        </div>
+
+                        <div class="full-width">
+                            <label style="display:block; margin-bottom:8px; font-size:0.85rem; color:#cbd5e1; font-weight:500;">Upload Section (PDF, DOCX, PPT)</label>
+                            <label class="file-upload-container" for="noteFile">
+                                <i class="fas fa-file-arrow-up"></i>
+                                <p id="fileNameDisplay" style="color:#94a3b8; font-size:0.9rem;">Drag & drop notes file here or <span style="color:#818cf8; font-weight:500;">Browse Files</span></p>
+                                <input type="file" id="noteFile" accept=".pdf,.doc,.docx,.ppt,.pptx" required onchange="updateFileName(this)">
+                            </label>
+                        </div>
+
+                        <div class="full-width">
+                            <button type="submit" class="btn"><i class="fas fa-upload"></i> Publish Notes to AIML Students</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Uploaded Notes Table Card -->
+            <div class="card" style="margin-bottom: 0;">
+                <h3><i class="fas fa-folder-open"></i> Shared Notes Repository</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Unit</th>
+                                <th>Teacher Name</th>
+                                <th>File Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notesTableBody">
+                            <tr>
+                                <td>Deep Reinforcement Learning</td>
+                                <td><span class="unit-badge">Unit I</span></td>
+                                <td>Dr. Priya Sharma</td>
+                                <td>DRL_Module1_Notes.pdf</td>
+                                <td><a href="#" class="download-link"><i class="fas fa-download"></i> Download</a></td>
+                            </tr>
+                            <tr>
+                                <td>AI Thesis Guidelines & Templates</td>
+                                <td><span class="unit-badge">Dissertation Phase</span></td>
+                                <td>Dr. R. K. Gupta</td>
+                                <td>AIML_Thesis_Milestones.docx</td>
+                                <td><a href="#" class="download-link"><i class="fas fa-download"></i> Download</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('teacherEmail').value;
+            
+            document.getElementById('welcomeTeacher').innerHTML = `<i class="fas fa-user-tie"></i> Logged in as: ${email}`;
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('dashboard-section').style.display = 'block';
+        }
+
+        function handleLogout() {
+            document.getElementById('dashboard-section').style.display = 'none';
+            document.getElementById('login-section').style.display = 'block';
+            document.getElementById('loginForm').reset();
+        }
+
+        function updateFileName(input) {
+            const display = document.getElementById('fileNameDisplay');
+            if(input.files && input.files[0]) {
+                display.innerHTML = `<b style="color:#818cf8;">Selected File:</b> ${input.files[0].name}`;
+            }
+        }
+
+        function handleUpload(event) {
+            event.preventDefault();
+            
+            const teacherName = document.getElementById('uploadTeacherName').value;
+            const unit = document.getElementById('uploadUnit').value;
+            const subject = document.getElementById('uploadSubject').value;
+            const fileInput = document.getElementById('noteFile');
+            const fileName = fileInput.files[0] ? fileInput.files[0].name : "document.pdf";
+
+            const tbody = document.getElementById('notesTableBody');
+            const newRow = document.createElement('tr');
+            
+            newRow.innerHTML = `
+                <td>${subject}</td>
+                <td><span class="unit-badge">${unit}</span></td>
+                <td>${teacherName}</td>
+                <td>${fileName}</td>
+                <td><a href="#" class="download-link"><i class="fas fa-download"></i> Download</a></td>
+            `;
+            
+            tbody.prepend(newRow);
+            alert("Notes successfully uploaded and shared for M.Tech 2nd Year (AIML)!");
+            
+            document.getElementById('uploadForm').reset();
+            document.getElementById('fileNameDisplay').innerHTML = `Drag & drop notes file here or <span style="color:#818cf8; font-weight:500;">Browse Files</span>`;
+        }
+    </script>
+<div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="mtech 1st year (ece).html" target="_top"> mtech 1st year (ece) PAGE</a></div>
+</body>
+</html>

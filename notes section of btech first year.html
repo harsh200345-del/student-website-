@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1st Year B.Tech (All Branches) Academic & Lab Resource Portal</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent-1styear: #4f46e5;
+      --accent-blue: #2563eb;
+      --accent-green: #16a34a;
+      --accent-purple: #9333ea;
+      --accent-amber: #d97706;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #334155;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color:rgb(4, 4, 109);
+      color: var(--text-main);
+      padding: 30px 15px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-banner {
+      text-align: center;
+      background: linear-gradient(135deg, var(--accent-1styear), var(--primary));
+      color: #ffffff;
+      padding: 35px 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      margin-bottom: 35px;
+    }
+
+    .header-banner h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .header-banner p {
+      font-size: 15px;
+      color: #e0e7ff;
+    }
+
+    .sem-heading {
+      font-size: 20px;
+      color: var(--primary);
+      margin: 35px 0 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sem-heading::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background-color: var(--accent-1styear);
+      border-radius: 3px;
+    }
+
+    .table-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border-color);
+      overflow-x: auto;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 900px;
+    }
+
+    thead {
+      background-color: #f1f5f9;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    th {
+      padding: 16px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #475569;
+    }
+
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .section-row-header {
+      background-color: #f1f5f9;
+    }
+
+    .section-row-header td {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 12px 18px;
+      border-top: 2px solid var(--border-color);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .badge-core {
+      background-color: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-elective {
+      background-color: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge-lab {
+      background-color: #f3e8ff;
+      color: #7e22ce;
+    }
+
+    /* Action Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-notes {
+      background-color: #eff6ff;
+      color: var(--accent-blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-notes:hover {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-lecture {
+      background-color: #f0fdf4;
+      color: var(--accent-green);
+      border: 1px solid #bbf7d0;
+    }
+
+    .btn-lecture:hover {
+      background-color: var(--accent-green);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2);
+    }
+
+    .btn-lab {
+      background-color: #faf5ff;
+      color: var(--accent-purple);
+      border: 1px solid #e9d5ff;
+    }
+
+    .btn-lab:hover {
+      background-color: var(--accent-purple);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(147, 51, 234, 0.2);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    
+    <div class="header-banner">
+      <h1>1st Year B.Tech (Common All Branches)</h1>
+      <p>Academic Resource & Practical Portal (Physics & Chemistry Cycles / Semesters I & II)</p>
+    </div>
+
+    <h2 class="sem-heading">Semester I / Group A (Physics Cycle - Common to All Branches)</h2>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 10%;">Code</th>
+            <th style="width: 35%;">Subject / Lab Title</th>
+            <th style="width: 15%;">Type</th>
+            <th style="width: 20%;">Notes / Lab Manual</th>
+            <th style="width: 20%;">Video Lectures</th>
+          </tr>
+        </thead>
+        <tbody>
+        
+          <tr>
+            <td><strong>BAS101</strong></td>
+            <td>Engineering Mathematics - I</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Engineering+Mathematics+1+Notes+PDF+1st+Year+Engineering" target="_blank" class="btn btn-notes"> Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Engineering+Mathematics+1+Full+Course+Lectures" target="_blank" class="btn btn-lecture"> Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BAS102</strong></td>
+            <td>Engineering Physics</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Engineering+Physics+Notes+PDF+1st+Year+Engineering" target="_blank" class="btn btn-notes"> Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Engineering+Physics+Full+Course+Lectures" target="_blank" class="btn btn-lecture"> Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BEE101</strong></td>
+            <td>Basic Electrical Engineering</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Basic+Electrical+Engineering+Notes+PDF+1st+Year" target="_blank" class="btn btn-notes"> Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Basic+Electrical+Engineering+Full+Course+Lectures" target="_blank" class="btn btn-lecture"> Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BCS101</strong></td>
+            <td>Programming for Problem Solving (C / Python)</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Programming+for+Problem+Solving+Notes+PDF+1st+Year" target="_blank" class="btn btn-notes"> Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Programming+for+Problem+Solving+C+Language+Lectures" target="_blank" class="btn btn-lecture"> Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BAS103</strong></td>
+            <td>Environment & Ecology</td>
+            <td><span class="badge badge-elective">Audit / Core</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Environment+and+Ecology+Notes+PDF+BTech+1st+Year" target="_blank" class="btn btn-notes"> Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Environment+and+Ecology+Lectures+BTech" target="_blank" class="btn btn-lecture">Watch Lectures</a>
+            </td>
+          </tr>
+
+          <!-- Practical Labs Section -->
+          <tr class="section-row-header">
+            <td colspan="5"> Practical Laboratories & Workshop subject of btech first year  (Semester I / Group A)</td>
+          </tr>
+          <tr>
+            <td><strong>BAS152L</strong></td>
+            <td>Engineering Physics Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Engineering+Physics+Lab+Manual+PDF+1st+Year" target="_blank" class="btn btn-lab"> Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Engineering+Physics+Lab+Experiments+Demos" target="_blank" class="btn btn-lecture"> Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BEE151L</strong></td>
+            <td>Basic Electrical Engineering Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Basic+Electrical+Engineering+Lab+Manual+PDF" target="_blank" class="btn btn-lab"> Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Basic+Electrical+Engineering+Lab+Experiments" target="_blank" class="btn btn-lecture"> Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BCS151L</strong></td>
+            <td>Programming for Problem Solving Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=PPS+C+Programming+Lab+Manual+Programs+PDF" target="_blank" class="btn btn-lab"> Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=C+Programming+Lab+Programs+Solutions" target="_blank" class="btn btn-lecture"> Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BWS151L</strong></td>
+            <td>Manufacturing Practices & Workshop Practice</td>
+            <td><span class="badge badge-lab">Workshop / Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Workshop+Practice+Lab+Manual+Carpentry+Fitting+PDF" target="_blank" class="btn btn-lab"> Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Workshop+Practice+Carpentry+Fitting+Welding+Tutorials" target="_blank" class="btn btn-lecture"> Watch Workshop Demos</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SEMESTER 2 / GROUP B SECTION -->
+    <h2 class="sem-heading">Semester II / Group B (Chemistry Cycle - Common to All Branches)</h2>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 10%;">Code</th>
+            <th style="width: 35%;">Subject / Lab Title</th>
+            <th style="width: 15%;">Type</th>
+            <th style="width: 20%;">Notes / Lab Manual</th>
+            <th style="width: 20%;">Video Lectures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Theory Subjects -->
+          <tr>
+            <td><strong>BAS201</strong></td>
+            <td>Engineering Mathematics - II</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Engineering+Mathematics+2+Notes+PDF+1st+Year+Engineering" target="_blank" class="btn btn-notes"> Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Engineering+Mathematics+2+Full+Course+Lectures" target="_blank" class="btn btn-lecture"> Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BAS202</strong></td>
+            <td>Engineering Chemistry</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Engineering+Chemistry+Notes+PDF+1st+Year+Engineering" target="_blank" class="btn btn-notes"> Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Engineering+Chemistry+Full+Course+Lectures" target="_blank" class="btn btn-lecture"> Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BEC201</strong></td>
+            <td>Fundamentals of Electronics Engineering</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Fundamentals+of+Electronics+Engineering+Notes+PDF+1st+Year" target="_blank" class="btn btn-notes"> Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Basic+Electronics+Engineering+Full+Course+Lectures" target="_blank" class="btn btn-lecture"> Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BME201</strong></td>
+            <td>Engineering Mechanics & Fundamental Mechanical Engg</td>
+            <td><span class="badge badge-core">Core Theory</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Engineering+Mechanics+Notes+PDF+1st+Year+BTech" target="_blank" class="btn btn-notes"> Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Engineering+Mechanics+Full+Course+Lectures" target="_blank" class="btn btn-lecture"> Watch Lectures</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BAS203</strong></td>
+            <td>Soft Skills & Professional Communication</td>
+            <td><span class="badge badge-elective">Humanities</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Soft+Skills+and+Professional+Communication+Notes+PDF+BTech" target="_blank" class="btn btn-notes"> Open Notes PDF</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Soft+Skills+and+Professional+Communication+Lectures" target="_blank" class="btn btn-lecture"> Watch Lectures</a>
+            </td>
+          </tr>
+
+          <!-- Practical Labs Section -->
+          <tr class="section-row-header">
+            <td colspan="5">🧪 Practical Laboratories & CAD (Semester II / Group B)</td>
+          </tr>
+          <tr>
+            <td><strong>BAS252L</strong></td>
+            <td>Engineering Chemistry Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Engineering+Chemistry+Lab+Manual+PDF+1st+Year" target="_blank" class="btn btn-lab"> Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Engineering+Chemistry+Lab+Titration+Experiments" target="_blank" class="btn btn-lecture"> Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BEC251L</strong></td>
+            <td>Electronics Engineering Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Basic+Electronics+Engineering+Lab+Manual+PDF" target="_blank" class="btn btn-lab"> Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Basic+Electronics+Lab+Breadboard+Diode+CRO+Experiments" target="_blank" class="btn btn-lecture"> Watch Lab Demos</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BME251L</strong></td>
+            <td>Engineering Graphics & Computer Aided Design (CAD) Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=Engineering+Graphics+AutoCAD+Lab+Manual+PDF" target="_blank" class="btn btn-lab"> Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=Engineering+Drawing+AutoCAD+Projections+Lectures" target="_blank" class="btn btn-lecture"> Watch CAD Tutorials</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>BAS253L</strong></td>
+            <td>English Language Communication Practice Lab</td>
+            <td><span class="badge badge-lab">Practical Lab</span></td>
+            <td>
+              <a href="https://www.google.com/search?q=English+Language+Lab+Manual+Soft+Skills+PDF" target="_blank" class="btn btn-lab"> Download Lab Manual</a>
+            </td>
+            <td>
+              <a href="https://www.youtube.com/results?search_query=English+Language+Lab+Communication+Phonics+Tutorials" target="_blank" class="btn btn-lecture"> Watch Lab Demos</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>© 2026 1st Year B.Tech Academic Portal | Dynamic Real-Time Resource Links</p>
+    </div>
+
+  </div>
+<div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="Attendece 1st year portal .HTML" target="_top"> Attendece 1st year portal </a></div>
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B.Tech 1st Year - Teacher Notes & Upload Portal</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 2rem 1rem;
+      max-width: 1250px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+    }
+
+    header p {
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* Upload Panel */
+    .upload-card {
+      background: var(--card-bg);
+      border: 2px dashed var(--primary);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .upload-card h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .form-group input, .form-group select {
+      padding: 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Subject Column Filter Navigation */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.6rem 1.1rem;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Notes Display Grid */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .note-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .subject-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+
+    .note-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .note-info {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-download {
+      flex: 1;
+      padding: 0.55rem;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn-download:hover {
+      background: #dbeafe;
+    }
+
+    .btn-delete {
+      padding: 0.55rem 0.8rem;
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 3rem;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>B.Tech 1st Year Subject Notes Portal</h1>
+    <p>Select a subject column to browse notes or upload new course material</p>
+  </header>
+
+  <!-- TEACHER UPLOAD SECTION -->
+  <div class="upload-card">
+    <h2>📤 Teacher Upload Panel</h2>
+    <form id="uploadForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="subjectSelect">Target Subject Column</label>
+          <select id="subjectSelect" required>
+            <option value="">-- Select 1st Year Subject --</option>
+            <option value="Engineering Mathematics">Engineering Mathematics (I / II)</option>
+            <option value="Engineering Physics">Engineering Physics</option>
+            <option value="Engineering Chemistry">Engineering Chemistry</option>
+            <option value="Programming for Problem Solving">Programming for Problem Solving (C Language)</option>
+            <option value="Basic Electrical Engineering">Basic Electrical Engineering</option>
+            <option value="Engineering Graphics & Design">Engineering Graphics & Design</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="noteTitle">Title / Chapter Name</label>
+          <input type="text" id="noteTitle" placeholder="e.g., Unit 1: Matrices & Differential Calculus" required>
+        </div>
+
+        <div class="form-group">
+          <label for="facultyName">Faculty / Teacher Name</label>
+          <input type="text" id="facultyName" placeholder="e.g., Dr. S. K. Gupta" required>
+        </div>
+
+        <div class="form-group">
+          <label for="fileInput">Select File (PDF, PPT, DOCX, Image)</label>
+          <input type="file" id="fileInput" accept=".pdf,.ppt,.pptx,.doc,.docx,.png,.jpg" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Upload to Subject Column</button>
+    </form>
+  </div>
+
+  <!-- SUBJECT COLUMN FILTERS -->
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-subject="ALL">All Subjects</button>
+    <button class="filter-btn" data-subject="Engineering Mathematics">Mathematics</button>
+    <button class="filter-btn" data-subject="Engineering Physics">Physics</button>
+    <button class="filter-btn" data-subject="Engineering Chemistry">Chemistry</button>
+    <button class="filter-btn" data-subject="Programming for Problem Solving">C Programming</button>
+    <button class="filter-btn" data-subject="Basic Electrical Engineering">Electrical Engg</button>
+    <button class="filter-btn" data-subject="Engineering Graphics & Design">Graphics & Drawing</button>
+  </div>
+
+  <!-- NOTES CONTAINER -->
+  <div class="notes-grid" id="notesGrid"></div>
+
+  <script>
+    // Pre-loaded B.Tech 1st Year Notes Data
+    const defaultNotes = [
+      {
+        id: '1',
+        subject: 'Engineering Mathematics',
+        title: 'Unit 1: Differential Calculus & Matrices Handout',
+        faculty: 'Dr. S. K. Gupta',
+        date: '2026-08-02',
+        fileName: 'Maths_Unit1_Matrices.pdf',
+        fileData: '#'
+      },
+      {
+        id: '2',
+        subject: 'Programming for Problem Solving',
+        title: 'C Programming Syntax, Arrays & Pointers Notes',
+        faculty: 'Prof. Anjali Sharma',
+        date: '2026-08-05',
+        fileName: 'C_Programming_Basics.pdf',
+        fileData: '#'
+      },
+      {
+        id: '3',
+        subject: 'Engineering Physics',
+        title: 'Module 2: Wave Optics & Lasers Lecture Slides',
+        faculty: 'Dr. V. K. Verma',
+        date: '2026-08-07',
+        fileName: 'Physics_Optics_Notes.pdf',
+        fileData: '#'
+      }
+    ];
+
+    let notesData = JSON.parse(localStorage.getItem('btech_1st_year_notes')) || defaultNotes;
+    let selectedSubject = 'ALL';
+
+    const notesGrid = document.getElementById('notesGrid');
+    const uploadForm = document.getElementById('uploadForm');
+
+    function renderNotes() {
+      notesGrid.innerHTML = '';
+
+      const filtered = notesData.filter(n => selectedSubject === 'ALL' || n.subject === selectedSubject);
+
+      if (filtered.length === 0) {
+        notesGrid.innerHTML = `<div class="empty-state">No notes uploaded for this subject column yet.</div>`;
+        return;
+      }
+
+      filtered.forEach(note => {
+        const card = document.createElement('div');
+        card.className = 'note-card';
+        card.innerHTML = `
+          <div>
+            <div class="subject-badge">${note.subject}</div>
+            <h3 class="note-title">${note.title}</h3>
+            <div class="note-info">
+              Uploaded by <strong>${note.faculty}</strong> on ${note.date}<br>
+              File: <em>${note.fileName}</em>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="${note.fileData}" download="${note.fileName}" class="btn-download" target="_blank">Download File</a>
+            <button class="btn-delete" onclick="deleteNote('${note.id}')">Delete</button>
+          </div>
+        `;
+        notesGrid.appendChild(card);
+      });
+    }
+
+    // Handle Teacher Upload Event
+    uploadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const subject = document.getElementById('subjectSelect').value;
+      const title = document.getElementById('noteTitle').value;
+      const faculty = document.getElementById('facultyName').value;
+      const fileInput = document.getElementById('fileInput');
+      const file = fileInput.files[0];
+
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const newNote = {
+          id: Date.now().toString(),
+          subject: subject,
+          title: title,
+          faculty: faculty,
+          date: new Date().toISOString().split('T')[0],
+          fileName: file.name,
+          fileData: event.target.result
+        };
+
+        notesData.unshift(newNote);
+        try {
+          localStorage.setItem('btech_1st_year_notes', JSON.stringify(notesData));
+        } catch(e) {
+          alert("File stored for this browser session!");
+        }
+
+        uploadForm.reset();
+        renderNotes();
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    // Delete Note Functionality
+    window.deleteNote = function(id) {
+      if (confirm("Are you sure you want to remove this note from the column?")) {
+        notesData = notesData.filter(n => n.id !== id);
+        localStorage.setItem('btech_1st_year_notes', JSON.stringify(notesData));
+        renderNotes();
+      }
+    };
+
+    // Filter Buttons
+    document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('#filterBar .filter-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        selectedSubject = e.target.getAttribute('data-subject');
+        renderNotes();
+      });
+    });
+
+    renderNotes();
+  </script>
+</body>
+</html>

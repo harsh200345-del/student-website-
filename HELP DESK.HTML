@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students Notes and Lecture Portal - Help Desk & Support</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-light: #e0e7ff;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --success: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 30px 15px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Header Banner */
+    .header-banner {
+      text-align: center;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #ffffff;
+      padding: 40px 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      margin-bottom: 35px;
+    }
+
+    .header-banner .project-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .header-banner h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .header-banner p {
+      font-size: 16px;
+      color: var(--accent-light);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Quick Contact Cards Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .contact-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .contact-card h3 {
+      font-size: 18px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .contact-card a {
+      display: inline-block;
+      padding: 8px 18px;
+      background-color: var(--accent-light);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .contact-card a:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Main Content Layout */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+      margin-bottom: 35px;
+    }
+
+    @media (max-width: 868px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Enquiry Form Card */
+    .form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-card h2 {
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .form-card p.sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text-main);
+      background-color: #fafafa;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      background-color: #ffffff;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* FAQ Section Card */
+    .faq-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .faq-card h2 {
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .faq-item h4 {
+      font-size: 15px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .faq-item p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Success Toast Alert */
+    .alert-success {
+      display: none;
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: var(--success);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header Banner -->
+    <div class="header-banner">
+      <span class="project-tag">Students Notes & Lecture Portal</span>
+      <h1>🎓 Classroom Help Desk & Support</h1>
+      <p>Need assistance accessing subject notes, downloading PDF manuals, or reporting broken video lecture links? We are here to help!</p>
+    </div>
+
+    <!-- Contact Info Cards -->
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="card-icon">📞</span>
+        <h3>Enquiry Number</h3>
+        <p>Call or WhatsApp us directly for quick helpline support.</p>
+        <a href="tel:83xxxxxxxx">+91 83xxxxxxxxxx</a>
+      </div>
+
+      <div class="contact-card">
+        <span class="card-icon">✉️</span>
+        <h3>Email Support</h3>
+        <p>Send your queries or missing lecture reports via email.</p>
+        <a href="mailto:xxxxxxxxxxxxxxx2008@gmail.com">xxxxxxxxxxxx2008@gmail.com</a>
+      </div>
+
+      <div class="contact-card">
+        <span class="card-icon">🕒</span>
+        <h3>Support Working Hours</h3>
+        <p>Portal Resources: 24/7 Available<br>Helpline: 9:00 AM – 7:00 PM IST</p>
+        <a href="#enquiry-form">Submit Query Ticket</a>
+      </div>
+    </div>
+
+    <!-- Main Content: Form & FAQ -->
+    <div class="content-grid">
+
+      <!-- Help Desk Form -->
+      <div class="form-card" id="enquiry-form">
+        <h2>Submit an Inquiry / Issue Ticket</h2>
+        <p class="sub">Fill in the details below to request notes, report link errors, or ask classroom questions.</p>
+
+        <div class="alert-success" id="successMsg">
+          ✓ Your query ticket has been submitted! Our support team will process it shortly.
+        </div>
+
+        <form id="helpDeskForm" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label for="studentName">Student Full Name</label>
+            <input type="text" id="studentName" placeholder="e.g. Rahul Sharma" required>
+          </div>
+
+          <div class="form-group">
+            <label for="studentEmail">Email Address</label>
+            <input type="email" id="studentEmail" placeholder="e.g. student@gmail.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="queryType">Category / Topic</label>
+            <select id="queryType" required>
+              <option value="">-- Select Issue Category --</option>
+              <option value="notes">Missing / Incomplete Unit Notes</option>
+              <option value="lecture">Broken / Playback Video Lecture Link</option>
+              <option value="lab">Lab Manual & Experiment Guide Request</option>
+              <option value="portal">Classroom Portal Access Issue</option>
+              <option value="other">General Academic Enquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="subjectName">Subject Name / Course Code</label>
+            <input type="text" id="subjectName" placeholder="e.g. Engineering Physics / BAS102" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Detailed Message / Description</label>
+            <textarea id="message" rows="4" placeholder="Mention specific unit numbers, lecture links, or issues you are facing..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Submit Support Ticket</button>
+        </form>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="faq-card">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h4>📌 Where are subject notes and video lectures located?</h4>
+          <p>All downloadable PDF notes and YouTube video lectures are listed semester-wise in the primary "Students Notes and Lecture Portal" tables.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>🔗 What should I do if a lecture link is not playing?</h4>
+          <p>Submit a ticket choosing "Broken Video Lecture Link" with the subject name. Our backend admin updates broken video references continuously.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>🧪 Where can I download practical lab manuals?</h4>
+          <p>Practical laboratories and workshop manuals are placed at the bottom section of each semester's subject list in the classroom portal.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>⏱ How long does enquiry resolution take?</h4>
+          <p>Tickets logged between 9 AM and 7 PM are typically resolved within 2 to 4 hours.</p>
+        </div>
+      </div>
+
+    </div>
+    <div style="margin-top: 24px; text-align: center;">
+      <a href="courses.html" class="btn-submit" style="display:inline-block;width:auto;padding:12px 24px;text-decoration:none;">Explore Courses &amp; Syllabus</a>
+    </div>
+    <!-- Footer -->
+    <div class="footer">
+      <p>© 2026 Students Notes and Lecture Portal | Helpline: +91 8318784543 | Support Email: harshmani.pandey2008@gmail.com</p>
+    </div>
+
+  </div>
+
+  <script>
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+      const payload = {
+        studentName: document.getElementById('studentName').value.trim(),
+        studentEmail: document.getElementById('studentEmail').value.trim(),
+        queryType: document.getElementById('queryType').value,
+        subjectName: document.getElementById('subjectName').value.trim(),
+        message: document.getElementById('message').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/tickets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          alert(data.message || 'Could not submit ticket.');
+          return;
+        }
+        const msgBox = document.getElementById('successMsg');
+        msgBox.textContent = '✓ Query ticket #' + data.ticket_id + ' has been submitted! Our support team will process it shortly.';
+        msgBox.style.display = 'block';
+        document.getElementById('helpDeskForm').reset();
+        msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        alert('Unable to reach backend server.');
+      }
+    }
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU Mechanical 3rd Year - Portal</title>
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #f8f9fa;
+            --border-color: #dee2e6;
+            --text-main: #333;
+            --theory-bg: #e3f2fd;
+            --theory-text: #0d47a1;
+            --lab-bg: #e8f5e9;
+            --lab-text: #1b5e20;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #111;
+            font-size: 26px;
+        }
+
+        header p {
+            color: #666;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        /* Semester Tabs */
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: var(--secondary-color);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .sem-section {
+            display: none;
+        }
+
+        .sem-section.active {
+            display: block;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: #fff;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            font-weight: 600;
+            color: #444;
+        }
+
+        .subject-title {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .subject-code {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .subject-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 11px;
+            border-radius: 4px;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .subject-tag.theory {
+            background-color: var(--theory-bg);
+            color: var(--theory-text);
+        }
+
+        .subject-tag.lab {
+            background-color: var(--lab-bg);
+            color: var(--lab-text);
+        }
+
+        /* Inputs & Controls Layout */
+        input[type="text"], input[type="url"] {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 13px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group input {
+            flex: 1;
+        }
+
+        /* Action Buttons */
+        .btn-open {
+            background-color: #e8f0fe;
+            color: var(--primary-color);
+            padding: 7px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-open:hover {
+            background-color: #d2e3fc;
+        }
+
+        .btn-action {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 7px 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .btn-action:hover {
+            background-color: #1557b0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>AKTU B.Tech - Mechanical Engineering</h1>
+        <p>Third Year Resource Hub (Semesters 5 & 6) - Notes & Lectures Manager</p>
+    </header>
+
+    <!-- Semester Switcher Tabs (Fixed with 'this' parameter) -->
+    <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchSemester('sem5', this)">5th Semester</button>
+        <button class="tab-btn" onclick="switchSemester('sem6', this)">6th Semester</button>
+    </div>
+
+    <!-- 5TH SEMESTER SECTION -->
+    <div id="sem5" class="sem-section active">
+        <h2>5th Semester Subjects & Labs</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Subject Name</th>
+                    <th style="width: 16%;">Faculty</th>
+                    <th style="width: 27%;">Notes & Lab Files (URL)</th>
+                    <th style="width: 27%;">Lecture Link (URL)</th>
+                    <th style="width: 8%;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row 1 -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Heat and Mass Transfer</div>
+                        <div class="subject-code">KME-501</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. R. K. Sharma"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://drive.google.com" placeholder="Paste Notes URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">View</button>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://www.youtube.com" placeholder="Paste Lecture URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 2 -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Design of Machine Elements-I</div>
+                        <div class="subject-code">KME-502</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Prof. A. Verma"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://drive.google.com" placeholder="Paste Notes URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">View</button>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://www.youtube.com" placeholder="Paste Lecture URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 3 -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Manufacturing Science & Tech-II</div>
+                        <div class="subject-code">KME-503</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. S. Kumar"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://drive.google.com" placeholder="Paste Notes URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">View</button>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://www.youtube.com" placeholder="Paste Lecture URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 4 -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Kinematics & Dynamics of Machines</div>
+                        <div class="subject-code">KME-504</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. M. P. Singh"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://drive.google.com" placeholder="Paste Notes URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">View</button>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://www.youtube.com" placeholder="Paste Lecture URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 5 (Lab) -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Heat and Mass Transfer Lab</div>
+                        <div class="subject-code">KME-551</div>
+                        <span class="subject-tag lab">Practical Lab</span>
+                    </td>
+                    <td><input type="text" value="Dr. R. K. Sharma"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://drive.google.com" placeholder="Paste Lab Manual URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">View</button>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://www.youtube.com" placeholder="Paste Practical LEC URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 6TH SEMESTER SECTION -->
+    <div id="sem6" class="sem-section">
+        <h2>6th Semester Subjects & Labs</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Subject Name</th>
+                    <th style="width: 16%;">Faculty</th>
+                    <th style="width: 27%;">Notes & Lab Files (URL)</th>
+                    <th style="width: 27%;">Lecture Link (URL)</th>
+                    <th style="width: 8%;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row 1 -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Design of Machine Elements-II</div>
+                        <div class="subject-code">KME-601</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Prof. A. Verma"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://drive.google.com" placeholder="Paste Notes URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">View</button>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://www.youtube.com" placeholder="Paste Lecture URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 2 -->
+                <tr>
+                    <td>
+                        <div class="subject-title">CAD / CAM</div>
+                        <div class="subject-code">KME-602</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. P. Gupta"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://drive.google.com" placeholder="Paste Notes URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">View</button>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://www.youtube.com" placeholder="Paste Lecture URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 3 -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Refrigeration and Air Conditioning</div>
+                        <div class="subject-code">KME-603</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. V. K. Mishra"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://drive.google.com" placeholder="Paste Notes URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">View</button>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://www.youtube.com" placeholder="Paste Lecture URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 4 (Lab) -->
+                <tr>
+                    <td>
+                        <div class="subject-title">CAD / CAM Lab</div>
+                        <div class="subject-code">KME-651</div>
+                        <span class="subject-tag lab">Practical Lab</span>
+                    </td>
+                    <td><input type="text" value="Dr. P. Gupta"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://drive.google.com" placeholder="Paste Lab Manual URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">View</button>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-group">
+                            <input type="url" value="https://www.youtube.com" placeholder="Paste Practical LEC URL">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function switchSemester(semId, btn) {
+        document.querySelectorAll('.sem-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.classList.remove('active');
+        });
+
+        document.getElementById(semId).classList.add('active');
+        if (btn) {
+            btn.classList.add('active');
+        }
+    }
+
+    function openLink(btn) {
+        const cell = btn.closest('td');
+        const input = cell.querySelector('input[type="url"]');
+        
+        if (input && input.value.trim() !== "") {
+            window.open(input.value.trim(), '_blank');
+        } else {
+            alert('Please enter a valid URL in this field first.');
+        }
+    }
+
+    function saveData(btn) {
+        const row = btn.closest('tr');
+        const subjectName = row.querySelector('.subject-title').innerText;
+        alert(`Successfully saved configuration for: ${subjectName}`);
+    }
+</script>
+
+</body>
+</html>\
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU Mechanical 3rd Year - Teacher Upload Portal</title>
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #f8f9fa;
+            --border-color: #dee2e6;
+            --text-main: #333;
+            --theory-bg: #e3f2fd;
+            --theory-text: #0d47a1;
+            --lab-bg: #e8f5e9;
+            --lab-text: #1b5e20;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 1350px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #111;
+            font-size: 26px;
+        }
+
+        header p {
+            color: #666;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        /* Semester Tabs */
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: var(--secondary-color);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .sem-section {
+            display: none;
+        }
+
+        .sem-section.active {
+            display: block;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: #fff;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            font-weight: 600;
+            color: #444;
+        }
+
+        .subject-title {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .subject-code {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .subject-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 11px;
+            border-radius: 4px;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .subject-tag.theory {
+            background-color: var(--theory-bg);
+            color: var(--theory-text);
+        }
+
+        .subject-tag.lab {
+            background-color: var(--lab-bg);
+            color: var(--lab-text);
+        }
+
+        /* Inputs & Controls */
+        input[type="text"], input[type="url"] {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 13px;
+        }
+
+        input[type="file"] {
+            font-size: 12px;
+            color: #444;
+            width: 100%;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .upload-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Action Buttons */
+        .btn-open {
+            background-color: #e8f0fe;
+            color: var(--primary-color);
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-open:hover {
+            background-color: #d2e3fc;
+        }
+
+        .btn-action {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 7px 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .btn-action:hover {
+            background-color: #1557b0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>AKTU B.Tech - Mechanical Engineering (3rd Year)</h1>
+        <p>Faculty Portal: Upload Theory Notes, Lab Manuals & Lecture Materials</p>
+    </header>
+
+    <!-- Semester Switcher Tabs -->
+    <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchSemester('sem5', this)">5th Semester</button>
+        <button class="tab-btn" onclick="switchSemester('sem6', this)">6th Semester</button>
+    </div>
+
+    <!-- 5TH SEMESTER SECTION -->
+    <div id="sem5" class="sem-section active">
+        <h2>5th Semester Subjects & Practical Labs</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Subject Name</th>
+                    <th style="width: 15%;">Faculty Name</th>
+                    <th style="width: 32%;">Teacher File Upload (Notes / Labs / Videos)</th>
+                    <th style="width: 25%;">External Link Option (URL)</th>
+                    <th style="width: 8%;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row 1: Theory -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Heat and Mass Transfer</div>
+                        <div class="subject-code">KME-501</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. R. K. Sharma"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip">
+                        </div>
+                    </td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 2: Theory -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Design of Machine Elements-I</div>
+                        <div class="subject-code">KME-502</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Prof. A. Verma"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip">
+                        </div>
+                    </td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 3: Theory -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Manufacturing Science & Tech-II</div>
+                        <div class="subject-code">KME-503</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. S. Kumar"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip">
+                        </div>
+                    </td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 4: Theory -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Kinematics & Dynamics of Machines</div>
+                        <div class="subject-code">KME-504</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. M. P. Singh"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip">
+                        </div>
+                    </td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 5: Practical Lab -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Heat and Mass Transfer Lab</div>
+                        <div class="subject-code">KME-551</div>
+                        <span class="subject-tag lab">Practical Lab</span>
+                    </td>
+                    <td><input type="text" value="Dr. R. K. Sharma"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip">
+                        </div>
+                    </td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 6TH SEMESTER SECTION -->
+    <div id="sem6" class="sem-section">
+        <h2>6th Semester Subjects & Practical Labs</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Subject Name</th>
+                    <th style="width: 15%;">Faculty Name</th>
+                    <th style="width: 32%;">Teacher File Upload (Notes / Labs / Videos)</th>
+                    <th style="width: 25%;">External Link Option (URL)</th>
+                    <th style="width: 8%;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row 1: Theory -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Design of Machine Elements-II</div>
+                        <div class="subject-code">KME-601</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Prof. A. Verma"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip">
+                        </div>
+                    </td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 2: Theory -->
+                <tr>
+                    <td>
+                        <div class="subject-title">CAD / CAM</div>
+                        <div class="subject-code">KME-602</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. P. Gupta"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip">
+                        </div>
+                    </td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 3: Theory -->
+                <tr>
+                    <td>
+                        <div class="subject-title">Refrigeration and Air Conditioning</div>
+                        <div class="subject-code">KME-603</div>
+                        <span class="subject-tag theory">Theory</span>
+                    </td>
+                    <td><input type="text" value="Dr. V. K. Mishra"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip">
+                        </div>
+                    </td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+                <!-- Row 4: Practical Lab -->
+                <tr>
+                    <td>
+                        <div class="subject-title">CAD / CAM Lab</div>
+                        <div class="subject-code">KME-651</div>
+                        <span class="subject-tag lab">Practical Lab</span>
+                    </td>
+                    <td><input type="text" value="Dr. P. Gupta"></td>
+                    <td>
+                        <div class="input-group">
+                            <input type="file" onchange="handleTeacherUpload(this)" accept=".pdf,.doc,.docx,.mp4,.zip">
+                        </div>
+                    </td>
+                    <td>
+                        <div class="upload-row">
+                            <input type="url" value="https://drive.google.com" placeholder="Or paste URL here">
+                            <button type="button" class="btn-open" onclick="openLink(this)">Go</button>
+                        </div>
+                    </td>
+                    <td><button type="button" class="btn-action" onclick="saveData(this)">Save</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function switchSemester(semId, btn) {
+        document.querySelectorAll('.sem-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.classList.remove('active');
+        });
+
+        document.getElementById(semId).classList.add('active');
+        if (btn) {
+            btn.classList.add('active');
+        }
+    }
+
+    // Handles local file uploads by teachers and creates an instant preview button
+    function handleTeacherUpload(input) {
+        const file = input.files[0];
+        const cell = input.closest('td');
+        
+        if (file) {
+            const blobUrl = URL.createObjectURL(file);
+            
+            // Check if preview button already exists inside this cell
+            let previewBtn = cell.querySelector('.btn-preview-uploaded');
+            if (!previewBtn) {
+                previewBtn = document.createElement('button');
+                previewBtn.type = 'button';
+                previewBtn.className = 'btn-open btn-preview-uploaded';
+                previewBtn.style.marginTop = '4px';
+                cell.querySelector('.input-group').appendChild(previewBtn);
+            }
+            previewBtn.innerText = `View: ${file.name}`;
+            previewBtn.onclick = function() {
+                window.open(blobUrl, '_blank');
+            };
+        }
+    }
+
+    function openLink(btn) {
+        const cell = btn.closest('td');
+        const input = cell.querySelector('input[type="url"]');
+        
+        if (input && input.value.trim() !== "") {
+            window.open(input.value.trim(), '_blank');
+        } else {
+            alert('Please enter a valid URL in this field first.');
+        }
+    }
+
+    function saveData(btn) {
+        const row = btn.closest('tr');
+        const subjectName = row.querySelector('.subject-title').innerText;
+        alert(`Successfully saved record and files for: ${subjectName}`);
+    }
+</script>
+      <div class="portal-next-link" style="margin:14px auto;text-align:center;"><a style="display:inline-block;padding:8px 16px;border-radius:8px;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;" href="civil 3rd year subject.html" target="_top">civil 3rd year subject</a></div>
+</body>
+</html>
